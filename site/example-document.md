@@ -1,7 +1,8 @@
-# Sample data
+# `doc`: the example document
 
-In every runnable example on this site, the variable `doc` holds this document.
-It is like the `doc` a check rule receives: the **report** of one device.
+**`doc` = the file <DataFile file="sample-asset.json" />.** In every runnable example on this site, the
+variable `doc` holds this one document. It is like the `doc` a check rule receives:
+the **report** of one device. A click on the file name opens it in the viewer.
 
 ::: info The example JSON document is made up
 All names and values in it are invented; only the shape is typical of
@@ -10,7 +11,7 @@ the JSON a device sends.
 
 ## Where to find it
 
-- In the homework repository: `data/sample-asset.json`. Open it in VSCode to see
+- In the homework repository: <DataFile file="sample-asset.json" />. Open it in VSCode to see
   it with colours and to fold the parts you do not need.
 - The tasks load it with `require` (explained in session 9):
   `const doc = require("../../data/sample-asset.json");`
@@ -19,8 +20,6 @@ the JSON a device sends.
   current version. After `git pull --no-rebase --no-edit upstream main` your copy is the same.
 
 ## The whole document
-
-Open it in the viewer: <DataFile file="sample-asset.json" />
 
 ::: tip Explore the data files
 A click on a file name opens the file in a viewer. **Tree** shows the levels of
@@ -58,16 +57,9 @@ An example that changes `doc` (adds, changes or deletes a key) changes only its 
 copy. The file and the other examples on the page stay the same.
 :::
 
-## The other data files of the homework
+## Not `doc`: the other data files
 
-Some tasks use bigger made-up documents, in the other shapes the real data comes
-in. They are in the same folder `data/` of the homework repository:
-
-| File | Shape | Used in |
-|---|---|---|
-| <DataFile file="report-records.json" /> | a flat list of 79 key/value records `{ group, item, code, label, value }` that must be grouped | sessions 4, 7 and 8 |
-| <DataFile file="report-dictionary.json" /> | dictionaries keyed by ids, with dots in the keys; dates and versions in mixed formats | sessions 5 - 8 |
-| <DataFile file="report-export.json" /> | the same deep document twice: nested (`_source`) and as a flattened export (`fields`, where every key is a whole path: `"a.b.c": [value]`) | sessions 6 and 8 |
-| [reports/](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework/tree/main/data/reports) | five small reports in the shape of `doc`, for running a rule on a folder: <DataFile file="reports/lab-dev-01.json" /> fine, <DataFile file="reports/lab-dev-02.json" /> with problems, <DataFile file="reports/lab-dev-03.json" /> another model, <DataFile file="reports/lab-dev-04.json" /> with missing parts, and <DataFile file="reports/lab-dev-05.json" /> not valid JSON - on purpose | sessions 9 and 10 |
-
-Each task file says at the top which file it uses and what to look for in it.
+Some tasks use other files from the folder `data/` (`report-records.json`,
+`report-dictionary.json`, `report-export.json`, `reports/`). They are **not**
+`doc`: a task that uses one loads it by name. What is in them:
+[Data files](./data-files).

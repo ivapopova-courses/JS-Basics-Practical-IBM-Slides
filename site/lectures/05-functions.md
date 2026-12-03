@@ -6,7 +6,7 @@ title: 5. Functions, and reading older code
 
 <div class="lecture-meta">
   <span>Session 5</span><span>practice: <code>05-functions/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**
@@ -1292,7 +1292,9 @@ console.log(a.length);  // 0
 ### Do not change the report
 
 `doc` is an object, so a helper that gets `doc` (or a part of it) can change the
-report itself - and every check after it sees the changed data:
+report itself - and every check after it sees the changed data. (In the examples,
+`doc` is [the example document](../example-document), <DataFile file="sample-asset.json" />; there
+`doc.inventory.enclosures[1]` is `{ id: "ENC-02", ..., firmware: "2.10" }`.)
 
 ```js run
 function shortFirmware(enc) {

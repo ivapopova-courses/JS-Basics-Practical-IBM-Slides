@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,8 +25,8 @@ msgstr "<span>Занятие 4</span><span>упражнения: <code>04-arrays
 
 #. html
 #: site/lectures/04-arrays-and-records.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:12
@@ -1637,6 +1637,9 @@ msgstr "Eloquent JavaScript (4-то издание): [Data Structures: Objects a
 #: site/lectures/04-arrays-and-records.md:1857
 msgid "**Next session:** functions. The helpers you used ready-made - `versionBelow`, `asList`, `capitalize` - you write yourself, and you learn to read the older `function (x) { ... }` code in existing rules."
 msgstr "**Следващото занятие:** функции. Helper функциите, които използвахте готови - `versionBelow`, `asList`, `capitalize` - ще напишете сами и ще се научите да четете по-стария код `function (x) { ... }` в съществуващите правила."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
 
 #~ msgid "`04-arrays-and-records/homework.js` (in the homework repository): the names in a packed firmware string, alert lines from three lists, and the empty pools in the records export."
 #~ msgstr "`04-arrays-and-records/homework.js` (в homework repository): имената в пакетиран string с firmware нива, редове за alert от три списъка и празните pools в експорта със записи."

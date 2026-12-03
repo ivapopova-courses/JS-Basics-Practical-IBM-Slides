@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: \n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,8 +30,8 @@ msgstr "<span>Занятие 10</span><span>упражнения: <code>10-tests
 
 #. html
 #: site/lectures/10-tests-types-git.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:12
@@ -1412,6 +1412,9 @@ msgstr "Видеа: [Git Tutorial for Beginners: Command-Line Fundamentals](http
 #: site/lectures/10-tests-types-git.md:1046
 msgid "**This was the last session.** Thank you for the questions and the work. Keep the library growing - one helper, one test, one rule at a time."
 msgstr "**Това беше последното занятие.** Благодаря за въпросите и за работата. Нека библиотеката продължава да расте - по една helper функция, един тест, едно правило наведнъж."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
 
 #~ msgid "The last part of the session belongs to your course project ([Course project](/project))."
 #~ msgstr "Последната част на занятието е за вашия курсов проект ([Курсов проект](/project))."

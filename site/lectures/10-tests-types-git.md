@@ -6,7 +6,7 @@ title: 10. Tests, types, Git; review
 
 <div class="lecture-meta">
   <span>Session 10</span><span>practice: <code>10-tests-types-git/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**

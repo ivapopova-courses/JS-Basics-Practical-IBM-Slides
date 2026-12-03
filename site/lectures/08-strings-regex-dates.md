@@ -6,7 +6,7 @@ title: 8. Strings, regex, dates, numbers
 
 <div class="lecture-meta">
   <span>Session 8</span><span>practice: <code>08-strings-regex-dates/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**

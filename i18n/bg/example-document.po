@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: \n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -15,163 +15,153 @@ msgstr ""
 
 #. heading 1
 #: site/example-document.md:1
-msgid "Sample data"
-msgstr "Примерни данни"
+msgid "`doc`: the example document"
+msgstr "`doc`: примерният документ"
 
 #. paragraph
 #: site/example-document.md:3
-msgid "In every runnable example on this site, the variable `doc` holds this document. It is like the `doc` a check rule receives: the **report** of one device."
-msgstr "Във всеки пример с бутон Run на този сайт variable `doc` съдържа този документ. Той е като `doc`, който получава правилото за проверка: **отчетът** на едно устройство."
+msgid "**`doc` = the file <DataFile file=\"sample-asset.json\" />.** In every runnable example on this site, the variable `doc` holds this one document. It is like the `doc` a check rule receives: the **report** of one device. A click on the file name opens it in the viewer."
+msgstr "**`doc` = файлът <DataFile file=\"sample-asset.json\" />.** Във всеки пример с бутон Run на този сайт variable `doc` съдържа точно този документ. Той е като `doc`, който получава правилото за проверка: **отчетът** на едно устройство. Щракване върху името на файла го отваря в преглед."
 
 #. box title
-#: site/example-document.md:6
+#: site/example-document.md:7
 msgid "The example JSON document is made up"
 msgstr "Примерният JSON документ е измислен"
 
 #. paragraph
-#: site/example-document.md:7
+#: site/example-document.md:8
 msgid "All names and values in it are invented; only the shape is typical of the JSON a device sends."
 msgstr "Всички имена и стойности в него са измислени; само формата е типична за JSON, който изпраща едно устройство."
 
 #. heading 2
-#: site/example-document.md:11
+#: site/example-document.md:12
 msgid "Where to find it"
 msgstr "Къде да го намерите"
 
 #. paragraph
-#: site/example-document.md:13
-msgid "In the homework repository: `data/sample-asset.json`. Open it in VSCode to see it with colours and to fold the parts you do not need."
-msgstr "В homework repository: `data/sample-asset.json`. Отворете го във VSCode, за да го видите с цветове и да свиете частите, които не ви трябват."
+#: site/example-document.md:14
+msgid "In the homework repository: <DataFile file=\"sample-asset.json\" />. Open it in VSCode to see it with colours and to fold the parts you do not need."
+msgstr "В homework repository: <DataFile file=\"sample-asset.json\" />. Отворете го във VSCode, за да го видите с цветове и да свиете частите, които не ви трябват."
 
 #. paragraph
-#: site/example-document.md:15
+#: site/example-document.md:16
 msgid "The tasks load it with `require` (explained in session 9): `const doc = require(\"../../data/sample-asset.json\");`"
 msgstr "Задачите го зареждат с `require` (обяснено в занятие 9): `const doc = require(\"../../data/sample-asset.json\");`"
 
 #. paragraph
-#: site/example-document.md:17
+#: site/example-document.md:18
 msgid "The document grows during the course: a lecture adds a new part when it needs one (for example `inventory.modules` in lecture 6). This page always shows the current version. After `git pull --no-rebase --no-edit upstream main` your copy is the same."
 msgstr "Документът расте по време на курса: лекция добавя нова част, когато ѝ трябва (например `inventory.modules` в лекция 6). Тази страница винаги показва текущата версия. След `git pull --no-rebase --no-edit upstream main` вашето копие е същото."
 
 #. heading 2
-#: site/example-document.md:21
+#: site/example-document.md:22
 msgid "The whole document"
 msgstr "Целият документ"
 
-#. paragraph
-#: site/example-document.md:23
-msgid "Open it in the viewer: <DataFile file=\"sample-asset.json\" />"
-msgstr "Отворете го в прегледа: <DataFile file=\"sample-asset.json\" />"
-
 #. box title
-#: site/example-document.md:25
+#: site/example-document.md:24
 msgid "Explore the data files"
 msgstr "Разгледайте файловете с данни"
 
 #. paragraph
-#: site/example-document.md:26
+#: site/example-document.md:25
 msgid "A click on a file name opens the file in a viewer. **Tree** shows the levels of the document: open and close them with the arrows. **Paths** lists every value with its full path, and the filter finds a key or a value. **Tables** shows every list of records (and every dictionary of records) as a table. **Text** shows the file as it is, with line numbers. A click on a value shows the path to it the way your code reads it - `doc.inventory.modules[\"12_4.20\"].status` - and **Copy** copies the path. **Download** saves the file."
 msgstr "Щракване върху името на файл го отваря в преглед. **Дърво** показва нивата на документа: отваряйте и затваряйте ги със стрелките. **Пътища** изброява всяка стойност с пълния ѝ път, а филтърът намира ключ или стойност. **Таблици** показва всеки списък от записи (и всеки речник от записи) като таблица. **Текст** показва файла такъв, какъвто е, с номера на редовете. Щракване върху стойност показва пътя до нея така, както го чете вашият код - `doc.inventory.modules[\"12_4.20\"].status` - а **Копирай** копира пътя. **Изтегли** запазва файла."
 
 #. heading 2
-#: site/example-document.md:39
+#: site/example-document.md:38
 msgid "Print it in an example"
 msgstr "Отпечатване в пример"
 
 #. paragraph
-#: site/example-document.md:41
+#: site/example-document.md:40
 msgid "`console.log(doc)` prints an object on one line, and shows the deeper levels only as `[Object]`. To see a part of the document indented, turn it into text with `JSON.stringify(value, null, 2)` (2 = two spaces per level; more about JSON in session 9):"
 msgstr "`console.log(doc)` отпечатва обекта на един ред и показва по-дълбоките нива само като `[Object]`. За да видите част от документа с отстъпи, превърнете я в текст с `JSON.stringify(value, null, 2)` (2 = два интервала на ниво; повече за JSON в занятие 9):"
 
 #. paragraph
-#: site/example-document.md:51
+#: site/example-document.md:50
 msgid "Change the path and press **Run** to look at another part, or print the whole document with `JSON.stringify(doc, null, 2)`. `console.dir(doc, { depth: null })` also shows every level (on one line), and `console.table(doc.inventory.enclosures)` shows a list of records as a table (session 7)."
 msgstr "Сменете пътя и натиснете **Run**, за да разгледате друга част, или отпечатайте целия документ с `JSON.stringify(doc, null, 2)`. `console.dir(doc, { depth: null })` също показва всички нива (на един ред), а `console.table(doc.inventory.enclosures)` показва списък от записи като таблица (занятие 7)."
 
 #. box title
-#: site/example-document.md:56
+#: site/example-document.md:55
 msgid "Every Run starts with a fresh copy"
 msgstr "Всяко изпълнение започва с ново копие"
 
 #. paragraph
-#: site/example-document.md:57
+#: site/example-document.md:56
 msgid "An example that changes `doc` (adds, changes or deletes a key) changes only its own copy. The file and the other examples on the page stay the same."
 msgstr "Пример, който променя `doc` (добавя, променя или изтрива ключ), променя само собственото си копие. Файлът и другите примери на страницата остават същите."
 
 #. heading 2
-#: site/example-document.md:61
-msgid "The other data files of the homework"
-msgstr "Другите файлове с данни на домашните"
+#: site/example-document.md:60
+msgid "Not `doc`: the other data files"
+msgstr "Не е `doc`: другите файлове с данни"
 
 #. paragraph
-#: site/example-document.md:63
-msgid "Some tasks use bigger made-up documents, in the other shapes the real data comes in. They are in the same folder `data/` of the homework repository:"
-msgstr "Някои задачи използват по-големи измислени документи - в другите форми, в които идват истинските данни. Те са в същата папка `data/` на homework repository:"
+#: site/example-document.md:62
+msgid "Some tasks use other files from the folder `data/` (`report-records.json`, `report-dictionary.json`, `report-export.json`, `reports/`). They are **not** `doc`: a task that uses one loads it by name. What is in them: [Data files](./data-files)."
+msgstr "Някои задачи използват други файлове от папката `data/` (`report-records.json`, `report-dictionary.json`, `report-export.json`, `reports/`). Те **не** са `doc`: задача, която използва някой от тях, го зарежда по име. Какво има в тях: [Файлове с данни](./data-files)."
 
-#. table cell
-#: site/example-document.md:66
-msgid "File"
-msgstr "Файл"
+#~ msgid "**`doc` = the file `data/sample-asset.json`.** In every runnable example on this site, the variable `doc` holds this one document. It is like the `doc` a check rule receives: the **report** of one device."
+#~ msgstr "**`doc` = файлът `data/sample-asset.json`.** Във всеки пример с бутон Run на този сайт variable `doc` съдържа точно този документ. Той е като `doc`, който получава правилото за проверка: **отчетът** на едно устройство."
 
-#. table cell
-#: site/example-document.md:66
-msgid "Shape"
-msgstr "Форма"
+#~ msgid "Open it in the viewer: <DataFile file=\"sample-asset.json\" />"
+#~ msgstr "Отворете го в прегледа: <DataFile file=\"sample-asset.json\" />"
 
-#. table cell
-#: site/example-document.md:66
-msgid "Used in"
-msgstr "Използва се в"
+#~ msgid "In the homework repository: `data/sample-asset.json`. Open it in VSCode to see it with colours and to fold the parts you do not need."
+#~ msgstr "В homework repository: `data/sample-asset.json`. Отворете го във VSCode, за да го видите с цветове и да свиете частите, които не ви трябват."
 
-#. table cell
-#: site/example-document.md:68
-msgid "a flat list of 79 key/value records `{ group, item, code, label, value }` that must be grouped"
-msgstr "плосък списък от 79 записа ключ/стойност `{ group, item, code, label, value }`, които трябва да се групират"
+#~ msgid "Sample data"
+#~ msgstr "Примерни данни"
 
-#. table cell
-#: site/example-document.md:68
-msgid "sessions 4, 7 and 8"
-msgstr "занятия 4, 7 и 8"
+#~ msgid "In every runnable example on this site, the variable `doc` holds this document. It is like the `doc` a check rule receives: the **report** of one device."
+#~ msgstr "Във всеки пример с бутон Run на този сайт variable `doc` съдържа този документ. Той е като `doc`, който получава правилото за проверка: **отчетът** на едно устройство."
 
-#. table cell
-#: site/example-document.md:69
-msgid "dictionaries keyed by ids, with dots in the keys; dates and versions in mixed formats"
-msgstr "dictionaries с ключове id, с точки в ключовете; дати и версии в смесени формати"
+#~ msgid "The other data files of the homework"
+#~ msgstr "Другите файлове с данни на домашните"
 
-#. table cell
-#: site/example-document.md:69
-msgid "sessions 5 - 8"
-msgstr "занятия 5 - 8"
+#~ msgid "Some tasks use bigger made-up documents, in the other shapes the real data comes in. They are in the same folder `data/` of the homework repository:"
+#~ msgstr "Някои задачи използват по-големи измислени документи - в другите форми, в които идват истинските данни. Те са в същата папка `data/` на homework repository:"
 
-#. table cell
-#: site/example-document.md:70
-msgid "the same deep document twice: nested (`_source`) and as a flattened export (`fields`, where every key is a whole path: `\"a.b.c\": [value]`)"
-msgstr "един и същ дълбок документ два пъти: вложен (`_source`) и като сплескан (flattened) експорт (`fields`, където всеки ключ е цял път: `\"a.b.c\": [value]`)"
+#~ msgid "File"
+#~ msgstr "Файл"
 
-#. table cell
-#: site/example-document.md:70
-msgid "sessions 6 and 8"
-msgstr "занятия 6 и 8"
+#~ msgid "Shape"
+#~ msgstr "Форма"
 
-#. table cell
-#: site/example-document.md:71
-msgid "[reports/](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework/tree/main/data/reports)"
-msgstr "[reports/](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework/tree/main/data/reports)"
+#~ msgid "Used in"
+#~ msgstr "Използва се в"
 
-#. table cell
-#: site/example-document.md:71
-msgid "five small reports in the shape of `doc`, for running a rule on a folder: <DataFile file=\"reports/lab-dev-01.json\" /> fine, <DataFile file=\"reports/lab-dev-02.json\" /> with problems, <DataFile file=\"reports/lab-dev-03.json\" /> another model, <DataFile file=\"reports/lab-dev-04.json\" /> with missing parts, and <DataFile file=\"reports/lab-dev-05.json\" /> not valid JSON - on purpose"
-msgstr "пет малки доклада във формата на `doc`, за пускане на правило върху папка: <DataFile file=\"reports/lab-dev-01.json\" /> е наред, <DataFile file=\"reports/lab-dev-02.json\" /> има проблеми, <DataFile file=\"reports/lab-dev-03.json\" /> е друг модел, <DataFile file=\"reports/lab-dev-04.json\" /> има липсващи части, а <DataFile file=\"reports/lab-dev-05.json\" /> не е валиден JSON - нарочно"
+#~ msgid "a flat list of 79 key/value records `{ group, item, code, label, value }` that must be grouped"
+#~ msgstr "плосък списък от 79 записа ключ/стойност `{ group, item, code, label, value }`, които трябва да се групират"
 
-#. table cell
-#: site/example-document.md:71
-msgid "sessions 9 and 10"
-msgstr "занятия 9 и 10"
+#~ msgid "sessions 4, 7 and 8"
+#~ msgstr "занятия 4, 7 и 8"
 
-#. paragraph
-#: site/example-document.md:73
-msgid "Each task file says at the top which file it uses and what to look for in it."
-msgstr "Всеки файл със задача казва в началото кой файл използва и какво да търсите в него."
+#~ msgid "dictionaries keyed by ids, with dots in the keys; dates and versions in mixed formats"
+#~ msgstr "dictionaries с ключове id, с точки в ключовете; дати и версии в смесени формати"
+
+#~ msgid "sessions 5 - 8"
+#~ msgstr "занятия 5 - 8"
+
+#~ msgid "the same deep document twice: nested (`_source`) and as a flattened export (`fields`, where every key is a whole path: `\"a.b.c\": [value]`)"
+#~ msgstr "един и същ дълбок документ два пъти: вложен (`_source`) и като сплескан (flattened) експорт (`fields`, където всеки ключ е цял път: `\"a.b.c\": [value]`)"
+
+#~ msgid "sessions 6 and 8"
+#~ msgstr "занятия 6 и 8"
+
+#~ msgid "[reports/](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework/tree/main/data/reports)"
+#~ msgstr "[reports/](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework/tree/main/data/reports)"
+
+#~ msgid "five small reports in the shape of `doc`, for running a rule on a folder: <DataFile file=\"reports/lab-dev-01.json\" /> fine, <DataFile file=\"reports/lab-dev-02.json\" /> with problems, <DataFile file=\"reports/lab-dev-03.json\" /> another model, <DataFile file=\"reports/lab-dev-04.json\" /> with missing parts, and <DataFile file=\"reports/lab-dev-05.json\" /> not valid JSON - on purpose"
+#~ msgstr "пет малки доклада във формата на `doc`, за пускане на правило върху папка: <DataFile file=\"reports/lab-dev-01.json\" /> е наред, <DataFile file=\"reports/lab-dev-02.json\" /> има проблеми, <DataFile file=\"reports/lab-dev-03.json\" /> е друг модел, <DataFile file=\"reports/lab-dev-04.json\" /> има липсващи части, а <DataFile file=\"reports/lab-dev-05.json\" /> не е валиден JSON - нарочно"
+
+#~ msgid "sessions 9 and 10"
+#~ msgstr "занятия 9 и 10"
+
+#~ msgid "Each task file says at the top which file it uses and what to look for in it."
+#~ msgstr "Всеки файл със задача казва в началото кой файл използва и какво да търсите в него."
 
 #~ msgid "The example JSON document"
 #~ msgstr "Примерният JSON документ"

@@ -34,7 +34,7 @@ the JSON a device sends.
 :::
 
 The whole document, with a map of its parts and tips on how to print it:
-[The example JSON document](./example-document). There, a click on a file name
+[`doc`: the example document](./example-document). There, a click on a file name
 opens the file in a viewer: as a tree, as a list of all paths and values, or as
 tables. A click on a value shows the path to it, the way your code reads it.
 

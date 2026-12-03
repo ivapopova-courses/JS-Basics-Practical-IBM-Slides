@@ -6,7 +6,7 @@ title: 1. Getting started
 
 <div class="lecture-meta">
   <span>Session 1</span><span>practice: set up your tools and the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**
@@ -542,10 +542,11 @@ console.log("The model is " + doc.overview.model);
 ```
 
 `console.log(...)` prints its value - our main tool to see what a program does.
-`doc` is the example JSON document; it is ready in every example on this site.
+`doc` is the example JSON document (the file <DataFile file="sample-asset.json" />); it is ready in
+every example on this site.
 
 The whole document, with a map of its parts, is on the page
-[Sample data](../example-document).
+[`doc`: the example document](../example-document).
 
 ### In the browser
 

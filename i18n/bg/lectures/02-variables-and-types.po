@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-16\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,8 +25,8 @@ msgstr "<span>Занятие 2</span><span>упражнения: <code>02-variab
 
 #. html
 #: site/lectures/02-variables-and-types.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:12
@@ -797,6 +797,9 @@ msgstr "Eloquent JavaScript (4-то издание): [Values, Types, and Operato
 #: site/lectures/02-variables-and-types.md:508
 msgid "**Next session:** comparisons, logical operators, conditions and loops - and the `if` of the sample rule."
 msgstr "**Следващото занятие:** сравнения, логически оператори, условия и loops - и `if` от примерното правило."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
 
 #~ msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework) in VSCode (first time: see [How to use these pages](/how-to#practice-and-homework); before the session: `git pull upstream main`) and run the tasks from the terminal, in the repository root:"
 #~ msgstr "Отворете във VSCode вашето копие на [Homework repository](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework) (първия път: вижте [Как да ползвате тези страници](/how-to#practice-and-homework); преди занятието: `git pull upstream main`) и пускайте задачите от терминала, в основната папка на repository-то:"

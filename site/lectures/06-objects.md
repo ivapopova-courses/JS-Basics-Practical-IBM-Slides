@@ -6,7 +6,7 @@ title: 6. Objects, deep paths and data shapes
 
 <div class="lecture-meta">
   <span>Session 6</span><span>practice: <code>06-objects/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**

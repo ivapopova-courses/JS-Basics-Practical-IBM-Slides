@@ -51,7 +51,8 @@ const course = defineCourse({
         { text: 'Agenda', link: '/agenda' },
         { text: 'Calendar', link: '/calendar' },
         { text: 'How to use these pages', link: '/how-to' },
-        { text: 'Sample data', link: '/example-document' },
+        { text: 'doc: the example document', link: '/example-document' },
+        { text: 'Data files', link: '/data-files' },
         { text: 'Animations', link: '/under-the-hood' },
         { text: 'Final project', link: '/project' },
         { text: 'The trainer', link: '/trainer' }

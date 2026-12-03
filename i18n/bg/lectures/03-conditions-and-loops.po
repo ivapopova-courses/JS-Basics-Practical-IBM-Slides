@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-16\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,8 +25,8 @@ msgstr "<span>Занятие 3</span><span>упражнения: <code>03-condit
 
 #. html
 #: site/lectures/03-conditions-and-loops.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:12
@@ -1442,6 +1442,9 @@ msgstr "You Don't Know JS Yet: [Equal...ish](https://github.com/getify/You-Dont-
 #: site/lectures/03-conditions-and-loops.md:1370
 msgid "**Next session:** arrays - lists of models, drives and records. The `model !== \"XR-210\" && model !== \"XR-220\"` of today's rule becomes an allow-list: `![\"XR-210\", \"XR-220\"].includes(model)`."
 msgstr "**Следващото занятие:** arrays - списъци от модели, дискове и записи. `model !== \"XR-210\" && model !== \"XR-220\"` от днешното правило става allow-list: `![\"XR-210\", \"XR-220\"].includes(model)`."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
 
 #~ msgid "repeat work with `for`, `while` and `do...while`, and control loops with `break` and `continue`."
 #~ msgstr "повтаряте действия с `for`, `while` и `do...while` и да управлявате loops с `break` и `continue`."

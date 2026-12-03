@@ -6,7 +6,7 @@ title: 4. Arrays and lists of records
 
 <div class="lecture-meta">
   <span>Session 4</span><span>practice: <code>04-arrays-and-records/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**

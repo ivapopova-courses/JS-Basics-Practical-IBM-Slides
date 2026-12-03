@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -65,8 +65,13 @@ msgstr "Как да ползвате тези страници"
 
 #. side menu
 #: site/.vitepress/config.mjs
-msgid "Sample data"
-msgstr "Примерни данни"
+msgid "doc: the example document"
+msgstr "doc: примерният документ"
+
+#. side menu
+#: site/.vitepress/config.mjs
+msgid "Data files"
+msgstr "Файлове с данни"
 
 #. side menu
 #: site/.vitepress/config.mjs
@@ -132,6 +137,9 @@ msgstr "9. JSON, Node.js, модули"
 #: site/.vitepress/config.mjs
 msgid "10. Tests, types, Git"
 msgstr "10. Тестове, типове, Git"
+
+#~ msgid "Sample data"
+#~ msgstr "Примерни данни"
 
 #~ msgid "Example JSON document"
 #~ msgstr "Примерният JSON документ"

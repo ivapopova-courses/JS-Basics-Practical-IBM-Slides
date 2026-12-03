@@ -6,7 +6,7 @@ title: 9. JSON, Node.js, modules, errors
 
 <div class="lecture-meta">
   <span>Session 9</span><span>practice: <code>09-json-node-modules-errors/</code> in the homework repository</span>
-  <span><a href="../example-document"><code>doc</code>: the example JSON document</a></span>
+  <span><a href="../example-document"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>
 </div>
 
 **Today you will learn to:**

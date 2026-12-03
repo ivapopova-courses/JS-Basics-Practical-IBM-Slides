@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,8 +25,8 @@ msgstr "<span>Занятие 1</span><span>упражнения: настрой�
 
 #. html
 #: site/lectures/01-getting-started.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:12
@@ -224,7 +224,7 @@ msgid "Session"
 msgstr "Занятие"
 
 #. table cell
-#: site/lectures/01-getting-started.md:112 site/lectures/01-getting-started.md:756
+#: site/lectures/01-getting-started.md:112 site/lectures/01-getting-started.md:757
 msgid "Topic"
 msgstr "Тема"
 
@@ -1180,478 +1180,490 @@ msgstr "Най-бързият начин: натиснете **Run** под ко
 
 #. paragraph
 #: site/lectures/01-getting-started.md:544
-msgid "`console.log(...)` prints its value - our main tool to see what a program does. `doc` is the example JSON document; it is ready in every example on this site."
-msgstr "`console.log(...)` отпечатва стойността си - основният ни инструмент, за да видим какво прави една програма. `doc` е примерният JSON документ; той е готов във всеки пример на този сайт."
+msgid "`console.log(...)` prints its value - our main tool to see what a program does. `doc` is the example JSON document (the file <DataFile file=\"sample-asset.json\" />); it is ready in every example on this site."
+msgstr "`console.log(...)` отпечатва стойността си - основният ни инструмент, за да видим какво прави една програма. `doc` е примерният JSON документ (файлът <DataFile file=\"sample-asset.json\" />); той е готов във всеки пример на този сайт."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:547
-msgid "The whole document, with a map of its parts, is on the page [Sample data](../example-document)."
-msgstr "Целият документ, с карта на частите му, е на страницата [Примерни данни](../example-document)."
+#: site/lectures/01-getting-started.md:548
+msgid "The whole document, with a map of its parts, is on the page [`doc`: the example document](../example-document)."
+msgstr "Целият документ, с карта на частите му, е на страницата [`doc`: примерният документ](../example-document)."
 
 #. heading 3
-#: site/lectures/01-getting-started.md:550
+#: site/lectures/01-getting-started.md:551
 msgid "In the browser"
 msgstr "В браузъра"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:552
+#: site/lectures/01-getting-started.md:553
 msgid "Every browser has developer tools with a **console**: press `F12` (or `Ctrl+Shift+I`, macOS `Cmd+Option+I`) and open the **Console** tab. Type JavaScript and press `Enter`:"
 msgstr "Всеки браузър има инструменти за разработчици с **конзола**: натиснете `F12` (или `Ctrl+Shift+I`, macOS `Cmd+Option+I`) и отворете таба **Console**. Пишете JavaScript и натиснете `Enter`:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:560
+#: site/lectures/01-getting-started.md:561
 msgid "A web page includes JavaScript with the `<script>` element - the code itself, or a file with `src`:"
 msgstr "Уеб страницата включва JavaScript с елемента `<script>` - самия код или файл чрез `src`:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:571
+#: site/lectures/01-getting-started.md:572
 msgid "With `src`, the code between the tags is **ignored**."
 msgstr "Със `src` кодът между таговете се **пренебрегва**."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:572
+#: site/lectures/01-getting-started.md:573
 msgid "A page can have many `<script>` elements, in `<head>` or `<body>`."
 msgstr "Една страница може да има много елементи `<script>`, в `<head>` или в `<body>`."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:573
+#: site/lectures/01-getting-started.md:574
 msgid "The browser reads the page from top to bottom and **stops** at a script until it has run. Put scripts at the end of `<body>`, or add `defer` to a script in `<head>` (`<script src=\"app.js\" defer></script>`), so that the page shows first."
 msgstr "Браузърът чете страницата отгоре надолу и **спира** при скрипт, докато той не се изпълни. Слагайте скриптовете в края на `<body>` или добавете `defer` към скрипт в `<head>` (`<script src=\"app.js\" defer></script>`), за да се покаже страницата първо."
 
 #. heading 3
-#: site/lectures/01-getting-started.md:577
+#: site/lectures/01-getting-started.md:578
 msgid "With Node.js in the terminal"
 msgstr "С Node.js в терминала"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:579
+#: site/lectures/01-getting-started.md:580
 msgid "This is how you run the practice tasks, and how you will test rules locally (session 9). Create a file `hello.js`:"
 msgstr "Така изпълнявате задачите за упражнение и така ще тествате правила локално (занятие 9). Създайте файл `hello.js`:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:587
+#: site/lectures/01-getting-started.md:588
 msgid "and run it from the terminal, in the folder of the file:"
 msgstr "и го изпълнете от терминала, в папката на файла:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:593
+#: site/lectures/01-getting-started.md:594
 msgid "Before the cursor, the terminal always shows the **prompt**. It ends with the **current folder**: a command works on the files of this folder, so `node hello.js` works only in the folder of `hello.js`. Look at the prompt before you press `Enter` - most \"file not found\" errors come from a command typed in the wrong folder."
 msgstr "Преди курсора терминалът винаги показва **промпт** (prompt). Той завършва с **текущата папка**: командата работи с файловете на тази папка, затова `node hello.js` работи само в папката на `hello.js`. Поглеждайте промпта, преди да натиснете `Enter` - повечето грешки \"file not found\" идват от команда, написана в грешната папка."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:599
+#: site/lectures/01-getting-started.md:600
 msgid "![The parts of the prompt: PS for PowerShell, the current folder, then your command; under it what the program prints, then the prompt again](/diagrams/terminal-prompt.svg){.diagram width=920 height=290}"
 msgstr "![Частите на промпта: PS за PowerShell, текущата папка, после вашата команда; под нея това, което програмата отпечатва, после отново промптът](/diagrams/terminal-prompt.svg){.diagram width=920 height=290}"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:601
+#: site/lectures/01-getting-started.md:602
 msgid "In VSCode: open the folder, open the terminal (`` Ctrl+` ``), type `node hello.js`. (A `.vscode/tasks.json` file and `Ctrl+Shift+B` can do the same - the terminal is simpler.) VSCode can also run and debug a file with **Run > Run Without Debugging** (`Ctrl+F5`)."
 msgstr "Във VSCode: отворете папката, отворете терминала (`` Ctrl+` ``), напишете `node hello.js`. (Файл `.vscode/tasks.json` и `Ctrl+Shift+B` могат да направят същото - терминалът е по-прост.) VSCode може и да изпълни и debug-не файл с **Run > Run Without Debugging** (`Ctrl+F5`)."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:606
+#: site/lectures/01-getting-started.md:607
 msgid "`node` without a file starts an interactive console (a *REPL*): type JavaScript, see the result; `.exit` or `Ctrl+C` twice to leave."
 msgstr "`node` без файл стартира интерактивна конзола (*REPL*): пишете JavaScript, виждате резултата; `.exit` или два пъти `Ctrl+C` за изход."
 
 #. heading 2
-#: site/lectures/01-getting-started.md:609
+#: site/lectures/01-getting-started.md:610
 msgid "7. How a program runs"
 msgstr "7. Как се изпълнява една програма"
 
 #. heading 3
-#: site/lectures/01-getting-started.md:611
+#: site/lectures/01-getting-started.md:612
 msgid "Machine code, compilers and interpreters"
 msgstr "Машинен код, компилатори и интерпретатори"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:613
+#: site/lectures/01-getting-started.md:614
 msgid "The processor understands only **machine code** - very simple instructions in binary. Every program in a \"human\" language must be translated first. There are two classic ways:"
 msgstr "Процесорът разбира само **машинен код** - много прости инструкции в двоичен вид. Всяка програма на \"човешки\" език трябва първо да бъде преведена. Има два класически начина:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:617
+#: site/lectures/01-getting-started.md:618
 msgid "A **compiler** translates the **whole** program into machine code first; then the translated program runs. Like a translator who reads the whole book first, then translates it. (C, C++, Go)"
 msgstr "**Компилаторът** превежда **цялата** програма на машинен код първо; после преведената програма се изпълнява. Като преводач, който първо прочита цялата книга, а после я превежда. (C, C++, Go)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:620
+#: site/lectures/01-getting-started.md:621
 msgid "An **interpreter** translates one statement, runs it, then goes on to the next. Like an interpreter who translates sentence by sentence. (JavaScript, Python, PHP, Ruby were designed this way.)"
 msgstr "**Интерпретаторът** превежда една инструкция, изпълнява я и продължава със следващата. Като преводач, който превежда изречение по изречение. (JavaScript, Python, PHP, Ruby са замислени така.)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:624
+#: site/lectures/01-getting-started.md:625
 msgid "Modern **JavaScript engines** combine both: they start running the code quickly, watch which parts run often, and compile those \"hot\" parts into fast machine code while the program runs (*just-in-time*, JIT, compilation)."
 msgstr "Модерните **JavaScript engines** съчетават двете: започват да изпълняват кода бързо, следят кои части се изпълняват често и компилират тези \"горещи\" части до бърз машинен код, докато програмата работи (*just-in-time*, JIT, компилация)."
 
 #. heading 3
-#: site/lectures/01-getting-started.md:628
+#: site/lectures/01-getting-started.md:629
 msgid "The JavaScript engine"
 msgstr "JavaScript engine-ът"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:630
+#: site/lectures/01-getting-started.md:631
 msgid "The **engine** is the program that runs JavaScript: **V8** (Chrome, Node.js, and many other programs), SpiderMonkey (Firefox), JavaScriptCore (Safari). Roughly:"
 msgstr "**Engine**-ът е програмата, която изпълнява JavaScript: **V8** (Chrome, Node.js и много други програми), SpiderMonkey (Firefox), JavaScriptCore (Safari). Грубо казано:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:633
+#: site/lectures/01-getting-started.md:634
 msgid "it splits the text into **tokens** (words: `let`, `x`, `=`, `5`);"
 msgstr "разделя текста на **tokens** (думи: `let`, `x`, `=`, `5`);"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:634
+#: site/lectures/01-getting-started.md:635
 msgid "it builds a tree of the program's structure (the **AST**, abstract syntax tree); a syntax error is found here, before anything runs;"
 msgstr "изгражда дърво на структурата на програмата (**AST**, abstract syntax tree); синтактичната грешка се открива тук, преди нещо да се изпълни;"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:636
+#: site/lectures/01-getting-started.md:637
 msgid "it turns the tree into **bytecode** and runs it;"
 msgstr "превръща дървото в **bytecode** и го изпълнява;"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:637
+#: site/lectures/01-getting-started.md:638
 msgid "it compiles the \"hot\" code into optimised machine code."
 msgstr "компилира \"горещия\" код до оптимизиран машинен код."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:639
+#: site/lectures/01-getting-started.md:640
 msgid "The engine knows only the **language**. Everything else comes from the **environment** that hosts it: the browser gives `document` and `alert`, Node.js gives `process` and files, and your rule engine gives `emit` and the `doc` of each report. `console` is given by almost every environment."
 msgstr "Engine-ът познава само **езика**. Всичко останало идва от **средата** (environment), която го приютява: браузърът дава `document` и `alert`, Node.js дава `process` и файловете, а вашият rule engine дава `emit` и `doc` на всеки отчет. `console` се дава от почти всяка среда."
 
 #. box title
-#: site/lectures/01-getting-started.md:644 site/lectures/01-getting-started.md:702 site/lectures/01-getting-started.md:724
+#: site/lectures/01-getting-started.md:645 site/lectures/01-getting-started.md:703 site/lectures/01-getting-started.md:725
 msgid "Animation"
 msgstr "Анимация"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:645
+#: site/lectures/01-getting-started.md:646
 msgid "**How JavaScript runs your code:** [1. Translators](../animations/jsEngine.html#1){target=\"_blank\"}, [2. Tokens](../animations/jsEngine.html#2){target=\"_blank\"}, [3. AST](../animations/jsEngine.html#3){target=\"_blank\"}, [4. Two phases](../animations/jsEngine.html#4){target=\"_blank\"}, [5. Engine and environment](../animations/jsEngine.html#5){target=\"_blank\"}, [6. Bytecode (advanced)](../animations/jsEngine.html#6){target=\"_blank\"}, [7. Hot code (advanced)](../animations/jsEngine.html#7){target=\"_blank\"}"
 msgstr "**Как JavaScript изпълнява кода ви:** [1. Преводачи](../animations/jsEngine.html#1){target=\"_blank\"}, [2. Tokens](../animations/jsEngine.html#2){target=\"_blank\"}, [3. AST](../animations/jsEngine.html#3){target=\"_blank\"}, [4. Двете фази](../animations/jsEngine.html#4){target=\"_blank\"}, [5. Engine и среда](../animations/jsEngine.html#5){target=\"_blank\"}, [6. Bytecode (advanced)](../animations/jsEngine.html#6){target=\"_blank\"}, [7. Горещ код (advanced)](../animations/jsEngine.html#7){target=\"_blank\"}"
 
 #. heading 2
-#: site/lectures/01-getting-started.md:655
+#: site/lectures/01-getting-started.md:656
 msgid "8. The structure of a program"
 msgstr "8. Структурата на една програма"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:657
+#: site/lectures/01-getting-started.md:658
 msgid "A JavaScript program is a sequence of **statements** - instructions, run one after the other, **from top to bottom**. Conditions, loops and functions (sessions 3-5) change that order."
 msgstr "Една JavaScript програма е поредица от **statements** - инструкции, изпълнявани една след друга, **отгоре надолу**. Условията, loops и функциите (занятия 3-5) променят този ред."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:661
+#: site/lectures/01-getting-started.md:662
 msgid "A **statement** does something: `let answer = 42;`, `console.log(answer);`."
 msgstr "**Statement** прави нещо: `let answer = 42;`, `console.log(answer);`."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:662
+#: site/lectures/01-getting-started.md:663
 msgid "An **expression** gives a value: `42`, `answer`, `2 + 3`, `doc.overview.model`. Expressions are the parts statements are built from."
 msgstr "**Expression** дава стойност: `42`, `answer`, `2 + 3`, `doc.overview.model`. Expressions са частите, от които се изграждат statements."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:664
+#: site/lectures/01-getting-started.md:665
 msgid "Statements end with `;`."
 msgstr "Statements завършват с `;`."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:665
+#: site/lectures/01-getting-started.md:666
 msgid "A group of statements in `{` `}` is a **block**."
 msgstr "Група statements във `{` `}` е **блок**."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:666
+#: site/lectures/01-getting-started.md:667
 msgid "`//` starts a **comment**: text for people, ignored by JavaScript."
 msgstr "`//` започва **коментар**: текст за хората, който JavaScript пренебрегва."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:668
+#: site/lectures/01-getting-started.md:669
 msgid "Compared with a natural language:"
 msgstr "В сравнение с естествен език:"
 
 #. table cell
-#: site/lectures/01-getting-started.md:670
+#: site/lectures/01-getting-started.md:671
 msgid "A language like English"
 msgstr "Език като българския"
 
 #. table cell
-#: site/lectures/01-getting-started.md:670 site/lectures/01-getting-started.md:763
+#: site/lectures/01-getting-started.md:671 site/lectures/01-getting-started.md:764
 msgid "JavaScript"
 msgstr "JavaScript"
 
 #. table cell
-#: site/lectures/01-getting-started.md:672
+#: site/lectures/01-getting-started.md:673
 msgid "a book, a story"
 msgstr "книга, разказ"
 
 #. table cell
-#: site/lectures/01-getting-started.md:672
+#: site/lectures/01-getting-started.md:673
 msgid "a program, a script"
 msgstr "програма, скрипт"
 
 #. table cell
-#: site/lectures/01-getting-started.md:673
+#: site/lectures/01-getting-started.md:674
 msgid "a paragraph"
 msgstr "абзац"
 
 #. table cell
-#: site/lectures/01-getting-started.md:673
+#: site/lectures/01-getting-started.md:674
 msgid "a block `{ ... }`"
 msgstr "блок `{ ... }`"
 
 #. table cell
-#: site/lectures/01-getting-started.md:674
+#: site/lectures/01-getting-started.md:675
 msgid "a sentence"
 msgstr "изречение"
 
 #. table cell
-#: site/lectures/01-getting-started.md:674
+#: site/lectures/01-getting-started.md:675
 msgid "a statement"
 msgstr "statement"
 
 #. table cell
-#: site/lectures/01-getting-started.md:675
+#: site/lectures/01-getting-started.md:676
 msgid "a word"
 msgstr "дума"
 
 #. table cell
-#: site/lectures/01-getting-started.md:675
+#: site/lectures/01-getting-started.md:676
 msgid "a token"
 msgstr "token"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:696
+#: site/lectures/01-getting-started.md:697
 msgid "Browser examples often use `alert(\"Welcome\")` and `document.body.style.backgroundColor = \"red\"` - these work only in a browser (`alert` and `document` come from the browser, not from the language). In this site they would show a message box and colour the page; in Node.js and in a rule engine they do not exist."
 msgstr "Примерите за браузъра често използват `alert(\"Welcome\")` и `document.body.style.backgroundColor = \"red\"` - те работят само в браузъра (`alert` и `document` идват от браузъра, а не от езика). В този сайт те биха показали прозорче със съобщение и биха оцветили страницата; в Node.js и в rule engine те не съществуват."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:703
+#: site/lectures/01-getting-started.md:704
 msgid "**How an expression is evaluated:** [6. Statement vs expression (advanced)](../animations/expressionEvaluation.html#6){target=\"_blank\"}"
 msgstr "**Как се изчислява един израз:** [6. Statement срещу expression (advanced)](../animations/expressionEvaluation.html#6){target=\"_blank\"}"
 
 #. heading 2
-#: site/lectures/01-getting-started.md:706
+#: site/lectures/01-getting-started.md:707
 msgid "9. What is a variable?"
 msgstr "9. Какво е variable?"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:708
+#: site/lectures/01-getting-started.md:709
 msgid "A **variable** is like a label on a box: the box holds a value, and the label is the name you use to reach it. More exactly, a variable is a **name** for a place in memory (RAM) that holds a value the program needs. You choose the name, following a few rules (lecture 2). Once the variable exists, you can store values in it and read them back."
 msgstr "**Variable** е като етикет на кутия: кутията съдържа стойност, а етикетът е името, с което я достигате. По-точно, variable е **име** на място в паметта (RAM), което пази стойност, нужна на програмата. Вие избирате името, като спазвате няколко правила (лекция 2). Щом variable-ата съществува, можете да записвате стойности в нея и да ги четете обратно."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:725
+#: site/lectures/01-getting-started.md:726
 msgid "**Variables in memory:** [1. Declaring and assigning](../animations/variablesInMemory.html#1){target=\"_blank\"}"
 msgstr "**Variables в паметта:** [1. Деклариране и присвояване](../animations/variablesInMemory.html#1){target=\"_blank\"}"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:728
+#: site/lectures/01-getting-started.md:729
 msgid "On the report - variables give names to the values a rule reads:"
 msgstr "В отчета - variables дават имена на стойностите, които правилото чете:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:736
+#: site/lectures/01-getting-started.md:737
 msgid "How to declare variables (`let`, `const`), how to name them, and what types of values they hold is the start of [lecture 2](/lectures/02-variables-and-types)."
 msgstr "Как се декларират variables (`let`, `const`), как се именуват и какви типове стойности съдържат е началото на [лекция 2](/lectures/02-variables-and-types)."
 
 #. heading 2
-#: site/lectures/01-getting-started.md:739
+#: site/lectures/01-getting-started.md:740
 msgid "10. Practice"
 msgstr "10. Упражнения"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:741
+#: site/lectures/01-getting-started.md:742
 msgid "In class, step by step:"
 msgstr "В час, стъпка по стъпка:"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:743
+#: site/lectures/01-getting-started.md:744
 msgid "Check `node -v` and `git -v` in a terminal; set `user.name` and `user.email`."
 msgstr "Проверете `node -v` и `git -v` в терминал; задайте `user.name` и `user.email`."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:744
+#: site/lectures/01-getting-started.md:745
 msgid "Create `JS_Basics_Course/playground/`, open it in VSCode, create `hello.js` with two `console.log` lines, and run it with `node hello.js`."
 msgstr "Създайте `JS_Basics_Course/playground/`, отворете я във VSCode, създайте `hello.js` с два реда `console.log` и я изпълнете с `node hello.js`."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:746
+#: site/lectures/01-getting-started.md:747
 msgid "Make it a repository: `git init`, `git add .`, `git commit -m \"Add hello.js\"`. Look at `git status` and `git log --oneline` before and after."
 msgstr "Направете я repository: `git init`, `git add .`, `git commit -m \"Add hello.js\"`. Погледнете `git status` и `git log --oneline` преди и след това."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:748
+#: site/lectures/01-getting-started.md:749
 msgid "Create an empty repository on GitHub, connect it with `git remote add origin ...`, and `git push -u origin main`. Refresh the page on GitHub."
 msgstr "Създайте празно repository в GitHub, свържете го с `git remote add origin ...` и направете `git push -u origin main`. Презаредете страницата в GitHub."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:750
+#: site/lectures/01-getting-started.md:751
 msgid "Change `hello.js`, commit, push again - once with commands, once with the Source Control view of VSCode."
 msgstr "Променете `hello.js`, направете commit и push отново - веднъж с команди, веднъж с изгледа Source Control на VSCode."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:752
+#: site/lectures/01-getting-started.md:753
 msgid "Clone the Labs repository, and set up the Homework repository as in section 4."
 msgstr "Клонирайте Labs repository и настройте Homework repository, както е в раздел 4."
 
 #. heading 2
-#: site/lectures/01-getting-started.md:754
+#: site/lectures/01-getting-started.md:755
 msgid "Summary"
 msgstr "Обобщение"
 
 #. table cell
-#: site/lectures/01-getting-started.md:756
+#: site/lectures/01-getting-started.md:757
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/01-getting-started.md:758
+#: site/lectures/01-getting-started.md:759
 msgid "The course"
 msgstr "Курсът"
 
 #. table cell
-#: site/lectures/01-getting-started.md:758
+#: site/lectures/01-getting-started.md:759
 msgid "Rules over JSON reports; 10 sessions; the site, Homework and Labs repositories; a helper library as the project"
 msgstr "Правила върху JSON отчети; 10 занятия; сайтът, Homework и Labs repositories; библиотека с helper функции като проект"
 
 #. table cell
-#: site/lectures/01-getting-started.md:759
+#: site/lectures/01-getting-started.md:760
 msgid "Tools"
 msgstr "Инструменти"
 
 #. table cell
-#: site/lectures/01-getting-started.md:759
+#: site/lectures/01-getting-started.md:760
 msgid "Node.js LTS (`node -v`), VSCode, Git (`git -v`), a GitHub account"
 msgstr "Node.js LTS (`node -v`), VSCode, Git (`git -v`), акаунт в GitHub"
 
 #. table cell
-#: site/lectures/01-getting-started.md:760
+#: site/lectures/01-getting-started.md:761
 msgid "VSCode"
 msgstr "VSCode"
 
 #. table cell
-#: site/lectures/01-getting-started.md:760
+#: site/lectures/01-getting-started.md:761
 msgid "Open a folder; `Ctrl+Shift+P` Command Palette; `` Ctrl+` `` terminal; Source Control view"
 msgstr "Отворете папка; `Ctrl+Shift+P` Command Palette; `` Ctrl+` `` терминал; изгледът Source Control"
 
 #. table cell
-#: site/lectures/01-getting-started.md:761
+#: site/lectures/01-getting-started.md:762
 msgid "Git"
 msgstr "Git"
 
 #. table cell
-#: site/lectures/01-getting-started.md:761
+#: site/lectures/01-getting-started.md:762
 msgid "Working directory -> `git add` -> staging -> `git commit` -> repository; `status`, `log`, `.gitignore`"
 msgstr "Работна директория -> `git add` -> staging -> `git commit` -> repository; `status`, `log`, `.gitignore`"
 
 #. table cell
-#: site/lectures/01-getting-started.md:762
+#: site/lectures/01-getting-started.md:763
 msgid "GitHub"
 msgstr "GitHub"
 
 #. table cell
-#: site/lectures/01-getting-started.md:763
+#: site/lectures/01-getting-started.md:764
 msgid "The language of the web, also in Node.js and inside other programs (rule engines); standard: ECMAScript, a new version every year"
 msgstr "Езикът на уеба, също и в Node.js и в други програми (rule engines); стандарт: ECMAScript, нова версия всяка година"
 
 #. table cell
-#: site/lectures/01-getting-started.md:764
+#: site/lectures/01-getting-started.md:765
 msgid "Running it"
 msgstr "Изпълнение"
 
 #. table cell
-#: site/lectures/01-getting-started.md:764
+#: site/lectures/01-getting-started.md:765
 msgid "The Run buttons of this site; the browser console (`F12`); `node file.js` in the terminal"
 msgstr "Бутоните Run на този сайт; конзолата на браузъра (`F12`); `node file.js` в терминала"
 
 #. table cell
-#: site/lectures/01-getting-started.md:765
+#: site/lectures/01-getting-started.md:766
 msgid "How it runs"
 msgstr "Как се изпълнява"
 
 #. table cell
-#: site/lectures/01-getting-started.md:765
+#: site/lectures/01-getting-started.md:766
 msgid "Engine (V8): tokens -> AST -> bytecode -> hot code; the environment gives `console`, `document`, `emit`"
 msgstr "Engine (V8): tokens -> AST -> bytecode -> горещ код; средата дава `console`, `document`, `emit`"
 
 #. table cell
-#: site/lectures/01-getting-started.md:766
+#: site/lectures/01-getting-started.md:767
 msgid "Structure"
 msgstr "Структура"
 
 #. table cell
-#: site/lectures/01-getting-started.md:766
+#: site/lectures/01-getting-started.md:767
 msgid "Statements run top to bottom, end with `;`; expressions give values; blocks `{ }`; comments `//`"
 msgstr "Statements се изпълняват отгоре надолу и завършват с `;`; expressions дават стойности; блокове `{ }`; коментари `//`"
 
 #. table cell
-#: site/lectures/01-getting-started.md:767
+#: site/lectures/01-getting-started.md:768
 msgid "Variable"
 msgstr "Variable"
 
 #. table cell
-#: site/lectures/01-getting-started.md:767
+#: site/lectures/01-getting-started.md:768
 msgid "A name for a value in memory; details in lecture 2"
 msgstr "Име на стойност в паметта; подробности в лекция 2"
 
 #. heading 2
-#: site/lectures/01-getting-started.md:769
+#: site/lectures/01-getting-started.md:770
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:771
+#: site/lectures/01-getting-started.md:772
 msgid "Install Node.js (LTS), VSCode and Git, and create a GitHub account (if you do not have one). Check the versions in a terminal."
 msgstr "Инсталирайте Node.js (LTS), VSCode и Git и си създайте акаунт в GitHub (ако нямате). Проверете версиите в терминал."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:773
+#: site/lectures/01-getting-started.md:774
 msgid "Do steps 2-6 of the practice, if you did not finish them in class: a `hello.js` in a repository of your own on GitHub, Labs cloned, Homework set up with `upstream` and `origin` (see the [Homework README](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework#readme))."
 msgstr "Направете стъпки 2-6 от упражненията, ако не сте ги довършили в час: `hello.js` във ваше собствено repository в GitHub, клониран Labs, Homework настроен с `upstream` и `origin` (вижте [README на Homework](https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Homework#readme))."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:777
+#: site/lectures/01-getting-started.md:778
 msgid "Spend 15 minutes in VSCode: the Command Palette, the shortcuts table of section 3, a color theme you like."
 msgstr "Отделете 15 минути във VSCode: Command Palette, таблицата с клавишни комбинации от раздел 3, цветова тема, която ви харесва."
 
 #. paragraph
-#: site/lectures/01-getting-started.md:779
+#: site/lectures/01-getting-started.md:780
 msgid "Think about the course project: which product's reports would you start with?"
 msgstr "Помислете за курсовия проект: с отчетите на кой продукт бихте започнали?"
 
 #. heading 2
-#: site/lectures/01-getting-started.md:781
+#: site/lectures/01-getting-started.md:782
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:783
+#: site/lectures/01-getting-started.md:784
 msgid "VSCode: [documentation](https://code.visualstudio.com/docs), [Basic editing](https://code.visualstudio.com/docs/editor/codebasics), [Using Git in VSCode](https://code.visualstudio.com/docs/sourcecontrol/overview), [Extension Marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace)"
 msgstr "VSCode: [документация](https://code.visualstudio.com/docs), [Basic editing](https://code.visualstudio.com/docs/editor/codebasics), [Using Git in VSCode](https://code.visualstudio.com/docs/sourcecontrol/overview), [Extension Marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:787
+#: site/lectures/01-getting-started.md:788
 msgid "Git: [Pro Git book](https://git-scm.com/book/en/v2) (free; chapters 1-2 cover today), [Adding a local repository to GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github), [Authenticating with the command line](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line)"
 msgstr "Git: [книгата Pro Git](https://git-scm.com/book/en/v2) (безплатна; глави 1-2 покриват днешното), [Adding a local repository to GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github), [Authenticating with the command line](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:790
+#: site/lectures/01-getting-started.md:791
 msgid "JavaScript: [MDN - What is JavaScript?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript), [javascript.info - An introduction](https://javascript.info/intro), [Node.js - Introduction](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)"
 msgstr "JavaScript: [MDN - What is JavaScript?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript), [javascript.info - An introduction](https://javascript.info/intro), [Node.js - Introduction](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:793
+#: site/lectures/01-getting-started.md:794
 msgid "History: [JavaScript on Wikipedia](https://en.wikipedia.org/wiki/JavaScript), [Brendan Eich](https://en.wikipedia.org/wiki/Brendan_Eich), [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/)"
 msgstr "История: [JavaScript в Wikipedia](https://en.wikipedia.org/wiki/JavaScript), [Brendan Eich](https://en.wikipedia.org/wiki/Brendan_Eich), [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:795
+#: site/lectures/01-getting-started.md:796
 msgid "The engine: [V8](https://v8.dev/)"
 msgstr "Engine-ът: [V8](https://v8.dev/)"
 
 #. paragraph
-#: site/lectures/01-getting-started.md:797
+#: site/lectures/01-getting-started.md:798
 msgid "**Next session:** variables, types and operators - `let` and `const`, numbers and strings, and turning the strings of a report into numbers."
 msgstr "**Следващото занятие:** variables, типове и оператори - `let` и `const`, числа и strings и превръщане на strings от отчета в числа."
+
+#~ msgid "`console.log(...)` prints its value - our main tool to see what a program does. `doc` is the example JSON document (the file `data/sample-asset.json`); it is ready in every example on this site."
+#~ msgstr "`console.log(...)` отпечатва стойността си - основният ни инструмент, за да видим какво прави една програма. `doc` е примерният JSON документ (файлът `data/sample-asset.json`); той е готов във всеки пример на този сайт."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+
+#~ msgid "`console.log(...)` prints its value - our main tool to see what a program does. `doc` is the example JSON document; it is ready in every example on this site."
+#~ msgstr "`console.log(...)` отпечатва стойността си - основният ни инструмент, за да видим какво прави една програма. `doc` е примерният JSON документ; той е готов във всеки пример на този сайт."
+
+#~ msgid "The whole document, with a map of its parts, is on the page [Sample data](../example-document)."
+#~ msgstr "Целият документ, с карта на частите му, е на страницата [Примерни данни](../example-document)."
 
 #~ msgid "[Course project](/project)"
 #~ msgstr "[Курсов проект](/project)"

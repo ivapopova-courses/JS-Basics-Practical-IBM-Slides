@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -65,8 +65,8 @@ msgstr "Всички имена и стойности в него са изми�
 
 #. paragraph
 #: site/how-to.md:36
-msgid "The whole document, with a map of its parts and tips on how to print it: [The example JSON document](./example-document). There, a click on a file name opens the file in a viewer: as a tree, as a list of all paths and values, or as tables. A click on a value shows the path to it, the way your code reads it."
-msgstr "Целият документ, с карта на частите му и съвети как да го отпечатате: [Примерният JSON документ](./example-document). Там щракване върху името на файл го отваря в преглед: като дърво, като списък от всички пътища и стойности или като таблици. Щракване върху стойност показва пътя до нея така, както го чете вашият код."
+msgid "The whole document, with a map of its parts and tips on how to print it: [`doc`: the example document](./example-document). There, a click on a file name opens the file in a viewer: as a tree, as a list of all paths and values, or as tables. A click on a value shows the path to it, the way your code reads it."
+msgstr "Целият документ, с карта на частите му и съвети как да го отпечатате: [`doc`: примерният документ](./example-document). Там щракване върху името на файл го отваря в преглед: като дърво, като списък от всички пътища и стойности или като таблици. Щракване върху стойност показва пътя до нея така, както го чете вашият код."
 
 #. heading 2
 #: site/how-to.md:41
@@ -642,6 +642,9 @@ msgstr "Бутонът **EN / BG** до него отваря същата ст�
 #: site/how-to.md:421
 msgid "The navigation on the left and the \"In this lecture\" column on the right can be made narrower or wider, in any step: drag their inner edge (it turns blue under the mouse), or click the edge and use the Left / Right arrow keys (16 px a step, with Shift 64 px). At 0 the panel is hidden and a small tab stays at the edge of the window - click it to show the panel again. Double-click the edge to go back to the default width."
 msgstr "Навигацията вляво и колоната \"На тази страница\" вдясно могат да се стесняват и разширяват на произволна стъпка: плъзнете вътрешния им ръб (под мишката той става син) или щракнете върху ръба и използвайте стрелките наляво / надясно (16 px на стъпка, с Shift - 64 px). При 0 панелът се скрива и на ръба на прозореца остава малко езиче - щракнете го, за да се покаже панелът отново. Двоен клик върху ръба връща ширината по подразбиране."
+
+#~ msgid "The whole document, with a map of its parts and tips on how to print it: [The example JSON document](./example-document). There, a click on a file name opens the file in a viewer: as a tree, as a list of all paths and values, or as tables. A click on a value shows the path to it, the way your code reads it."
+#~ msgstr "Целият документ, с карта на частите му и съвети как да го отпечатате: [Примерният JSON документ](./example-document). Там щракване върху името на файл го отваря в преглед: като дърво, като списък от всички пътища и стойности или като таблици. Щракване върху стойност показва пътя до нея така, както го чете вашият код."
 
 #~ msgid "Read the file from the top. From session 5 on, a task is split into parts. Each part has a heading (`// == Part 1: ... ==`), its description, the `// ---- your code ... ----` lines, and right after them its checks. Write your code between `// ---- your code ... ----` and `// ---- end of your code ----`, and change nothing else in the file."
 #~ msgstr "Четете файла отгоре надолу. От занятие 5 нататък задачата е разделена на части. Всяка част има заглавие (`// == Part 1: ... ==`), описание, редовете `// ---- your code ... ----` и веднага след тях своите проверки. Пишете кода си между `// ---- your code ... ----` и `// ---- end of your code ----` и не променяйте нищо друго във файла."

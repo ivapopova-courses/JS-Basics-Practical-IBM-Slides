@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: \n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,8 +30,8 @@ msgstr "<span>Занятие 8</span><span>упражнения: <code>08-string
 
 #. html
 #: site/lectures/08-strings-regex-dates.md:9
-msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
-msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
+msgid "<span><a href=\"../example-document\"><code>doc</code>: the example document (<code>sample-asset.json</code>)</a></span>"
+msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният документ (<code>sample-asset.json</code>)</a></span>"
 
 #. paragraph
 #: site/lectures/08-strings-regex-dates.md:12
@@ -1552,6 +1552,9 @@ msgstr "За допълнително четене (2010): [The Secret Life of J
 #: site/lectures/08-strings-regex-dates.md:1303
 msgid "**Next session:** JSON, Node.js, modules and errors - read sample documents from files, turn your `library.js` into a real module, handle errors without hiding them, fetch JSON from a web API, and run a rule locally on a folder of reports."
 msgstr "**Следващото занятие:** JSON, Node.js, модули и грешки - четене на примерни документи от файлове, превръщане на `library.js` в истински модул, обработка на грешки, без да се крият, изтегляне на JSON от уеб API и локално изпълнение на правило върху папка с отчети."
+
+#~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
+#~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"
 
 #~ msgid "An example with a date - the current time as `HH:MM:SS`, every part with two digits:"
 #~ msgstr "Пример с дата - текущото време като `HH:MM:SS`, всяка част с две цифри:"
