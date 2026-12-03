@@ -37,7 +37,7 @@ features:
 | 4 | [Arrays and lists of records](/lectures/04-arrays-and-records) |
 | 5 | [Functions, and reading older code](/lectures/05-functions) |
 | 6 | [Objects: deep paths, dictionaries, different data shapes](/lectures/06-objects) |
-| 7 | [Array methods: selecting records and simple lookups](/lectures/07-array-methods) |
+| 7 | [Array methods: selecting and describing records](/lectures/07-array-methods) |
 | 8 | [Strings, regular expressions, dates and numbers](/lectures/08-strings-regex-dates) |
 | 9 | [JSON, Node.js, modules and errors; running rules locally](/lectures/09-json-node-modules-errors) |
 | 10 | [Tests, JSDoc types and code quality; Git workflow; project review](/lectures/10-tests-types-git) |

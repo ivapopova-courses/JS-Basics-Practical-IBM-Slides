@@ -21,7 +21,7 @@ These are possible building blocks, not assignments for specific sessions:
 |---|---|
 | Functions | Small helpers with parameters and returned values |
 | Objects | Safe property access; later, a path helper such as `get` |
-| Array methods | Select and transform records; a simple index after guided practice |
+| Array methods | Select and transform records; an index for many lookups (lecture 7, section 13) |
 | Later extensions | Grouping, nested indexes and version comparison as needed |
 | Strings, regex, dates | Normalise versions and parse dates for the chosen reports |
 | Modules and errors | Export the helpers and try them on sample documents |

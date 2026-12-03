@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -120,8 +120,8 @@ msgstr "пт 04.12"
 
 #. table cell
 #: site/agenda.md:31
-msgid "[Array methods: selecting records and simple lookups](/lectures/07-array-methods)"
-msgstr "[Методи на arrays: избор на записи и прости търсения](/lectures/07-array-methods)"
+msgid "[Array methods: selecting and describing records](/lectures/07-array-methods)"
+msgstr "[Методи на arrays: избор и описание на записи](/lectures/07-array-methods)"
 
 #. table cell
 #: site/agenda.md:32
@@ -350,8 +350,8 @@ msgstr "**Упражнение:** `get(doc, path, fallback)` с път като 
 
 #. heading 3
 #: site/agenda.md:101
-msgid "7. Array methods: selecting records and simple lookups"
-msgstr "7. Методи на arrays: избор на записи и прости търсения"
+msgid "7. Array methods: selecting and describing records"
+msgstr "7. Методи на arrays: избор и описание на записи"
 
 #. paragraph
 #: site/agenda.md:103
@@ -360,153 +360,184 @@ msgstr "Callbacks: функция с име, arrow function и по-стария
 
 #. paragraph
 #: site/agenda.md:104
-msgid "`map` and `filter`: values and matching records; short chains ending with `join`."
-msgstr "`map` и `filter`: стойности и съвпадащи записи; кратки вериги, завършващи с `join`."
-
-#. paragraph
-#: site/agenda.md:105
-msgid "`find`, `some`, `every`: missing matches and empty arrays."
-msgstr "`find`, `some`, `every`: липсващи съвпадения и празни arrays."
+msgid "`map`: one new value per element; the numbers of a version, and the `.map(parseInt)` trap."
+msgstr "`map`: по една нова стойност за всеки елемент; числата на една версия и капанът `.map(parseInt)`."
 
 #. paragraph
 #: site/agenda.md:106
-msgid "A simple object index for repeated lookups, if reached in class."
-msgstr "Прост индекс с обект за многократни търсения, ако стигнем до него в час."
+msgid "`filter`, `find`, `some`, `every`: matching records, a missing match, an empty list."
+msgstr "`filter`, `find`, `some`, `every`: записите, които отговарят на условие, липсващо съвпадение, празен списък."
 
 #. paragraph
 #: site/agenda.md:107
-msgid "**Practice:** small helpers and alert text. Index homework only after the index lesson."
-msgstr "**Упражнение:** малки helper функции и текст за alert. Домашно за индекс само след урока за индекс."
+msgid "The same methods on a dictionary, through `Object.values` and `Object.entries`."
+msgstr "Същите методи върху dictionary, чрез `Object.values` и `Object.entries`."
 
 #. paragraph
 #: site/agenda.md:108
-msgid "**Optional reference:** `forEach`, `reduce`, sorting, grouping, `Map`, `Set`, `flat` and `flatMap`. The project kickoff is later; no repository setup now."
-msgstr "**Незадължителен справочен материал:** `forEach`, `reduce`, сортиране, групиране, `Map`, `Set`, `flat` и `flatMap`. Проектът започва по-късно; сега не създавате repository."
+msgid "Chains that end with `join`: the text of an alert."
+msgstr "Вериги, които завършват с `join`: текстът на alert."
+
+#. paragraph
+#: site/agenda.md:109
+msgid "Reading older rules: a `for` loop with `push` rewritten with `filter` and `map`."
+msgstr "Четене на по-стари правила: `for` loop с `push`, пренаписан с `filter` и `map`."
+
+#. paragraph
+#: site/agenda.md:110
+msgid "**Practice:** small helpers and the text of an alert."
+msgstr "**Упражнение:** малки helper функции и текстът на alert."
+
+#. paragraph
+#: site/agenda.md:111
+msgid "**Reference (optional):** `forEach`, `reduce`, sorting, `flat` and `flatMap`, grouping, an index with an object or a `Map`, `Set`."
+msgstr "**Справочен материал (optional):** `forEach`, `reduce`, сортиране, `flat` и `flatMap`, групиране, индекс с обект или с `Map`, `Set`."
 
 #. heading 3
-#: site/agenda.md:111
+#: site/agenda.md:114
 msgid "8. Strings, regular expressions, dates and numbers"
 msgstr "8. Strings, regular expressions, дати и числа"
 
 #. paragraph
-#: site/agenda.md:113
+#: site/agenda.md:116
 msgid "`String` methods: `trim`, `toLowerCase`, `startsWith`, `endsWith`, `includes`, `slice`, `padStart`, `replaceAll`, ...; text encoding: Unicode, UTF-8, line endings."
 msgstr "Методи на `String`: `trim`, `toLowerCase`, `startsWith`, `endsWith`, `includes`, `slice`, `padStart`, `replaceAll`, ...; кодиране на текста: Unicode, UTF-8, край на реда."
 
 #. paragraph
-#: site/agenda.md:116
+#: site/agenda.md:119
 msgid "Regular expressions: `test`, `match` and capture groups, `matchAll`, `replace` with the `g` flag, the `i` flag; reading the patterns in existing rules."
 msgstr "Regular expressions: `test`, `match` и capture groups, `matchAll`, `replace` с флага `g`, флагът `i`; четене на шаблоните в съществуващи правила."
 
 #. paragraph
-#: site/agenda.md:118
+#: site/agenda.md:121
 msgid "Versions in many formats (`4.2.1.7-B00`, `42107-C00`, `XR420_117`): normalise and compare - one shared helper instead of a copy in every rule."
 msgstr "Версии в много формати (`4.2.1.7-B00`, `42107-C00`, `XR420_117`): нормализиране и сравняване - една обща helper функция вместо копие във всяко правило."
 
 #. paragraph
-#: site/agenda.md:120
+#: site/agenda.md:123
 msgid "Dates: EPOCH seconds and milliseconds; parsing the date formats found in reports; `Date`, time zones, comparing and subtracting dates."
 msgstr "Дати: EPOCH в секунди и милисекунди; разчитане на форматите на датите в отчетите; `Date`, часови зони, сравняване и изваждане на дати."
 
 #. paragraph
-#: site/agenda.md:123
+#: site/agenda.md:126
 msgid "**Practice:** clean and compare versions; parse keys like `\"31_2.07\"`; the age of a report from different date formats."
 msgstr "**Упражнение:** почистване и сравняване на версии; разчитане на ключове като `\"31_2.07\"`; възрастта на отчет при различни формати на датата."
 
 #. heading 3
-#: site/agenda.md:126
+#: site/agenda.md:129
 msgid "9. JSON, Node.js, modules and errors; running rules locally"
 msgstr "9. JSON, Node.js, модули и грешки; локално изпълнение на правила"
 
 #. paragraph
-#: site/agenda.md:128
+#: site/agenda.md:131
 msgid "JSON: the format, `JSON.parse`, `JSON.stringify`; what JSON cannot hold; reading sample documents with `fs`."
 msgstr "JSON: форматът, `JSON.parse`, `JSON.stringify`; какво JSON не може да съдържа; четене на примерни документи с `fs`."
 
 #. paragraph
-#: site/agenda.md:130
+#: site/agenda.md:133
 msgid "Node.js and npm: `process`, `package.json`, built-in modules, the `console` object."
 msgstr "Node.js и npm: `process`, `package.json`, вградени модули, обектът `console`."
 
 #. paragraph
-#: site/agenda.md:132
+#: site/agenda.md:135
 msgid "Modules: CommonJS (`require` / `module.exports`, as a shared `library.js`) and ES modules (`import` / `export`)."
 msgstr "Модули: CommonJS (`require` / `module.exports`, като обща `library.js`) и ES модули (`import` / `export`)."
 
 #. paragraph
-#: site/agenda.md:134
+#: site/agenda.md:137
 msgid "Errors: `try` / `catch` / `finally`, `throw`, the error types; why a `catch` that only returns hides bugs; defensive code for missing or odd data."
 msgstr "Грешки: `try` / `catch` / `finally`, `throw`, видовете грешки; защо `catch`, който само прави return, крие бъгове; защитен код за липсващи или странни данни."
 
 #. paragraph
-#: site/agenda.md:136
+#: site/agenda.md:139
 msgid "Code that waits: promises, `async` / `await`, and `fetch` - JSON from a web API."
 msgstr "Код, който чака: promises, `async` / `await` и `fetch` - JSON от уеб API."
 
 #. paragraph
-#: site/agenda.md:137
+#: site/agenda.md:140
 msgid "Running a rule locally: a fake `emit()` and a folder of sample documents."
 msgstr "Локално изпълнение на правило: фалшива `emit()` и папка с примерни документи."
 
 #. paragraph
-#: site/agenda.md:138
+#: site/agenda.md:141
 msgid "**Practice:** JSON round trips; a module; errors with a clear message; a local rule runner."
 msgstr "**Упражнения:** JSON и обратно; модул; грешки с ясно съобщение; локален runner за правила."
 
 #. heading 3
-#: site/agenda.md:141
+#: site/agenda.md:144
 msgid "10. Tests, JSDoc types and code quality; Git workflow; project review"
 msgstr "10. Тестове, JSDoc типове и качество на кода; работа с Git; преглед на проекта"
 
 #. paragraph
-#: site/agenda.md:143
+#: site/agenda.md:146
 msgid "Testing with `node:test` and `assert`: helpers, edge cases, whole rules on sample documents."
 msgstr "Тестване с `node:test` и `assert`: helper функции, гранични случаи (edge cases), цели правила върху примерни документи."
 
 #. paragraph
-#: site/agenda.md:145
+#: site/agenda.md:148
 msgid "Documenting helpers for other users: JSDoc, and types for a product's JSON with `@typedef` and `// @ts-check` (editor checks and autocomplete, no build step)."
 msgstr "Документиране на helper функциите за другите потребители: JSDoc и типове за JSON на продукта с `@typedef` и `// @ts-check` (проверки и autocomplete в редактора, без build стъпка)."
 
 #. paragraph
-#: site/agenda.md:147
+#: site/agenda.md:150
 msgid "A linter (ESLint) and a formatter: finding bugs before the code runs."
 msgstr "Linter (ESLint) и formatter: откриване на бъгове, преди кодът да се изпълни."
 
 #. paragraph
-#: site/agenda.md:148
+#: site/agenda.md:151
 msgid "The Git workflow: branches, merging, conflicts, pull requests and code review."
 msgstr "Работа с Git: branches, сливане (merge), конфликти, pull requests и code review."
 
 #. paragraph
-#: site/agenda.md:149
+#: site/agenda.md:152
 msgid "From one product to the next: a shared core plus a module per product."
 msgstr "От един продукт към следващия: обща основа плюс модул за всеки продукт."
 
 #. paragraph
-#: site/agenda.md:150
+#: site/agenda.md:153
 msgid "**Project review:** present the library - helpers, rules rewritten with it, tests; Q&A, next steps and resources."
 msgstr "**Преглед на проекта:** представяне на библиотеката - helper функции, правила, пренаписани с нея, тестове; въпроси, следващи стъпки и ресурси."
 
 #. heading 2
-#: site/agenda.md:153
+#: site/agenda.md:156
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/agenda.md:155
+#: site/agenda.md:158
 msgid "After each session there is a small task on the report JSON. From session 6 on, every session keeps about 40 minutes for practice and for the solutions of the homework, and about 15 minutes for the course project."
 msgstr "След всяко занятие има малка задача върху JSON отчета. От занятие 6 нататък във всяко занятие има около 40 минути за упражнения и за решенията на домашното и около 15 минути за курсовия проект."
 
 #. heading 2
-#: site/agenda.md:159
+#: site/agenda.md:162
 msgid "Final project"
 msgstr "Финален проект"
 
 #. paragraph
-#: site/agenda.md:161
+#: site/agenda.md:164
 msgid "See [Final project](/project)."
 msgstr "Вижте [Финален проект](/project)."
+
+#~ msgid "[Array methods: selecting records and simple lookups](/lectures/07-array-methods)"
+#~ msgstr "[Методи на arrays: избор на записи и прости търсения](/lectures/07-array-methods)"
+
+#~ msgid "7. Array methods: selecting records and simple lookups"
+#~ msgstr "7. Методи на arrays: избор на записи и прости търсения"
+
+#~ msgid "`map` and `filter`: values and matching records; short chains ending with `join`."
+#~ msgstr "`map` и `filter`: стойности и съвпадащи записи; кратки вериги, завършващи с `join`."
+
+#~ msgid "`find`, `some`, `every`: missing matches and empty arrays."
+#~ msgstr "`find`, `some`, `every`: липсващи съвпадения и празни arrays."
+
+#~ msgid "A simple object index for repeated lookups, if reached in class."
+#~ msgstr "Прост индекс с обект за многократни търсения, ако стигнем до него в час."
+
+#~ msgid "**Practice:** small helpers and alert text. Index homework only after the index lesson."
+#~ msgstr "**Упражнение:** малки helper функции и текст за alert. Домашно за индекс само след урока за индекс."
+
+#~ msgid "**Optional reference:** `forEach`, `reduce`, sorting, grouping, `Map`, `Set`, `flat` and `flatMap`. The project kickoff is later; no repository setup now."
+#~ msgstr "**Незадължителен справочен материал:** `forEach`, `reduce`, сортиране, групиране, `Map`, `Set`, `flat` и `flatMap`. Проектът започва по-късно; сега не създавате repository."
 
 #~ msgid "[Array methods: transforming, grouping and indexing data](/lectures/07-array-methods); project kickoff"
 #~ msgstr "[Методи на arrays: трансформиране, групиране и индексиране на данни](/lectures/07-array-methods); старт на проекта"

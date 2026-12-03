@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -20,8 +20,8 @@ msgstr "7. Методи на arrays"
 
 #. heading 1
 #: site/lectures/07-array-methods.md:5
-msgid "7. Array methods: selecting records and simple lookups"
-msgstr "7. Методи на arrays: избор на записи и прости търсения"
+msgid "7. Array methods: selecting and describing records"
+msgstr "7. Методи на arrays: избор и описание на записи"
 
 #. html
 #: site/lectures/07-array-methods.md:8
@@ -40,1383 +40,2131 @@ msgstr "**Днес ще се научите да:**"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:14
-msgid "write a callback that answers one question about one record;"
-msgstr "пишете callback, който отговаря на един въпрос за един запис;"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:15
-msgid "select records with `filter` and produce values with `map`;"
-msgstr "избирате записи с `filter` и създавате стойности с `map`;"
+msgid "give an array method a function to call for every element (a callback), and read it in the arrow form and in the older `function (x) { ... }` form;"
+msgstr "давате на метод на array функция, която той да извика за всеки елемент (callback), и я четете във формата на arrow function и в по-старата форма `function (x) { ... }`;"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:16
-msgid "find one record with `find`, or answer yes/no questions with `some` and `every`;"
-msgstr "намирате един запис с `find` или отговаряте на въпроси с да/не чрез `some` и `every`;"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:17
-msgid "build alert text with `filter`, `map` and `join`, without changing the report;"
-msgstr "съставяте текст за alert с `filter`, `map` и `join`, без да променяте отчета;"
+msgid "make one new value from every element with `map` - for example the numbers of a version string;"
+msgstr "получавате по една нова стойност от всеки елемент с `map` - например числата на string с версия;"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:18
-msgid "build a simple object index for repeated lookups, if we reach it in class."
-msgstr "изграждате прост индекс с обект за многократни търсения, ако стигнем до него в час."
+msgid "keep the matching records with `filter`, take the first match with `find`, and answer yes / no questions with `some` and `every`;"
+msgstr "запазвате записите, които отговарят на условие, с `filter`, взимате първото съвпадение с `find` и отговаряте на въпроси с да / не с `some` и `every`;"
 
-#. box title
+#. paragraph
 #: site/lectures/07-array-methods.md:20
-msgid "Your route through this page"
-msgstr "Как да преминете през тази страница"
+msgid "use the same methods on a dictionary, through `Object.entries`;"
+msgstr "използвате същите методи върху dictionary, чрез `Object.entries`;"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:21
-msgid "Start with sections **1, 3, 4 and 5**, then **8: Chains** and the first example of **10: An index**. The short older-code example is in section 1. The other sections are optional reference material, not extra homework. If we defer the index, its task waits too. The course project starts later."
-msgstr "Започнете с раздели **1, 3, 4 и 5**, после **8: Вериги** и първия пример от **10: Индекс**. Краткият пример със стар код е в раздел 1. Останалите раздели са незадължителен справочен материал, а не допълнително домашно. Ако отложим индекса, отлагаме и задачата за него. Курсовият проект започва по-късно."
+msgid "build the text of an alert with `filter`, `map` and `join`;"
+msgstr "съставяте текста на alert с `filter`, `map` и `join`;"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:27
-msgid "Where this fits in the sample check rule - select the records, then describe them. Return to this example after sections 3, 4 and 8:"
-msgstr "Къде се вписва това в примерното правило за проверка - изберете записите, после ги опишете. Върнете се към този пример след раздели 3, 4 и 8:"
+#: site/lectures/07-array-methods.md:22
+msgid "read an older rule that does the same work with a `for` loop and `push`."
+msgstr "четете по-старо правило, което върши същата работа с `for` loop и `push`."
+
+#. box title
+#: site/lectures/07-array-methods.md:24
+msgid "How to use this page"
+msgstr "Как да използвате тази страница"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:40
-msgid "This example assumes that `enclosures`, when present, is an array of records. A loop is still a good choice when it makes the steps easier to understand."
-msgstr "Този пример приема, че `enclosures`, когато присъства, е array от записи. Loop остава добър избор, когато прави стъпките по-разбираеми."
+#: site/lectures/07-array-methods.md:25
+msgid "Sections **1 - 7** are the lesson; the homework needs only them. Sections **8 - 14** are reference material: `forEach`, `reduce`, sorting, `flat`, grouping, indexes and a longer rule. Read them when you need them. A heading marked **(optional)** inside sections 1 - 7 is an extra example that you can skip."
+msgstr "Раздели **1 - 7** са урокът; домашното има нужда само от тях. Раздели **8 - 14** са справочен материал: `forEach`, `reduce`, сортиране, `flat`, групиране, индекси и едно по-дълго правило. Четете ги, когато ви потрябват. Заглавие с отметка **(optional)** в раздели 1 - 7 е допълнителен пример, който можете да пропуснете."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:31
+msgid "Where this fits in the sample check rule - the rule finds the enclosures that have a problem and describes them in one line of text:"
+msgstr "Къде е това в примерното правило за проверка - правилото намира enclosures, които имат проблем, и ги описва в един ред текст:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:44
+msgid "Line 3: `filter` keeps only the enclosures whose state is not `\"normal\"` (section 3)."
+msgstr "Ред 3: `filter` запазва само enclosures, чието състояние не е `\"normal\"` (раздел 3)."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:46
+msgid "Line 4: `map` turns each of them into a line of text, such as `\"ENC-03: degraded\"` (section 2)."
+msgstr "Ред 4: `map` превръща всеки от тях в ред текст, например `\"ENC-03: degraded\"` (раздел 2)."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:48
+msgid "Line 6: `join` puts the lines together into one text (section 6)."
+msgstr "Ред 6: `join` събира редовете в един текст (раздел 6)."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:50
+msgid "Line 2 gives an empty array when the report has no enclosures (lecture 6), so the methods always get an array. Section 7 shows the same rule in the older style."
+msgstr "Ред 2 дава празен array, когато отчетът няма enclosures (лекция 6), така че методите винаги получават array. Раздел 7 показва същото правило в по-стария стил."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:43
+#: site/lectures/07-array-methods.md:53
 msgid "1. From loops to methods"
 msgstr "1. От loops към методи"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:45
+#: site/lectures/07-array-methods.md:55
 msgid "MDN: [Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods)"
 msgstr "MDN: [Методи на Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:47
-msgid "The method walks the array. Your callback receives one element and returns one answer. First, trace a named function, then the equivalent arrow function:"
-msgstr "Методът обхожда array. Вашият callback получава един елемент и връща един отговор. Първо проследете функция с име, после равностойната arrow function:"
+#: site/lectures/07-array-methods.md:57
+msgid "In lecture 4 you walked through arrays with loops. This loop collects the id of every enclosure:"
+msgstr "В лекция 4 обхождахте arrays с loops. Този loop събира id-то на всеки enclosure:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:59
-msgid "`map` calls `double(2)`, `double(4)`, then `double(6)`, and collects the returned values. Pass `double`, not `double()`: the method supplies each argument."
-msgstr "`map` извиква `double(2)`, `double(4)`, после `double(6)` и събира върнатите стойности. Подайте `double`, а не `double()`: методът подава всеки аргумент."
-
-#. table cell
-#: site/lectures/07-array-methods.md:62
-msgid "Question"
-msgstr "Въпрос"
-
-#. table cell
-#: site/lectures/07-array-methods.md:62
-msgid "Method"
-msgstr "Метод"
-
-#. table cell
-#: site/lectures/07-array-methods.md:62
-msgid "Result"
-msgstr "Резултат"
-
-#. table cell
-#: site/lectures/07-array-methods.md:64
-msgid "One value from each element?"
-msgstr "По една стойност от всеки елемент?"
-
-#. table cell
-#: site/lectures/07-array-methods.md:64
-msgid "A new array"
-msgstr "Нов array"
-
-#. table cell
-#: site/lectures/07-array-methods.md:65
-msgid "Which elements match?"
-msgstr "Кои елементи отговарят на условието?"
-
-#. table cell
-#: site/lectures/07-array-methods.md:65
-msgid "A new array of matching elements"
-msgstr "Нов array от съвпадащите елементи"
-
-#. table cell
-#: site/lectures/07-array-methods.md:66
-msgid "Which is the first match?"
-msgstr "Кое е първото съвпадение?"
-
-#. table cell
-#: site/lectures/07-array-methods.md:66
-msgid "One element, or `undefined`"
-msgstr "Един елемент или `undefined`"
-
-#. table cell
-#: site/lectures/07-array-methods.md:67
-msgid "Does any element match?"
-msgstr "Има ли елемент, който отговаря на условието?"
-
-#. table cell
-#: site/lectures/07-array-methods.md:67 site/lectures/07-array-methods.md:68
-msgid "A boolean"
-msgstr "Стойност от тип boolean"
-
-#. table cell
 #: site/lectures/07-array-methods.md:68
-msgid "Does every element match?"
-msgstr "Всеки елемент ли отговаря на условието?"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:70
-msgid "Reading existing callbacks"
-msgstr "Четене на съществуващи callbacks"
+msgid "Most of this code is the same in every such loop: an empty array, the `for...of` and the `push`. Only one part changes from task to task: `enc.id` - what you want from **one** element."
+msgstr "По-голямата част от този код е еднаква във всеки такъв loop: празен array, `for...of` и `push`. От задача към задача се променя само една част: `enc.id` - това, което искате от **един** елемент."
 
 #. paragraph
 #: site/lectures/07-array-methods.md:72
-msgid "Older rules use `function (enc) { ... }`. It is the same callback written in another form. Read the parameter and the returned value in both versions:"
-msgstr "По-старите правила използват `function (enc) { ... }`. Това е същият callback, записан по друг начин. Прочетете параметъра и върнатата стойност и в двата варианта:"
+msgid "Every array has built-in **methods** that contain this loop. A method is a function that belongs to the array, and you call it with a dot: `list.map(...)`. You give the method only the part that changes, written as a function. A function that you give to another function is a **callback** (lecture 5, section 9)."
+msgstr "Всеки array има вградени **методи**, които съдържат този loop. Методът е функция, която принадлежи на array-я, и се извиква с точка: `list.map(...)`. На метода давате само частта, която се променя, написана като функция. Функция, която давате на друга функция, се нарича **callback** (лекция 5, раздел 9)."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:82
-msgid "These methods also pass the index and the array after the element; most callbacks need only the element. `reduce` and `sort` have different callback arguments; they are optional reference topics below."
-msgstr "Тези методи подават също индекса и array след елемента; повечето callbacks се нуждаят само от елемента. `reduce` и `sort` подават различни аргументи на callback-а; те са незадължителни справочни теми по-долу."
+#: site/lectures/07-array-methods.md:78
+msgid "The same task with the method `map`:"
+msgstr "Същата задача с метода `map`:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:85
+msgid "`enc => enc.id` is the callback, an arrow function (lecture 5, section 10). It gets one enclosure as `enc` and returns its id."
+msgstr "`enc => enc.id` е callback-ът, една arrow function (лекция 5, раздел 10). Тя получава един enclosure като `enc` и връща неговото id."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:87
+msgid "`map` calls the callback once for every element, in order, and collects the returned values in a new array."
+msgstr "`map` извиква callback-а по веднъж за всеки елемент, поред, и събира върнатите стойности в нов array."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:89
+msgid "You choose the name of the parameter. `enc` is short for \"enclosure\"; any name works."
+msgstr "Името на параметъра избирате вие. `enc` е съкращение от \"enclosure\"; всяко име става."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:92
+msgid "How the method calls your callback"
+msgstr "Как методът извиква вашия callback"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:94
+msgid "With a named function you can watch the calls:"
+msgstr "С функция с име можете да проследите извикванията:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:105
+msgid "`map` calls `double(2)`, then `double(4)`, then `double(6)`, and puts the three returned values into a new array. Write `map(double)`, not `map(double())`: you give `map` the function itself, and `map` calls it with each element."
+msgstr "`map` извиква `double(2)`, после `double(4)`, после `double(6)` и слага трите върнати стойности в нов array. Пишете `map(double)`, а не `map(double())`: давате на `map` самата функция, а `map` я извиква с всеки елемент."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:109
+msgid "Usually the callback is written as an arrow function directly in the call:"
+msgstr "Обикновено callback-ът се пише като arrow function направо в извикването:"
 
 #. box title
-#: site/lectures/07-array-methods.md:86 site/lectures/07-array-methods.md:487
+#: site/lectures/07-array-methods.md:115 site/lectures/07-array-methods.md:887
 msgid "Animation"
 msgstr "Анимация"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:87
+#: site/lectures/07-array-methods.md:116
 msgid "**Functions and data:** [5. A callback, call by call](../animations/functionsAndData.html#5){target=\"_blank\"}"
 msgstr "**Функциите и данните:** [5. Callback, извикване по извикване](../animations/functionsAndData.html#5){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/07-array-methods.md:90
+#: site/lectures/07-array-methods.md:119
+msgid "The methods of this lesson"
+msgstr "Методите в този урок"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:121
+msgid "Each of these methods calls your callback with one element at a time. They differ in what the callback must return and in what the method gives back:"
+msgstr "Всеки от тези методи извиква вашия callback с по един елемент. Разликата е в това какво трябва да върне callback-ът и какво връща методът:"
+
+#. table cell
+#: site/lectures/07-array-methods.md:124
+msgid "Your question"
+msgstr "Вашият въпрос"
+
+#. table cell
+#: site/lectures/07-array-methods.md:124
+msgid "Method"
+msgstr "Метод"
+
+#. table cell
+#: site/lectures/07-array-methods.md:124
+msgid "The callback returns"
+msgstr "Callback-ът връща"
+
+#. table cell
+#: site/lectures/07-array-methods.md:124
+msgid "The method returns"
+msgstr "Методът връща"
+
+#. table cell
+#: site/lectures/07-array-methods.md:126
+msgid "What is the new value of each element?"
+msgstr "Каква е новата стойност на всеки елемент?"
+
+#. table cell
+#: site/lectures/07-array-methods.md:126
+msgid "the new value"
+msgstr "новата стойност"
+
+#. table cell
+#: site/lectures/07-array-methods.md:126
+msgid "a new array of the same length"
+msgstr "нов array със същата дължина"
+
+#. table cell
+#: site/lectures/07-array-methods.md:127
+msgid "Which elements match?"
+msgstr "Кои елементи отговарят на условието?"
+
+#. table cell
+#: site/lectures/07-array-methods.md:127 site/lectures/07-array-methods.md:128 site/lectures/07-array-methods.md:129 site/lectures/07-array-methods.md:129 site/lectures/07-array-methods.md:130 site/lectures/07-array-methods.md:130
+msgid "`true` or `false`"
+msgstr "`true` или `false`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:127
+msgid "a new array with the matching elements"
+msgstr "нов array с елементите, които отговарят на условието"
+
+#. table cell
+#: site/lectures/07-array-methods.md:128
+msgid "Which element is the first match?"
+msgstr "Кой елемент е първото съвпадение?"
+
+#. table cell
+#: site/lectures/07-array-methods.md:128
+msgid "that element, or `undefined`"
+msgstr "този елемент или `undefined`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:129
+msgid "Does at least one element match?"
+msgstr "Поне един елемент отговаря ли на условието?"
+
+#. table cell
+#: site/lectures/07-array-methods.md:130
+msgid "Do all elements match?"
+msgstr "Всички елементи отговарят ли на условието?"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:132
+msgid "None of them changes the original array."
+msgstr "Никой от тях не променя оригиналния array."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:134
+msgid "The older form: `function (enc) { ... }`"
+msgstr "По-старата форма: `function (enc) { ... }`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:136
+msgid "Older rules write the callback with the keyword `function` (lecture 5, section 9). It is the same callback in another form:"
+msgstr "По-старите правила пишат callback-а с ключовата дума `function` (лекция 5, раздел 9). Това е същият callback в друга форма:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:147
+msgid "In both forms `enc` is the parameter - one enclosure - and `enc.id` is the returned value. The older form needs the word `return`; the short arrow form returns the value without it."
+msgstr "И в двете форми `enc` е параметърът - един enclosure - а `enc.id` е върнатата стойност. По-старата форма има нужда от думата `return`; кратката arrow форма връща стойността без нея."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:151
 msgid "Look at the data first: `console.table` (optional)"
 msgstr "Първо погледнете данните: `console.table` (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:92
+#: site/lectures/07-array-methods.md:153
 msgid "MDN: [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
 msgstr "MDN: [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:94
-msgid "Use a table to inspect the records before writing a condition:"
-msgstr "Използвайте таблица, за да разгледате записите, преди да напишете условие:"
+#: site/lectures/07-array-methods.md:155
+msgid "Before you write a condition, print the records as a table. The second argument chooses the columns:"
+msgstr "Преди да напишете условие, отпечатайте записите като таблица. Вторият аргумент избира колоните:"
 
 #. heading 2
-#: site/lectures/07-array-methods.md:100
-msgid "2. `forEach` - do something with every element (optional)"
-msgstr "2. `forEach` - направи нещо с всеки елемент (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:102
-msgid "MDN: [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)"
-msgstr "MDN: [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:104
-msgid "`forEach` calls the callback once for each element, in order. It is a `for...of` loop written as a method:"
-msgstr "`forEach` извиква callback-а по веднъж за всеки елемент, по ред. Това е `for...of` loop, написан като метод:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:127
-msgid "`forEach` returns **nothing** (`undefined`). It is for **side effects**: printing, adding to a total, pushing into another array."
-msgstr "`forEach` не връща **нищо** (`undefined`). Той е за **странични ефекти**: отпечатване, добавяне към сума, добавяне в друг array."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:130
-msgid "The total of the sales:"
-msgstr "Общата сума на продажбите:"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:144
-msgid "What `forEach` cannot do"
-msgstr "Какво `forEach` не може"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:160
-msgid "To stop at the first match, use `find` or `some` (section 5) - or a `for...of` loop with `break`."
-msgstr "За да спрете при първото съвпадение, използвайте `find` или `some` (раздел 5) - или `for...of` loop с `break`."
-
-#. box title
-#: site/lectures/07-array-methods.md:163
-msgid "`forEach` + `push` = `map` or `filter`"
-msgstr "`forEach` + `push` = `map` или `filter`"
+#: site/lectures/07-array-methods.md:162
+msgid "2. `map` - one new value for every element"
+msgstr "2. `map` - по една нова стойност за всеки елемент"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:164
-msgid "Older rules often build a new array like this: `var ids = []; list.forEach(function (e) { ids.push(e.id); });`. That is `map`: `const ids = list.map(e => e.id);`. And `forEach` with an `if` before the `push` is `filter`."
-msgstr "По-старите правила често изграждат нов array така: `var ids = []; list.forEach(function (e) { ids.push(e.id); });`. Това е `map`: `const ids = list.map(e => e.id);`. А `forEach` с `if` преди `push` е `filter`."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:170
-msgid "Changing the elements (optional)"
-msgstr "Промяна на елементите (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:172
-msgid "Another task: add `isAdmin` to every user. `forEach` can change the objects in the array:"
-msgstr "Още една задача: добавете `isAdmin` към всеки потребител. `forEach` може да промени обектите в array-я:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:188
-msgid "This changes the original objects - for the objects of `doc` that is exactly what a rule must **not** do (lectures 5 and 6). `map` can build new objects when its callback returns a new object literal (section 3). Merely using `map` does not prevent mutation."
-msgstr "Това променя оригиналните обекти - а за обектите на `doc` точно това правилото **не** трябва да прави (лекции 5 и 6). `map` може да изгражда нови обекти, когато callback-ът връща нов обектен литерал (раздел 3). Самото използване на `map` не предотвратява промяната на входните данни."
-
-#. heading 2
-#: site/lectures/07-array-methods.md:192
-msgid "3. `map` - a new array, one result per element"
-msgstr "3. `map` - нов array, по един резултат за всеки елемент"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:194
 msgid "MDN: [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)"
 msgstr "MDN: [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)"
 
 #. paragraph
+#: site/lectures/07-array-methods.md:166
+msgid "`map` makes a **new array** with the same number of elements. For each element of the original array, it puts into the new array what your callback **returns**."
+msgstr "`map` създава **нов array** със същия брой елементи. За всеки елемент на оригиналния array той слага в новия array това, което вашият callback **връща**."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:180
+msgid "Braces need `return`"
+msgstr "Фигурните скоби изискват `return`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:182
+msgid "An arrow function with a body in braces `{ ... }` returns a value only with `return` (lecture 5, section 10):"
+msgstr "Arrow function с тяло във фигурни скоби `{ ... }` връща стойност само с `return` (лекция 5, раздел 10):"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:191
+msgid "The third callback calculates `x * 2` but does not return it, so every new element is `undefined`."
+msgstr "Третият callback изчислява `x * 2`, но не го връща, затова всеки нов елемент е `undefined`."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:194
+msgid "New records, not changed ones"
+msgstr "Нови записи, а не променени"
+
+#. paragraph
 #: site/lectures/07-array-methods.md:196
-msgid "`map` puts what the callback **returns** into a new array of the same length:"
-msgstr "`map` поставя това, което callback-ът **връща**, в нов array със същата дължина:"
+msgid "The callback can also return an object. Put the object in parentheses, `=> ({ ... })` (lecture 5, \"Returning an object\"): without them, JavaScript reads the braces as the body of the function."
+msgstr "Callback-ът може да върне и обект. Сложете обекта в кръгли скоби, `=> ({ ... })` (лекция 5, \"Връщане на обект\"): без тях JavaScript чете фигурните скоби като тяло на функцията."
 
 #. paragraph
 #: site/lectures/07-array-methods.md:207
-msgid "With a body in braces, write `return`: `enc => { return enc.id; }`. `enc => { enc.id; }` returns `undefined` for each element."
-msgstr "При тяло във фигурни скоби напишете `return`: `enc => { return enc.id; }`. `enc => { enc.id; }` връща `undefined` за всеки елемент."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:210
-msgid "A new array does not automatically mean new objects. The callback must avoid changing the input record. To return a changed record, create a new object:"
-msgstr "Нов array не означава автоматично нови обекти. Callback-ът трябва да избягва промяната на входния запис. За да върнете променен запис, създайте нов обект:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:220
-msgid "**Try it:** use `map` to return the state of each enclosure. Keep the same order."
-msgstr "**Опитайте:** използвайте `map`, за да върнете състоянието на всеки enclosure. Запазете същия ред."
+msgid "This callback builds a **new** object and does not touch `enc`. That matters: a rule must not change the report (lecture 6). `map` always gives a new array, but a callback that wrote `enc.ok = ...` would still change the original record in `doc`."
+msgstr "Този callback създава **нов** обект и не пипа `enc`. Това е важно: правилото не трябва да променя отчета (лекция 6). `map` винаги дава нов array, но callback, който пише `enc.ok = ...`, пак би променил оригиналния запис в `doc`."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:222
+#: site/lectures/07-array-methods.md:212 site/lectures/07-array-methods.md:1675
+msgid "The numbers of a version"
+msgstr "Числата на една версия"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:214
+msgid "A version such as `\"4.2.1.7\"` is a string. To compare two versions, a rule needs the parts as numbers. In lecture 4 you did it with a loop; with `map` it is one line:"
+msgstr "Версия като `\"4.2.1.7\"` е string. За да сравни две версии, правилото има нужда от частите като числа. В лекция 4 го направихте с loop; с `map` това е един ред:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:224
+msgid "`Number` is a function too, so it can be the callback: `map(Number)` calls `Number(\"4\")`, then `Number(\"2\")`, and so on."
+msgstr "`Number` също е функция, затова може да бъде callback: `map(Number)` извиква `Number(\"4\")`, после `Number(\"2\")` и така нататък."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:227
+msgid "Some versions have a suffix, like `\"4.2.1.7-B00\"`. `Number` gives `NaN` for a part that is not a clean number. `parseInt` reads the digits at the start of the string and stops at the first other character (lecture 2):"
+msgstr "Някои версии имат наставка, например `\"4.2.1.7-B00\"`. `Number` дава `NaN` за част, която не е чисто число. `parseInt` чете цифрите в началото на string-а и спира при първия друг знак (лекция 2):"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:238
+msgid "`parseInt(\"x\", 10)` is `NaN`, and `NaN || 0` is `0`, because `NaN` is falsy (lecture 3). Lecture 5, section 9 showed this line from an existing rule. Now you know what `map` does in it:"
+msgstr "`parseInt(\"x\", 10)` е `NaN`, а `NaN || 0` е `0`, защото `NaN` е falsy (лекция 3). Лекция 5, раздел 9 показа този ред от съществуващо правило. Сега знаете какво прави `map` в него:"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:246
+msgid "A trap: `.map(parseInt)`"
+msgstr "Капан: `.map(parseInt)`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:248
+msgid "Why does the line above not simply say `map(parseInt)`, like `map(Number)`? Because `map` calls the callback with **three** arguments: the element, its index and the whole array. Most callbacks use only the first one:"
+msgstr "Защо редът по-горе не е просто `map(parseInt)`, като `map(Number)`? Защото `map` извиква callback-а с **три** аргумента: елемента, неговия индекс и целия array. Повечето callbacks използват само първия:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:259
+msgid "`Number` ignores the extra arguments. `parseInt` does not: its second parameter is the **radix**, the base of the number (10 for decimal, 2 for binary). So `map(parseInt)` calls `parseInt(\"4\", 0)`, `parseInt(\"2\", 1)`, `parseInt(\"1\", 2)` and `parseInt(\"7\", 3)`:"
+msgstr "`Number` пренебрегва допълнителните аргументи. `parseInt` - не: вторият му параметър е **radix**, основата на бройната система (10 за десетична, 2 за двоична). Затова `map(parseInt)` извиква `parseInt(\"4\", 0)`, `parseInt(\"2\", 1)`, `parseInt(\"1\", 2)` и `parseInt(\"7\", 3)`:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:269
+msgid "A radix of `0` means \"decide yourself\", so the first part works by luck. Base 1 does not exist, and `7` is not a digit in base 3. Always write a callback that passes only the element: `x => parseInt(x, 10)`."
+msgstr "Radix `0` означава \"реши сам\", затова първата част излиза вярна случайно. Основа 1 не съществува, а `7` не е цифра в основа 3. Винаги пишете callback, който подава само елемента: `x => parseInt(x, 10)`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:273
+msgid "**Try it:** use `map` to get the firmware of every enclosure. Then turn `\"2.14\"` into `[ 2, 14 ]`."
+msgstr "**Опитайте:** с `map` вземете firmware на всеки enclosure. После превърнете `\"2.14\"` в `[ 2, 14 ]`."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:276
 msgid "More transformations (optional)"
 msgstr "Още преобразувания (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:224
+#: site/lectures/07-array-methods.md:278
 msgid "Two tasks on a list of cities - the names only, and each name changed with a dictionary (lecture 6):"
 msgstr "Две задачи върху списък от градове - само имената, и всяко име, сменено чрез dictionary (лекция 6):"
 
-#. heading 3
-#: site/lectures/07-array-methods.md:244
-msgid "Versions, dictionaries and callback traps (optional)"
-msgstr "Версии, dictionaries и капани с callbacks (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:246
-msgid "For `map`, the callback arguments are the element, its index and the input array:"
-msgstr "При `map` аргументите на callback-а са елементът, неговият индекс и входният array:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:255
-msgid "Lecture 4 promised it: the parts of a version as numbers."
-msgstr "Обещано в лекция 4: частите на една версия като числа."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:261
-msgid "A dictionary has no `map`, but `Object.entries` turns it into an array of `[key, value]` pairs (lecture 6):"
-msgstr "Dictionary няма `map`, но `Object.entries` го превръща в array от двойки `[key, value]` (лекция 6):"
-
-#. heading 4
-#: site/lectures/07-array-methods.md:270
-msgid "Two traps"
-msgstr "Два капана"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:282
-msgid "The second trap explains why existing rules write `.map(function (x) { return parseInt(x, 10) || 0; })` and not `.map(parseInt)`: `parseInt(\"2\", 1)` and `parseInt(\"3\", 2)` are `NaN` - base 1 does not exist, and \"3\" is not a digit in base 2."
-msgstr "Вторият капан обяснява защо съществуващите правила пишат `.map(function (x) { return parseInt(x, 10) || 0; })`, а не `.map(parseInt)`: `parseInt(\"2\", 1)` и `parseInt(\"3\", 2)` са `NaN` - основа 1 не съществува, а \"3\" не е цифра в основа 2."
-
 #. heading 2
-#: site/lectures/07-array-methods.md:287
-msgid "4. `filter` - the elements that pass"
-msgstr "4. `filter` - елементите, които минават"
+#: site/lectures/07-array-methods.md:298
+msgid "3. `filter` - keep the elements that pass a test"
+msgstr "3. `filter` - запазва елементите, които минават проверката"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:289
+#: site/lectures/07-array-methods.md:300
 msgid "MDN: [Array.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)"
 msgstr "MDN: [Array.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:291
-msgid "`filter` keeps an element when the callback returns a truthy value. Write a condition: the result contains the original matching elements, not the booleans."
-msgstr "`filter` запазва елемент, когато callback-ът връща truthy стойност. Напишете условие: резултатът съдържа оригиналните съвпадащи елементи, а не booleans."
-
-#. paragraph
 #: site/lectures/07-array-methods.md:302
-msgid "The result can be empty. It is a new array, but its objects are still shared with the input. Read them without changing them."
-msgstr "Резултатът може да е празен. Това е нов array, но обектите му все още са споделени с входните данни. Четете ги, без да ги променяте."
+msgid "The callback of `filter` is a **test**. It gets one element and returns `true` (keep it) or `false` (leave it out). `filter` returns a new array with the elements that passed - the elements themselves, not the `true` / `false` values."
+msgstr "Callback-ът на `filter` е **проверка**. Той получава един елемент и връща `true` (запази го) или `false` (пропусни го). `filter` връща нов array с елементите, които са минали - самите елементи, а не стойностите `true` / `false`."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:305
-msgid "**Try it:** keep only the enclosures whose state is `\"normal\"`. How many remain?"
-msgstr "**Опитайте:** запазете само enclosures със състояние `\"normal\"`. Колко остават?"
+#: site/lectures/07-array-methods.md:316
+msgid "The new array can be shorter than the original, and it can be empty: `[]`."
+msgstr "Новият array може да е по-къс от оригинала и може да е празен: `[]`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:317
+msgid "The callback may return any value. `filter` reads it as true or false - truthy or falsy (lecture 3)."
+msgstr "Callback-ът може да върне каквато и да е стойност. `filter` я чете като true или false - truthy или falsy (лекция 3)."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:319
+msgid "The new array holds the **same** record objects, not copies. Read them; do not change them."
+msgstr "Новият array съдържа **същите** обекти на записите, а не копия. Четете ги; не ги променяйте."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:322
+msgid "**Try it:** keep only the enclosures of the type `\"HDD-12\"`. How many are there?"
+msgstr "**Опитайте:** запазете само enclosures от тип `\"HDD-12\"`. Колко са?"
 
 #. heading 3
-#: site/lectures/07-array-methods.md:307
+#: site/lectures/07-array-methods.md:324
 msgid "More conditions (optional)"
 msgstr "Още условия (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:309
+#: site/lectures/07-array-methods.md:326
 msgid "The cities with more than 340,000 people:"
 msgstr "Градовете с повече от 340 000 жители:"
 
-#. paragraph
-#: site/lectures/07-array-methods.md:323
-msgid "The failed modules of a dictionary: `Object.entries`, then `filter`, then `map`."
-msgstr "Повредените модули на dictionary: `Object.entries`, после `filter`, после `map`."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:332
-msgid "`[, m]` skips the first element of the pair - array destructuring with a hole (lecture 6)."
-msgstr "`[, m]` прескача първия елемент на двойката - array destructuring с дупка (лекция 6)."
-
-#. heading 4
-#: site/lectures/07-array-methods.md:335
+#. heading 3
+#: site/lectures/07-array-methods.md:340
 msgid "`filter(Boolean)`: drop the empty values (optional)"
 msgstr "`filter(Boolean)`: махнете празните стойности (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:337
-msgid "`Boolean` is a function too: `Boolean(x)` is `true` for truthy values. As a callback it drops `\"\"`, `undefined`, `null` - and also `0` and `false`:"
-msgstr "`Boolean` също е функция: `Boolean(x)` е `true` за truthy стойности. Като callback тя маха `\"\"`, `undefined`, `null` - но също и `0` и `false`:"
+#: site/lectures/07-array-methods.md:342
+msgid "`Boolean` is a function too: `Boolean(x)` is `true` for truthy values. As a callback it drops `\"\"`, `undefined` and `null` - and also `0` and `false`:"
+msgstr "`Boolean` също е функция: `Boolean(x)` е `true` за truthy стойности. Като callback тя маха `\"\"`, `undefined` и `null` - но също и `0` и `false`:"
 
 #. box title
-#: site/lectures/07-array-methods.md:348
+#: site/lectures/07-array-methods.md:353
 msgid "Instead of `splice` in a loop"
 msgstr "Вместо `splice` в loop"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:349
-msgid "Lecture 4 showed the bug of `splice` while walking forwards ([Array methods 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` does not change the array: build a new one with the elements you **keep**: `const left = list.filter(x => x.state !== \"removed\");`"
-msgstr "Лекция 4 показа бъга със `splice` при обхождане напред ([Методи на arrays 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` не променя array-я: изградете нов с елементите, които **запазвате**: `const left = list.filter(x => x.state !== \"removed\");`"
+#: site/lectures/07-array-methods.md:354
+msgid "Lecture 4 showed the bug of `splice` while walking forwards ([Array methods 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` does not change the array. Build a new one with the elements you **keep**: `const left = list.filter(x => x.state !== \"removed\");`"
+msgstr "Лекция 4 показа бъга със `splice` при обхождане напред ([Методи на arrays 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` не променя array-я. Изградете нов с елементите, които **запазвате**: `const left = list.filter(x => x.state !== \"removed\");`"
 
 #. heading 2
-#: site/lectures/07-array-methods.md:355
-msgid "5. `find`, `findIndex`, `some` and `every`"
-msgstr "5. `find`, `findIndex`, `some` и `every`"
+#: site/lectures/07-array-methods.md:360
+msgid "4. `find`, `some` and `every`"
+msgstr "4. `find`, `some` и `every`"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:357
+#: site/lectures/07-array-methods.md:362
 msgid "MDN: [find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some), [every](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every)"
 msgstr "MDN: [find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some), [every](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every)"
 
+#. paragraph
+#: site/lectures/07-array-methods.md:364
+msgid "These three methods take the same kind of test as `filter`, but they do not return an array. `find` returns one element; `some` and `every` return `true` or `false`."
+msgstr "Тези три метода приемат същия вид проверка като `filter`, но не връщат array. `find` връща един елемент; `some` и `every` връщат `true` или `false`."
+
 #. heading 3
-#: site/lectures/07-array-methods.md:359
-msgid "`find`: one record, or no match"
-msgstr "`find`: един запис или липса на съвпадение"
+#: site/lectures/07-array-methods.md:368
+msgid "`find`: the first match, or nothing"
+msgstr "`find`: първото съвпадение или нищо"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:361
-msgid "`find` returns the first matching element, or `undefined`. It stops when it finds a match. Check the result before reading its properties:"
-msgstr "`find` връща първия съвпадащ елемент или `undefined`. Спира, когато намери съвпадение. Проверете резултата, преди да четете неговите properties:"
+#: site/lectures/07-array-methods.md:370
+msgid "`find` returns the **first** element that passes the test, and stops there. When no element passes, it returns `undefined`. Check for that before you read a property of the result:"
+msgstr "`find` връща **първия** елемент, който минава проверката, и спира там. Когато нито един елемент не минава, връща `undefined`. Проверете за това, преди да четете property на резултата:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:386
+msgid "`missing.state` would throw a `TypeError`, because `missing` is `undefined`. `?.` and `??` (lecture 6) give a fallback instead."
+msgstr "`missing.state` би хвърлило `TypeError`, защото `missing` е `undefined`. `?.` и `??` (лекция 6) дават fallback вместо това."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:373
+#: site/lectures/07-array-methods.md:389
 msgid "`some` and `every`"
 msgstr "`some` и `every`"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:375
-msgid "`some` asks whether at least one element passes. `every` asks whether all pass. Both return a boolean and stop as soon as the answer is known."
-msgstr "`some` пита дали поне един елемент отговаря на условието. `every` пита дали всички отговарят. И двата метода връщат boolean и спират веднага щом отговорът е известен."
+#: site/lectures/07-array-methods.md:391
+msgid "`some` answers \"does **at least one** element pass?\""
+msgstr "`some` отговаря на въпроса \"минава ли **поне един** елемент?\""
+
+#. paragraph
+#: site/lectures/07-array-methods.md:392
+msgid "`every` answers \"do **all** elements pass?\""
+msgstr "`every` отговаря на въпроса \"минават ли **всички** елементи?\""
+
+#. paragraph
+#: site/lectures/07-array-methods.md:394
+msgid "Both return `true` or `false`, and both stop as soon as the answer is known."
+msgstr "И двата връщат `true` или `false` и спират веднага щом отговорът е ясен."
 
 #. box title
-#: site/lectures/07-array-methods.md:386
+#: site/lectures/07-array-methods.md:405
 msgid "An empty array"
 msgstr "Празен array"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:387
-msgid "`[].some(...)` is `false`; `[].every(...)` is `true`. If an empty list means \"no data\", do not report it as healthy. Check the length too: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
-msgstr "`[].some(...)` е `false`; `[].every(...)` е `true`. Ако празният списък означава \"няма данни\", не го отчитайте като изправен. Проверете и дължината: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
+#: site/lectures/07-array-methods.md:406
+msgid "`[].some(...)` is `false`: no element passes. `[].every(...)` is `true`: no element fails. If an empty list means \"no data\", do not report it as healthy. Check the length too: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
+msgstr "`[].some(...)` е `false`: нито един елемент не минава. `[].every(...)` е `true`: нито един елемент не се проваля. Ако празният списък означава \"няма данни\", не го отчитайте като изправен. Проверете и дължината: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:392
-msgid "**Try it:** write `allNormal(list)` and call it with normal records, a failed record, and `[]`. For this check, an empty list must give `false`."
+#: site/lectures/07-array-methods.md:411
+msgid "**Try it:** write `allNormal(list)` and call it with normal records, with a failed record, and with `[]`. For this check an empty list must give `false`."
 msgstr "**Опитайте:** напишете `allNormal(list)` и го извикайте с нормални записи, с неизправен запис и с `[]`. За тази проверка празният списък трябва да дава `false`."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:395
+#: site/lectures/07-array-methods.md:414
 msgid "`findIndex` (optional)"
 msgstr "`findIndex` (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:397
-msgid "`findIndex` returns the position of the first match, or `-1`, instead of the record. Use `find` when you need the record itself."
-msgstr "`findIndex` връща позицията на първото съвпадение или `-1`, вместо самия запис. Използвайте `find`, когато ви трябва записът."
+#: site/lectures/07-array-methods.md:416
+msgid "`findIndex` returns the **position** of the first match, or `-1`, instead of the element. Use `find` when you need the record itself."
+msgstr "`findIndex` връща **позицията** на първото съвпадение или `-1`, вместо самия елемент. Използвайте `find`, когато ви трябва самият запис."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:405
+#: site/lectures/07-array-methods.md:424
 msgid "`includes` or `some`? (optional)"
 msgstr "`includes` или `some`? (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:407
-msgid "`includes` (lecture 4) compares with `===` - for **exact values**. `some` takes a **condition**:"
-msgstr "`includes` (лекция 4) сравнява с `===` - за **точни стойности**. `some` приема **условие**:"
+#: site/lectures/07-array-methods.md:426
+msgid "`includes` (lecture 4) compares with `===` - it looks for an **exact value**. `some` takes a **test**:"
+msgstr "`includes` (лекция 4) сравнява с `===` - търси **точна стойност**. `some` приема **проверка**:"
 
 #. heading 3
-#: site/lectures/07-array-methods.md:418
+#: site/lectures/07-array-methods.md:437
 msgid "Finding a value in the record list (optional)"
 msgstr "Търсене на стойност в списъка от записи (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:420
+#: site/lectures/07-array-methods.md:439
 msgid "The key / value records of lecture 4, with `find`:"
 msgstr "Записите ключ / стойност от лекция 4, с `find`:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:433
-msgid "One `find` is fine. A `find` **inside** a loop over thousands of records is the slow pattern of lecture 4 - [section 10](#_10-indexes-map-and-set) builds an index instead."
-msgstr "Един `find` е наред. `find` **вътре** в loop върху хиляди записи е бавният модел от лекция 4 - [раздел 10](#_10-indexes-map-and-set) вместо това изгражда индекс."
+#: site/lectures/07-array-methods.md:452
+msgid "One `find` is fine. A `find` **inside** a loop over thousands of records walks the whole list again and again - the slow pattern of lecture 4. [Section 13](#_13-indexes) builds an index instead."
+msgstr "Един `find` е наред. `find` **вътре** в loop върху хиляди записи обхожда целия списък отново и отново - бавният модел от лекция 4. [Раздел 13](#_13-indexes) вместо това изгражда индекс."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:437
-msgid "6. `reduce` - many values into one (optional)"
-msgstr "6. `reduce` - много стойности в една (optional)"
+#: site/lectures/07-array-methods.md:456
+msgid "5. Methods on a dictionary: `Object.entries`"
+msgstr "5. Методи върху dictionary: `Object.entries`"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:439
-msgid "MDN: [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)"
-msgstr "MDN: [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)"
+#: site/lectures/07-array-methods.md:458
+msgid "MDN: [Object.entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries)"
+msgstr "MDN: [Object.entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:441
-msgid "`reduce` walks the array and carries one value from element to element - the **accumulator**. The callback gets the accumulator so far and the current element, and returns the **new** accumulator. At the end, `reduce` returns the last accumulator."
-msgstr "`reduce` обхожда array-я и пренася една стойност от елемент на елемент - **акумулатора**. Callback-ът получава акумулатора досега и текущия елемент и връща **новия** акумулатор. Накрая `reduce` връща последния акумулатор."
+#: site/lectures/07-array-methods.md:460
+msgid "A dictionary (lecture 6) is an object whose keys are ids. In the report, the modules are a dictionary - the key is the id of the module:"
+msgstr "Dictionary (лекция 6) е обект, чиито ключове са id-та. В отчета модулите са dictionary - ключът е id-то на модула:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:464
-msgid "**accumulator** - the value returned by the previous call (the first time: the initial value);"
-msgstr "**accumulator** - стойността, върната от предишното извикване (първия път: началната стойност);"
+#: site/lectures/07-array-methods.md:469
+msgid "An object is not an array, so it has no `map` or `filter`: `doc.inventory.modules.map(...)` throws a `TypeError`. First turn the object into an array. Lecture 6, section 5 showed three functions for it:"
+msgstr "Обектът не е array, затова няма `map` или `filter`: `doc.inventory.modules.map(...)` хвърля `TypeError`. Първо превърнете обекта в array. Лекция 6, раздел 5 показа три функции за това:"
+
+#. table cell
+#: site/lectures/07-array-methods.md:473
+msgid "Function"
+msgstr "Функция"
+
+#. table cell
+#: site/lectures/07-array-methods.md:473
+msgid "Gives an array of"
+msgstr "Дава array от"
+
+#. table cell
+#: site/lectures/07-array-methods.md:473
+msgid "For the modules"
+msgstr "За модулите"
+
+#. table cell
+#: site/lectures/07-array-methods.md:475
+msgid "the keys"
+msgstr "ключовете"
+
+#. table cell
+#: site/lectures/07-array-methods.md:476
+msgid "the values"
+msgstr "стойностите"
+
+#. table cell
+#: site/lectures/07-array-methods.md:476
+msgid "the three module objects"
+msgstr "трите обекта на модулите"
+
+#. table cell
+#: site/lectures/07-array-methods.md:477
+msgid "`[key, value]` pairs"
+msgstr "двойки `[key, value]`"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:466
-msgid "**current** - the element being processed;"
-msgstr "**current** - елементът, който се обработва;"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:467
-msgid "**initialValue** - optional: the start value of the accumulator. Without it, the accumulator starts with the **first** element, and the callback starts at the **second**:"
-msgstr "**initialValue** - по желание: началната стойност на акумулатора. Без нея акумулаторът започва с **първия** елемент, а callback-ът започва от **втория**:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:484
-msgid "This is the accumulator of lecture 4 (`let sum = 0; for (...) sum += x;`) as a method."
-msgstr "Това е акумулаторът от лекция 4 (`let sum = 0; for (...) sum += x;`) като метод."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:488
-msgid "**Algorithms with arrays:** [3. Sum of the elements](../animations/arrayAlgorithms.html#3){target=\"_blank\"} - the same idea with a loop"
-msgstr "**Алгоритми с arrays:** [3. Сума на елементите](../animations/arrayAlgorithms.html#3){target=\"_blank\"} - същата идея с loop"
+#: site/lectures/07-array-methods.md:479
+msgid "Then the array methods work as usual. When you need only the values, use `Object.values`:"
+msgstr "След това методите на arrays работят както обикновено. Когато ви трябват само стойностите, използвайте `Object.values`:"
 
 #. heading 3
-#: site/lectures/07-array-methods.md:492
-msgid "Always give an initial value"
-msgstr "Винаги давайте начална стойност"
+#: site/lectures/07-array-methods.md:488
+msgid "Key and value in the callback"
+msgstr "Ключ и стойност в callback-а"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:490
+msgid "When you need the key **and** the value, use `Object.entries`. Every element of its array is a pair - an array of two. The callback can unpack the pair into two names with array destructuring (lecture 6, section 9): `([key, m]) => ...`. The parentheses are required, because the parameter is an array to unpack."
+msgstr "Когато ви трябват ключът **и** стойността, използвайте `Object.entries`. Всеки елемент на неговия array е двойка - array от два елемента. Callback-ът може да разопакова двойката в две имена с array destructuring (лекция 6, раздел 9): `([key, m]) => ...`. Кръглите скоби са задължителни, защото параметърът е array за разопаковане."
 
 #. paragraph
 #: site/lectures/07-array-methods.md:503
-msgid "Without an initial value, `reduce` on an empty array throws a `TypeError`. A list from a report can be empty - so give the initial value, unless you have checked the length first. The extended rule in section 11 checks for an empty list before reaching its `reduce`."
-msgstr "Без начална стойност `reduce` върху празен array хвърля `TypeError`. Списък от отчет може да е празен - затова давайте началната стойност, освен ако преди това не сте проверили дължината. Разширеното правило в раздел 11 проверява за празен списък, преди да стигне до своя `reduce`."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:508
-msgid "`reduce` on the report"
-msgstr "`reduce` върху отчета"
+msgid "`([key, m]) => ...` does the same as `pair => ...` with `pair[0]` and `pair[1]` inside, but the names say what the two parts are."
+msgstr "`([key, m]) => ...` прави същото като `pair => ...` с `pair[0]` и `pair[1]` вътре, но имената казват какво са двете части."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:526
-msgid "A count per value, into an object (more in section 9):"
-msgstr "Брой за всяка стойност, в обект (повече в раздел 9):"
-
-#. box title
-#: site/lectures/07-array-methods.md:536
-msgid "When not to use `reduce`"
-msgstr "Кога да не използвате `reduce`"
+#: site/lectures/07-array-methods.md:506
+msgid "The ids of the failed modules: `filter` keeps the pairs with a bad status, then `map` takes the key of each pair."
+msgstr "id-тата на неизправните модули: `filter` запазва двойките с лош статус, после `map` взима ключа на всяка двойка."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:537
-msgid "`reduce` can do almost anything - and that is its problem: a long `reduce` is hard to read. For a sum, a maximum or a count it is fine. When the callback grows beyond a few lines, a `for...of` loop or a helper with a name is usually clearer. `reduceRight` is the same as `reduce`, from the last element to the first."
-msgstr "`reduce` може почти всичко - и точно това е проблемът му: дългият `reduce` се чете трудно. За сума, максимум или броене е подходящ. Когато callback-ът порасне над няколко реда, `for...of` loop или helper функция с име обикновено са по-ясни. `reduceRight` е същото като `reduce`, от последния елемент към първия."
+#: site/lectures/07-array-methods.md:516
+msgid "Older rules do this with `for...in` and `hasOwnProperty` (lecture 6):"
+msgstr "По-старите правила правят това с `for...in` и `hasOwnProperty` (лекция 6):"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:529
+msgid "**Try it:** get the ids of the modules whose status is `\"OK\"`."
+msgstr "**Опитайте:** вземете id-тата на модулите със статус `\"OK\"`."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:543
-msgid "7. Sorting: `sort` and `toSorted` (optional)"
-msgstr "7. Сортиране: `sort` и `toSorted` (optional)"
+#: site/lectures/07-array-methods.md:531
+msgid "6. Chains: the text of an alert"
+msgstr "6. Вериги: текстът на alert"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:545
-msgid "MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)"
-msgstr "MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)"
+#: site/lectures/07-array-methods.md:533
+msgid "The rule at the top of this page needs three steps: keep the problems, describe each one, join the descriptions. First as separate steps, each with its own variable:"
+msgstr "Правилото в началото на тази страница има нужда от три стъпки: запази проблемите, опиши всеки от тях, съедини описанията. Първо като отделни стъпки, всяка със своя variable:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:544
+msgid "`join(\"; \")` (lecture 4) puts the elements of an array into one string, with `\"; \"` between them."
+msgstr "`join(\"; \")` (лекция 4) събира елементите на array в един string, с `\"; \"` между тях."
 
 #. paragraph
 #: site/lectures/07-array-methods.md:547
-msgid "`sort` puts the elements in order **in place** - it changes the array - and returns the same array."
-msgstr "`sort` подрежда елементите **на място** - променя array-я - и връща същия array."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:550
-msgid "Without a compare function: as strings"
-msgstr "Без функция за сравнение: като strings"
+msgid "`filter` returns an array, so you can call `map` directly on its result. `map` returns an array too, so you can call `join` on its result. A series of calls like this is a **chain**:"
+msgstr "`filter` връща array, затова можете да извикате `map` направо върху резултата му. `map` също връща array, затова можете да извикате `join` върху неговия резултат. Такава поредица от извиквания се нарича **верига** (chain):"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:558
-msgid "Without a compare function, `sort` turns the elements into **strings** and sorts them by their character codes - like the string comparison of lecture 3. `\"13\"` comes before `\"4\"`, because `\"1\"` comes before `\"4\"`. Strings with capital letters come before small ones:"
-msgstr "Без функция за сравнение `sort` превръща елементите в **strings** и ги сортира по кодовете на символите - като сравнението на strings от лекция 3. `\"13\"` е преди `\"4\"`, защото `\"1\"` е преди `\"4\"`. Strings с главни букви са преди тези с малки:"
+#: site/lectures/07-array-methods.md:559
+msgid "Read a chain from top to bottom: each line works on the result of the line above it. A line that starts with a dot continues the expression of the line above. `join` returns a string, not an array, so the chain ends there."
+msgstr "Четете веригата отгоре надолу: всеки ред работи с резултата от реда над него. Ред, който започва с точка, продължава израза от реда над него. `join` връща string, а не array, затова веригата свършва там."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:568
-msgid "The versions are in the wrong order too: `\"10.1\"` first, `\"2.9\"` last."
-msgstr "И версиите са в грешен ред: `\"10.1\"` е първа, `\"2.9\"` - последна."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:570
-msgid "The compare function"
-msgstr "Функцията за сравнение"
+#: site/lectures/07-array-methods.md:563
+msgid "When nothing matches, `filter` gives `[]`, `map` of `[]` gives `[]`, and `join` of `[]` gives the empty string:"
+msgstr "Когато нищо не отговаря на условието, `filter` дава `[]`, `map` върху `[]` дава `[]`, а `join` върху `[]` дава празния string:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:572
-msgid "`sort(compareFn)` calls `compareFn(a, b)` for pairs of elements. The **sign** of the number it returns decides the order:"
-msgstr "`sort(compareFn)` извиква `compareFn(a, b)` за двойки елементи. **Знакът** на числото, което тя връща, решава реда:"
-
-#. table cell
 #: site/lectures/07-array-methods.md:575
-msgid "`compareFn(a, b)` returns"
-msgstr "`compareFn(a, b)` връща"
+msgid "So check before you create an alert: `if (text === \"\") return;`."
+msgstr "Затова проверете, преди да създадете alert: `if (text === \"\") return;`."
 
-#. table cell
-#: site/lectures/07-array-methods.md:575 site/lectures/07-array-methods.md:1097
-msgid "Order"
-msgstr "Ред"
-
-#. table cell
+#. box title
 #: site/lectures/07-array-methods.md:577
-msgid "a negative number"
-msgstr "отрицателно число"
+msgid "Separate steps or a chain?"
+msgstr "Отделни стъпки или верига?"
 
-#. table cell
-#: site/lectures/07-array-methods.md:577
-msgid "`a` comes **before** `b`"
-msgstr "`a` е **преди** `b`"
-
-#. table cell
+#. paragraph
 #: site/lectures/07-array-methods.md:578
-msgid "a positive number"
-msgstr "положително число"
-
-#. table cell
-#: site/lectures/07-array-methods.md:578
-msgid "`a` comes **after** `b`"
-msgstr "`a` е **след** `b`"
-
-#. table cell
-#: site/lectures/07-array-methods.md:579
-msgid "`a` and `b` keep their order"
-msgstr "`a` и `b` запазват реда си"
+msgid "Both are correct. When a chain gives a wrong result, split it into steps again and print each variable. A `for...of` loop is also fine when it is easier to read (\"When a loop is clearer\", below)."
+msgstr "И двете са правилни. Когато веригата дава грешен резултат, разделете я отново на стъпки и отпечатайте всяка variable. И `for...of` loop е наред, когато се чете по-лесно (\"Кога loop-ът е по-ясен\", по-долу)."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:581
-msgid "For numbers, `a - b` gives exactly that:"
-msgstr "За числа `a - b` дава точно това:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:591
-msgid "For strings, `localeCompare` returns a negative number, `0` or a positive number:"
-msgstr "За strings `localeCompare` връща отрицателно число, `0` или положително число:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:599
-msgid "For versions, `compareVersions` of lecture 5 **is** a compare function - it returns `-1`, `0` or `1`:"
-msgstr "За версии `compareVersions` от лекция 5 **е** функция за сравнение - тя връща `-1`, `0` или `1`:"
+#: site/lectures/07-array-methods.md:583
+msgid "**Try it:** write `problemText(list)` with these steps. With no matching records it returns `\"\"`. Keep the original order."
+msgstr "**Опитайте:** напишете `problemText(list)` с тези стъпки. Без съвпадащи записи тя връща `\"\"`. Запазете оригиналния ред."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:618
-msgid "Sorting records (optional)"
-msgstr "Сортиране на записи (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:620
-msgid "Records are sorted by one of their keys. For example, the cities by population, highest first:"
-msgstr "Записите се сортират по някой от ключовете си. Например градовете по население, най-голямото първо:"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:634
-msgid "One compare function for any key (optional)"
-msgstr "Една функция за сравнение за всеки ключ (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:636
-msgid "One compare function can sort by **any** key:"
-msgstr "Една функция за сравнение може да сортира по **всеки** ключ:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:653
-msgid "The priorities are sorted as text: \"high\" < \"low\" < \"medium\". To sort them by meaning, map each one to a number first: `const rank = { high: 0, medium: 1, low: 2 };` and compare `rank[a.priority] - rank[b.priority]`."
-msgstr "Приоритетите се сортират като текст: \"high\" < \"low\" < \"medium\". За да ги сортирате по смисъл, първо превърнете всеки в число: `const rank = { high: 0, medium: 1, low: 2 };` и сравнявайте `rank[a.priority] - rank[b.priority]`."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:657
-msgid "Several keys"
-msgstr "Няколко ключа"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:659
-msgid "Sort by the first key; when it is equal (the result is `0`), use the second. `||` does it in one line: `0` is falsy, so `||` moves on to the next comparison. For example, books by `id`, then by title:"
-msgstr "Сортирайте по първия ключ; когато той е равен (резултатът е `0`), използвайте втория. `||` прави това на един ред: `0` е falsy, затова `||` преминава към следващото сравнение. Например книги по `id`, после по заглавие:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:675
-msgid "On the report - enclosures by type, then by firmware (lowest first), then by id:"
-msgstr "Върху отчета - enclosures по тип, после по firmware (най-ниският първи), после по id:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:696
-msgid "Since ES2019 `sort` is **stable**: elements that compare as equal keep their original order."
-msgstr "От ES2019 `sort` е **стабилен**: елементите, които се сравняват като равни, запазват първоначалния си ред."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:699
-msgid "`sort` changes the array - sort a copy"
-msgstr "`sort` променя array-я - сортирайте копие"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:714
-msgid "`[...arr].sort(...)` or `arr.slice().sort(...)` - copy, then sort. Works everywhere."
-msgstr "`[...arr].sort(...)` или `arr.slice().sort(...)` - копирайте, после сортирайте. Работи навсякъде."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:716
-msgid "`arr.toSorted(...)` - the same in one step (ES2023 - check that your rule engine supports it). Its brothers: `toReversed()`, `toSpliced()`, `with(index, value)`."
-msgstr "`arr.toSorted(...)` - същото с една стъпка (ES2023 - проверете дали вашият rule engine го поддържа). Неговите братя: `toReversed()`, `toSpliced()`, `with(index, value)`."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:718
-msgid "**Never** `sort` an array of `doc` in place - the rest of the rule (and other helpers) would see the report in a different order."
-msgstr "**Никога** не прилагайте `sort` на място върху array от `doc` - останалата част от правилото (и другите helper функции) ще виждат отчета в друг ред."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:721
-msgid "`reverse` reverses the array in place; `toReversed` (ES2023) returns a reversed copy."
-msgstr "`reverse` обръща array-я на място; `toReversed` (ES2023) връща обърнато копие."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:724
-msgid "The boolean compare function - a bug in older code (optional)"
-msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:735
-msgid "`a > b` returns `true` or `false`, which become `1` and `0` - never a negative number. Some engines sorted such arrays by luck; in today's Node.js and Chrome the array above stays as it is. If you find `sort(function (a, b) { return a > b; })` in a rule, it is a bug."
-msgstr "`a > b` връща `true` или `false`, които стават `1` и `0` - никога отрицателно число. Някои engines сортираха такива arrays по случайност; в днешните Node.js и Chrome array-ят по-горе си остава какъвто е. Ако намерите `sort(function (a, b) { return a > b; })` в правило, това е бъг."
-
-#. heading 2
-#: site/lectures/07-array-methods.md:740
-msgid "8. Chaining, `flat` and `flatMap` - and when a loop is clearer"
-msgstr "8. Вериги, `flat` и `flatMap` - и кога loop е по-ясен"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:742
-msgid "Chains"
-msgstr "Вериги"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:744
-msgid "Start with separate steps. Each name lets you inspect the result:"
-msgstr "Започнете с отделни стъпки. Всяко име ви позволява да разгледате резултата:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:753
-msgid "The same steps form a chain because `filter` and `map` return arrays:"
-msgstr "Същите стъпки образуват верига, защото `filter` и `map` връщат arrays:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:763
-msgid "For debugging, use the separate variables again. Read the records without changing them. A plain `for...of` loop is equally valid when it is clearer."
-msgstr "За откриване на грешки използвайте отново отделните variables. Четете записите, без да ги променяте. Обикновен `for...of` loop е също толкова подходящ, когато е по-ясен."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:766
-msgid "**Try it:** write `problemText(list)` with these steps. With no matching records, return `\"\"`. Keep the original order; no sorting is needed."
-msgstr "**Опитайте:** напишете `problemText(list)` с тези стъпки. При липса на съвпадащи записи върнете `\"\"`. Запазете оригиналния ред; не е нужно сортиране."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:769
+#: site/lectures/07-array-methods.md:586
 msgid "Two classic tasks as chains (optional)"
 msgstr "Две класически задачи като вериги (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:787
-msgid "More tasks of this kind are in practice task 5."
-msgstr "Още задачи от този вид има в задача 5 за упражнение."
+#: site/lectures/07-array-methods.md:597
+msgid "The second task ends with `reduce` - it adds the numbers up (section 9):"
+msgstr "Втората задача завършва с `reduce` - той събира числата (раздел 9):"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:606
+msgid "More tasks of this kind are in practice task 6."
+msgstr "Още задачи от този вид има в задача 6 за упражнение."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:789
-msgid "`flat` and `flatMap` (ES2019) (advanced)"
-msgstr "`flat` и `flatMap` (ES2019) (advanced)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:791
-msgid "MDN: [Array.prototype.flat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat), [Array.prototype.flatMap()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)"
-msgstr "MDN: [Array.prototype.flat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat), [Array.prototype.flatMap()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:793
-msgid "`flat` turns an array of arrays into one array. `flatMap` is `map` followed by `flat` - useful when each element gives **several** values:"
-msgstr "`flat` превръща array от arrays в един array. `flatMap` е `map`, последван от `flat` - полезно, когато всеки елемент дава **няколко** стойности:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:801
-msgid "Packed values: every record holds a list `\"a;b\"`. `map` gives an array of arrays, `flatMap` gives one array:"
-msgstr "Пакетирани стойности: всеки запис съдържа списък `\"a;b\"`. `map` дава масив от масиви, `flatMap` дава един масив:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:813
-msgid "`flatMap` can also **drop** an element: return `[]` for it."
-msgstr "`flatMap` може и да **махне** елемент: върнете `[]` за него."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:815
+#: site/lectures/07-array-methods.md:608
 msgid "When a loop is clearer (optional)"
 msgstr "Кога loop е по-ясен (optional)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:817
+#: site/lectures/07-array-methods.md:610
 msgid "Methods are short and clear for **one** question at a time. A `for...of` loop is often better when:"
 msgstr "Методите са кратки и ясни за **един** въпрос наведнъж. `for...of` loop често е по-добър, когато:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:820
+#: site/lectures/07-array-methods.md:613
 msgid "you need to **stop early** in a way `find` / `some` cannot express, or skip with complex conditions;"
 msgstr "трябва да **спрете рано** по начин, който `find` / `some` не могат да изразят, или да прескачате при сложни условия;"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:822
-msgid "you compute **several results in one pass** (a count, a list and a maximum at once);"
-msgstr "изчислявате **няколко резултата с едно обхождане** (брой, списък и максимум наведнъж);"
+#: site/lectures/07-array-methods.md:615
+msgid "you compute **several results in one pass** (a count, a list and a minimum at once);"
+msgstr "изчислявате **няколко резултата с едно обхождане** (брой, списък и минимум наведнъж);"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:824
+#: site/lectures/07-array-methods.md:617
 msgid "the array is very large and the chain walks it several times - each method is one more pass over all elements (for a few thousand records this rarely matters);"
 msgstr "array-ят е много голям и веригата го обхожда няколко пъти - всеки метод е още едно обхождане на всички елементи (за няколко хиляди записа това рядко има значение);"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:827
-msgid "the callback becomes long - a long `reduce` especially."
-msgstr "callback-ът става дълъг - особено дългият `reduce`."
+#: site/lectures/07-array-methods.md:620
+msgid "the callback becomes long."
+msgstr "callback-ът става дълъг."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:842
-msgid "(`enc.firmware < lowest` compares strings - fine for `\"2.10\"` and `\"2.14\"`, but not for `\"2.9\"`. In a real rule, use `compareVersions`.)"
-msgstr "(`enc.firmware < lowest` сравнява strings - наред е за `\"2.10\"` и `\"2.14\"`, но не и за `\"2.9\"`. В истинско правило използвайте `compareVersions`.)"
+#: site/lectures/07-array-methods.md:635
+msgid "(`enc.firmware < lowest` compares strings - fine for `\"2.10\"` and `\"2.14\"`, but not for `\"2.9\"`. In a real rule, use `compareVersions` of lecture 5.)"
+msgstr "(`enc.firmware < lowest` сравнява strings - наред е за `\"2.10\"` и `\"2.14\"`, но не и за `\"2.9\"`. В истинско правило използвайте `compareVersions` от лекция 5.)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:845
+#: site/lectures/07-array-methods.md:638
 msgid "Choose what your team reads most easily. Both are correct; mixing is fine."
 msgstr "Изберете това, което екипът ви чете най-лесно. И двете са правилни; смесването е наред."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:847
-msgid "9. Grouping records (optional)"
-msgstr "9. Групиране на записи (optional)"
+#: site/lectures/07-array-methods.md:640
+msgid "7. Reading existing rules"
+msgstr "7. Четене на съществуващи правила"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:849
-msgid "MDN: [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)"
-msgstr "MDN: [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)"
+#: site/lectures/07-array-methods.md:642
+msgid "Older rules do the work of `filter` and `map` with a `for` loop, an `if` and `push`. This rule creates the same alert as the rule at the top of the page:"
+msgstr "По-старите правила вършат работата на `filter` и `map` с `for` loop, `if` и `push`. Това правило създава същия alert като правилото в началото на страницата:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:851
-msgid "**Grouping** puts the elements of a list into an object: one key per group, and the elements of the group in an array. First on a list of words, grouped by their first letter:"
-msgstr "**Групирането** слага елементите на един списък в обект: един ключ за всяка група и елементите на групата в array. Първо върху списък от думи, групирани по първата им буква:"
+#: site/lectures/07-array-methods.md:667
+msgid "The same rule, written with methods:"
+msgstr "Същото правило, написано с методи:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:868
-msgid "The record list of lecture 4 has one record per value - 79 records in `report-records.json`, thousands in a real export:"
-msgstr "Списъкът от записи от лекция 4 има по един запис за всяка стойност - 79 записа в `report-records.json`, хиляди в истински експорт:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:885
-msgid "A rule wants to ask \"what is the firmware of ENC-04?\" or \"which enclosures are there?\". Grouping turns the flat list into an object that answers such questions directly."
-msgstr "Правилото иска да попита \"какъв е firmware на ENC-04?\" или \"какви enclosures има?\". Групирането превръща плоския списък в обект, който отговаря на такива въпроси директно."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:889
-msgid "Four ways to write the same grouping"
-msgstr "Четири начина да се напише едно и също групиране"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:891
-msgid "The same task can be solved in several ways. All four group these records as `{ \"Global Resources\": [...], \"Enclosures\": [...], \"Pools\": [...] }`:"
-msgstr "Същата задача може да се реши по няколко начина. И четирите групират тези записи като `{ \"Global Resources\": [...], \"Enclosures\": [...], \"Pools\": [...] }`:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:931
-msgid "`Object.create(null)` makes a dictionary without inherited keys, so a group named `\"constructor\"` works too."
-msgstr "`Object.create(null)` създава dictionary без наследени ключове, така че група с име `\"constructor\"` също работи."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:933
-msgid "The **loop** and **`forEach`** versions are the easiest to read."
-msgstr "Версиите с **loop** и с **`forEach`** се четат най-лесно."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:934
-msgid "**`reduce`** keeps it in one expression - common in modern code."
-msgstr "**`reduce`** го държи в един израз - често в модерния код."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:935
-msgid "**`Object.groupBy`** is the shortest. It is new (ES2024, Node.js 21+): check that your rule engine supports it. Its result has no prototype, so Node.js prints it as `[Object: null prototype] { ... }` - it works like any other object, it only has no inherited keys such as `toString`."
-msgstr "**`Object.groupBy`** е най-краткият. Той е нов (ES2024, Node.js 21+): проверете дали вашият rule engine го поддържа. Резултатът му няма prototype, затова Node.js го отпечатва като `[Object: null prototype] { ... }` - работи като всеки друг обект, само няма наследени ключове като `toString`."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:940
-msgid "You may also meet a \"short\" form: `acc[r.group] = (acc[r.group] || []).concat(r);`. It works, but `concat` builds a **new** array for every record and copies the old one into it - with thousands of records that is much slower than `push`."
-msgstr "Може да срещнете и \"кратка\" форма: `acc[r.group] = (acc[r.group] || []).concat(r);`. Работи, но `concat` създава **нов** array за всеки запис и копира стария в него - с хиляди записи това е много по-бавно от `push`."
-
-#. box title
-#: site/lectures/07-array-methods.md:945
-msgid "`groupBy` in your library"
-msgstr "`groupBy` във вашата библиотека"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:946
-msgid "Your rule engine may not have `Object.groupBy`. The extended rule in section 11 shows `groupBy(list, keyOf)`, where `keyOf` returns the key of a record. This is optional preparation for the later project, not a required helper now."
-msgstr "Вашият rule engine може да няма `Object.groupBy`. Разширеното правило в раздел 11 показва `groupBy(list, keyOf)`, където `keyOf` връща ключа на запис. Това е незадължителна подготовка за по-късния проект, а не задължителна helper функция сега."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:951
-msgid "Two levels: group, then item"
-msgstr "Две нива: група, после item"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:953
-msgid "For a record list, one level is not enough: you want `nested[\"Enclosures\"][\"ENC-04\"][\"Firmware\"]` - the record list read like the nested JSON document of lecture 6:"
-msgstr "За списък от записи едно ниво не стига: искате `nested[\"Enclosures\"][\"ENC-04\"][\"Firmware\"]` - списъкът от записи да се чете като вложения JSON документ от лекция 6:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:983
-msgid "Walk the list **once**, and every later question is a direct lookup. A long path with `?.` (lecture 6) works on the result too. This is what library helpers for record exports do: group once, then read by path."
-msgstr "Обходете списъка **веднъж** и всеки следващ въпрос е директно търсене. Дълъг път с `?.` (лекция 6) работи и върху резултата. Точно това правят helper функциите на библиотеките за експорти от записи: групират веднъж, после четат по път."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:987
-msgid "Counting per group (optional)"
-msgstr "Броене по групи (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:989
-msgid "With the groups ready, counting is `Object.entries` + `map`:"
-msgstr "Когато групите са готови, броенето е `Object.entries` + `map`:"
-
-#. heading 2
-#: site/lectures/07-array-methods.md:998
-msgid "10. Indexes: `Map` and `Set`"
-msgstr "10. Индекси: `Map` и `Set`"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:1000
-msgid "An index: look up instead of searching"
-msgstr "Индекс: търсене по ключ вместо обхождане"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1002
-msgid "\"For every enclosure, find its state\" - with `find` inside `map`, each lookup may walk the whole list again. An **index** is an object built in one pass, keyed by what you look up:"
-msgstr "\"За всеки enclosure намери състоянието му\" - с `find` вътре в `map` всяко търсене може да обхожда целия списък отново. **Индексът** е обект, изграден с едно обхождане, с ключ това, по което търсите:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1027
-msgid "The index keys combine `item` and `code` with `\"|\"`. In this example neither part contains `\"|\"`, so different pairs give different keys. If a pair occurs again, the last record wins. By contrast, `find` returns the first match; decide which duplicate policy your data needs before replacing a search with an index. Read a missing value with `index[key] ?? \"?\"` to keep valid `0`, `false` and `\"\"`."
-msgstr "Ключовете на индекса съчетават `item` и `code` с `\"|\"`. В този пример нито една част не съдържа `\"|\"`, така че различните двойки дават различни ключове. Ако двойка се повтори, последният запис печели. За сравнение, `find` връща първото съвпадение; решете как да обработвате повторенията във вашите данни, преди да замените търсенето с индекс. Четете липсваща стойност с `index[key] ?? \"?\"`, за да запазите валидни `0`, `false` и `\"\"`."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1033
-msgid "**Try it:** look up an existing state and a missing state. Build the index before the lookups, not inside them. Use `homework-index.js` only if we practised this section in class."
-msgstr "**Опитайте:** потърсете съществуващо състояние и липсващо състояние. Изградете индекса преди търсенията, а не вътре в тях. Използвайте `homework-index.js` само ако сме упражнили този раздел в час."
-
-#. heading 3
-#: site/lectures/07-array-methods.md:1037
-msgid "How much faster? (optional)"
-msgstr "Колко по-бързо? (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1039
-msgid "With 9,500 records and 100 lookups, the slow version makes up to 950,000 comparisons; the index makes 9,500 steps once, and then each lookup is immediate. Try it - the times and the ratio vary by computer:"
-msgstr "С 9 500 записа и 100 търсения бавната версия прави до 950 000 сравнения; индексът прави 9 500 стъпки веднъж и после всяко търсене е мигновено. Опитайте - времената и съотношението зависят от компютъра:"
-
-#. heading 3
-#: site/lectures/07-array-methods.md:1065
-msgid "`Map` (optional)"
-msgstr "`Map` (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1067
-msgid "MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)"
-msgstr "MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1069
-msgid "A `Map` is a collection of key / value pairs made for lookups:"
-msgstr "`Map` е колекция от двойки ключ / стойност, направена за търсене:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1084
-msgid "On the report: a `Map` built from `[key, value]` pairs - for example from `map()`. A `for...of` walks the pairs in the order they were added:"
-msgstr "Върху отчета: `Map`, построен от двойки `[key, value]` - например от `map()`. `for...of` обхожда двойките в реда, в който са добавени:"
+#: site/lectures/07-array-methods.md:686
+msgid "Which part of the older rule became which part of the new one:"
+msgstr "Коя част от по-старото правило в коя част на новото се превърна:"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1094
-msgid "Object as an index"
-msgstr "Обект като индекс"
+#: site/lectures/07-array-methods.md:688
+msgid "Older rule"
+msgstr "По-старо правило"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1096
-msgid "Keys"
-msgstr "Ключове"
+#: site/lectures/07-array-methods.md:688
+msgid "With methods"
+msgstr "С методи"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1096
-msgid "strings (numbers become strings)"
-msgstr "strings (числата стават strings)"
+#: site/lectures/07-array-methods.md:690
+msgid "the method walks the array"
+msgstr "методът обхожда array-я"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1096
-msgid "any value - also numbers, objects"
-msgstr "всяка стойност - също числа, обекти"
+#: site/lectures/07-array-methods.md:691
+msgid "the callback parameter `enc`"
+msgstr "параметърът на callback-а `enc`"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1097
-msgid "integer-like keys first, then creation order (lecture 6)"
-msgstr "първо ключовете, които приличат на цели числа, после реда на създаване (лекция 6)"
+#: site/lectures/07-array-methods.md:692
+msgid "`if (encs[i].state != \"normal\")` around the `push`"
+msgstr "`if (encs[i].state != \"normal\")` около `push`"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1097
-msgid "always the order of insertion"
-msgstr "винаги реда на добавяне"
+#: site/lectures/07-array-methods.md:694
+msgid "the object literal `{ \"Problems\": ... }` (lecture 6)"
+msgstr "обектният литерал `{ \"Problems\": ... }` (лекция 6)"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1098
-msgid "Size"
-msgstr "Размер"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1099
-msgid "Inherited keys"
-msgstr "Наследени ключове"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1099
-msgid "yes (`constructor`, `toString`, ...)"
-msgstr "да (`constructor`, `toString`, ...)"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1099
-msgid "none"
-msgstr "няма"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1100
-msgid "JSON"
-msgstr "JSON"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1100
-msgid "`JSON.stringify` works"
-msgstr "`JSON.stringify` работи"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1100
-msgid "prints `{}` - convert with `Object.fromEntries(map)`"
-msgstr "отпечатва `{}` - преобразувайте с `Object.fromEntries(map)`"
+#: site/lectures/07-array-methods.md:695
+msgid "`doc.inventory?.enclosures ?? []` (lecture 6)"
+msgstr "`doc.inventory?.enclosures ?? []` (лекция 6)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1102
-msgid "For an index inside a rule, both work. Use `Map` when keys are not plain strings or when ids could clash with inherited keys; use an object when the result goes into JSON (an alert, a file)."
-msgstr "За индекс в правило и двете работят. Използвайте `Map`, когато ключовете не са обикновени strings или когато id-тата могат да съвпаднат с наследени ключове; използвайте обект, когато резултатът отива в JSON (alert, файл)."
+#: site/lectures/07-array-methods.md:697
+msgid "When you read a loop in an older rule, ask what it builds:"
+msgstr "Когато четете loop в по-старо правило, питайте какво изгражда той:"
 
-#. heading 3
-#: site/lectures/07-array-methods.md:1106
-msgid "`Set`: unique values (optional)"
-msgstr "`Set`: уникални стойности (optional)"
+#. table cell
+#: site/lectures/07-array-methods.md:699
+msgid "The loop"
+msgstr "Loop-ът"
+
+#. table cell
+#: site/lectures/07-array-methods.md:699
+msgid "The method"
+msgstr "Методът"
+
+#. table cell
+#: site/lectures/07-array-methods.md:701
+msgid "`push` of a value for **every** element"
+msgstr "`push` на стойност за **всеки** елемент"
+
+#. table cell
+#: site/lectures/07-array-methods.md:702
+msgid "`if`, then `push` of the element itself"
+msgstr "`if`, после `push` на самия елемент"
+
+#. table cell
+#: site/lectures/07-array-methods.md:703
+msgid "`if`, then `push` of a value taken from the element"
+msgstr "`if`, после `push` на стойност, взета от елемента"
+
+#. table cell
+#: site/lectures/07-array-methods.md:703
+msgid "`filter`, then `map`"
+msgstr "`filter`, после `map`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:704
+msgid "stops at the first match and keeps that element"
+msgstr "спира при първото съвпадение и запазва този елемент"
+
+#. table cell
+#: site/lectures/07-array-methods.md:705
+msgid "sets a flag to `true` when one element matches"
+msgstr "слага флаг на `true`, когато един елемент отговаря на условието"
+
+#. table cell
+#: site/lectures/07-array-methods.md:706
+msgid "sets a flag to `false` when one element fails"
+msgstr "слага флаг на `false`, когато един елемент не минава"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1108
-msgid "MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)"
-msgstr "MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1110
-msgid "A `Set` holds each value **once**:"
-msgstr "`Set` пази всяка стойност **веднъж**:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1118
-msgid "On the report - the different firmware levels of the enclosures:"
-msgstr "Върху отчета - различните firmware levels на enclosures:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1136
-msgid "The older way to remove duplicates is `list.filter((x, i, arr) => arr.indexOf(x) === i)` - \"keep the first occurrence\". It walks the array again for every element; `[...new Set(list)]` is shorter and faster."
-msgstr "По-старият начин да се махнат повторенията е `list.filter((x, i, arr) => arr.indexOf(x) === i)` - \"запази първото срещане\". Той обхожда array-я отново за всеки елемент; `[...new Set(list)]` е по-кратко и по-бързо."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1141
-msgid "`Set` and `Map` are ES2015 - available everywhere. ES2025 added set operations (`union`, `intersection`, `difference`, ...) - check that your rule engine supports them before you use them."
-msgstr "`Set` и `Map` са ES2015 - има ги навсякъде. ES2025 добави операции с множества (`union`, `intersection`, `difference`, ...) - проверете дали вашият rule engine ги поддържа, преди да ги използвате."
-
-#. heading 2
-#: site/lectures/07-array-methods.md:1145
-msgid "11. Reading existing rules (optional)"
-msgstr "11. Четене на съществуващи правила (optional)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1147
-msgid "This extended rule combines the optional topics. Read it after studying those sections; it is not the small rule from the start of the lecture."
-msgstr "Това разширено правило съчетава незадължителните теми. Прочетете го след тези раздели; то не е краткото правило от началото на лекцията."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1221
-msgid "Here is a rule in the older style that does the same work - `var`, `function (x)` callbacks, `forEach` with `push`, `for...in`, a catch-all `try`:"
-msgstr "Ето правило в по-стария стил, което върши същата работа - `var`, callbacks като `function (x)`, `forEach` с `push`, `for...in`, `try`, който хваща всичко:"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1283
+#: site/lectures/07-array-methods.md:708 site/lectures/07-array-methods.md:1603
 msgid "**Check yourself:**"
 msgstr "**Проверете се:**"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1285
-msgid "Match the parts: which lines of the old rule do the work of `filter`, of the `notNormal` list, of `groupBy`, of `Object.entries(...).map(...)`?"
-msgstr "Свържете частите: кои редове на старото правило вършат работата на `filter`, на списъка `notNormal`, на `groupBy`, на `Object.entries(...).map(...)`?"
+#: site/lectures/07-array-methods.md:710 site/lectures/07-array-methods.md:719
+msgid "Rewrite with a method:"
+msgstr "Пренапишете с метод:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1287
-msgid "For the second report the modern rule reports `ENC-02 (2.9); ENC-03 (2.12)`, the old rule only `ENC-03 (2.12)`. Which line misses ENC-02, and why? (Lecture 3.)"
-msgstr "За втория отчет модерното правило докладва `ENC-02 (2.9); ENC-03 (2.12)`, а старото - само `ENC-03 (2.12)`. Кой ред пропуска ENC-02 и защо? (Лекция 3.)"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1289
-msgid "`outdated.sort(function (a, b) { return a.firmware > b.firmware; })` - what is wrong with it? Does it change `doc`?"
-msgstr "`outdated.sort(function (a, b) { return a.firmware > b.firmware; })` - какво не е наред? Променя ли `doc`?"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1291
-msgid "The old rule has no \"Lowest firmware\". Write it with `reduce` and `compareVersions`, in one line."
-msgstr "Старото правило няма \"Lowest firmware\". Напишете го с `reduce` и `compareVersions`, на един ред."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1293
-msgid "A report has `enclosures: []`. What does each rule do? And a report **without** `enclosures`?"
-msgstr "Отчет има `enclosures: []`. Какво прави всяко от правилата? А отчет **без** `enclosures`?"
+#: site/lectures/07-array-methods.md:728
+msgid "A report has no `enclosures` key. What does each of the two rules above do?"
+msgstr "Един отчет няма ключ `enclosures`. Какво прави всяко от двете правила по-горе?"
 
 #. box title
-#: site/lectures/07-array-methods.md:1296
+#: site/lectures/07-array-methods.md:730 site/lectures/07-array-methods.md:1616
 msgid "Answer"
 msgstr "Отговор"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1297
+#: site/lectures/07-array-methods.md:731
+msgid "`const types = encs.map(enc => enc.type);` - a `push` for every element, so `map`."
+msgstr "`const types = encs.map(enc => enc.type);` - `push` за всеки елемент, значи `map`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:733
+msgid "`const ok = encs.every(enc => enc.state === \"normal\");` - the flag becomes `false` when one element fails, so `every`. For an empty list both give `true`; section 4 shows when that is a problem."
+msgstr "`const ok = encs.every(enc => enc.state === \"normal\");` - флагът става `false`, когато един елемент не минава, значи `every`. За празен списък и двете дават `true`; раздел 4 показва кога това е проблем."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:736
+msgid "The older rule reads `encs.length` while `encs` is `undefined`: a `TypeError`, and the rule stops with an error. The modern rule gets `[]` from `?? []`, so `lines` is empty and it returns without an alert."
+msgstr "По-старото правило чете `encs.length`, докато `encs` е `undefined`: `TypeError` и правилото спира с грешка. Модерното правило получава `[]` от `?? []`, затова `lines` е празен и то връща без alert."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:741
+msgid "8. `forEach` - do something with every element (optional)"
+msgstr "8. `forEach` - направи нещо с всеки елемент (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:743
+msgid "MDN: [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)"
+msgstr "MDN: [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)"
+
+#. box title
+#: site/lectures/07-array-methods.md:745
+msgid "Reference material"
+msgstr "Справочен материал"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:746
+msgid "Sections 8 - 14 are reference material. The homework does not need them."
+msgstr "Раздели 8 - 14 са справочен материал. Домашното няма нужда от тях."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:749
+msgid "`forEach` calls the callback once for each element, in order. It is a `for...of` loop written as a method:"
+msgstr "`forEach` извиква callback-а по веднъж за всеки елемент, по ред. Това е `for...of` loop, написан като метод:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:772
+msgid "`forEach` returns **nothing** (`undefined`). It is for **side effects**: printing, adding to a total, pushing into another array."
+msgstr "`forEach` не връща **нищо** (`undefined`). Той е за **странични ефекти**: отпечатване, добавяне към сума, добавяне в друг array."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:775
+msgid "The total of the sales:"
+msgstr "Общата сума на продажбите:"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:789
+msgid "What `forEach` cannot do"
+msgstr "Какво `forEach` не може"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:805
+msgid "To stop at the first match, use `find` or `some` (section 4) - or a `for...of` loop with `break`."
+msgstr "За да спрете при първото съвпадение, използвайте `find` или `some` (раздел 4) - или `for...of` loop с `break`."
+
+#. box title
+#: site/lectures/07-array-methods.md:808
+msgid "`forEach` + `push` = `map` or `filter`"
+msgstr "`forEach` + `push` = `map` или `filter`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:809
+msgid "Older rules often build a new array like this: `var ids = []; list.forEach(function (e) { ids.push(e.id); });`. That is `map`: `const ids = list.map(e => e.id);`. And `forEach` with an `if` before the `push` is `filter`."
+msgstr "По-старите правила често изграждат нов array така: `var ids = []; list.forEach(function (e) { ids.push(e.id); });`. Това е `map`: `const ids = list.map(e => e.id);`. А `forEach` с `if` преди `push` е `filter`."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:815
+msgid "Changing the elements"
+msgstr "Промяна на елементите"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:817
+msgid "Another task: add `isAdmin` to every user. `forEach` can change the objects in the array:"
+msgstr "Още една задача: добавете `isAdmin` към всеки потребител. `forEach` може да промени обектите в array-я:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:833
+msgid "This changes the original objects - for the objects of `doc` that is exactly what a rule must **not** do (lectures 5 and 6). To get records with the new key, build new objects with `map` instead (section 2, \"New records, not changed ones\")."
+msgstr "Това променя оригиналните обекти - а за обектите на `doc` точно това правилото **не** трябва да прави (лекции 5 и 6). За да получите записи с новия ключ, вместо това изградете нови обекти с `map` (раздел 2, \"Нови записи, а не променени\")."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:837
+msgid "9. `reduce` - many values into one (optional)"
+msgstr "9. `reduce` - много стойности в една (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:839
+msgid "MDN: [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)"
+msgstr "MDN: [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:841
+msgid "`reduce` walks the array and carries one value from element to element - the **accumulator**. The callback gets the accumulator so far and the current element, and returns the **new** accumulator. At the end, `reduce` returns the last accumulator."
+msgstr "`reduce` обхожда array-я и пренася една стойност от елемент на елемент - **акумулатора**. Callback-ът получава акумулатора досега и текущия елемент и връща **новия** акумулатор. Накрая `reduce` връща последния акумулатор."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:864
+msgid "**accumulator** - the value returned by the previous call (the first time: the initial value);"
+msgstr "**accumulator** - стойността, върната от предишното извикване (първия път: началната стойност);"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:866
+msgid "**current** - the element being processed;"
+msgstr "**current** - елементът, който се обработва;"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:867
+msgid "**initialValue** - optional: the start value of the accumulator. Without it, the accumulator starts with the **first** element, and the callback starts at the **second**:"
+msgstr "**initialValue** - по желание: началната стойност на акумулатора. Без нея акумулаторът започва с **първия** елемент, а callback-ът започва от **втория**:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:884
+msgid "This is the accumulator of lecture 4 (`let sum = 0; for (...) sum += x;`) as a method."
+msgstr "Това е акумулаторът от лекция 4 (`let sum = 0; for (...) sum += x;`) като метод."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:888
+msgid "**Algorithms with arrays:** [3. Sum of the elements](../animations/arrayAlgorithms.html#3){target=\"_blank\"} - the same idea with a loop"
+msgstr "**Алгоритми с arrays:** [3. Сума на елементите](../animations/arrayAlgorithms.html#3){target=\"_blank\"} - същата идея с loop"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:892
+msgid "Always give an initial value"
+msgstr "Винаги давайте начална стойност"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:903
+msgid "Without an initial value, `reduce` on an empty array throws a `TypeError`. A list from a report can be empty - so give the initial value, unless you have checked the length first. The rule in section 14 checks for an empty list before reaching its `reduce`."
+msgstr "Без начална стойност `reduce` върху празен array хвърля `TypeError`. Списък от отчет може да е празен - затова давайте началната стойност, освен ако преди това не сте проверили дължината. Правилото в раздел 14 проверява за празен списък, преди да стигне до своя `reduce`."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:908
+msgid "`reduce` on the report"
+msgstr "`reduce` върху отчета"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:926
+msgid "A count per value, into an object (more in section 12):"
+msgstr "Брой за всяка стойност, в обект (повече в раздел 12):"
+
+#. box title
+#: site/lectures/07-array-methods.md:936
+msgid "When not to use `reduce`"
+msgstr "Кога да не използвате `reduce`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:937
+msgid "`reduce` can do almost anything - and that is its problem: a long `reduce` is hard to read. For a sum, a maximum or a count it is fine. When the callback grows beyond a few lines, a `for...of` loop or a helper with a name is usually clearer. `reduceRight` is the same as `reduce`, from the last element to the first."
+msgstr "`reduce` може почти всичко - и точно това е проблемът му: дългият `reduce` се чете трудно. За сума, максимум или броене е подходящ. Когато callback-ът порасне над няколко реда, `for...of` loop или helper функция с име обикновено са по-ясни. `reduceRight` е същото като `reduce`, от последния елемент към първия."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:943
+msgid "10. Sorting: `sort` and `toSorted` (optional)"
+msgstr "10. Сортиране: `sort` и `toSorted` (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:945
+msgid "MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)"
+msgstr "MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:947
+msgid "`sort` puts the elements in order **in place** - it changes the array - and returns the same array."
+msgstr "`sort` подрежда елементите **на място** - променя array-я - и връща същия array."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:950
+msgid "Without a compare function: as strings"
+msgstr "Без функция за сравнение: като strings"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:958
+msgid "Without a compare function, `sort` turns the elements into **strings** and sorts them by their character codes - like the string comparison of lecture 3. `\"13\"` comes before `\"4\"`, because `\"1\"` comes before `\"4\"`. Strings with capital letters come before small ones:"
+msgstr "Без функция за сравнение `sort` превръща елементите в **strings** и ги сортира по кодовете на символите - като сравнението на strings от лекция 3. `\"13\"` е преди `\"4\"`, защото `\"1\"` е преди `\"4\"`. Strings с главни букви са преди тези с малки:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:968
+msgid "The versions are in the wrong order too: `\"10.1\"` first, `\"2.9\"` last."
+msgstr "И версиите са в грешен ред: `\"10.1\"` е първа, `\"2.9\"` - последна."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:970
+msgid "The compare function"
+msgstr "Функцията за сравнение"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:972
+msgid "`sort(compareFn)` calls `compareFn(a, b)` for pairs of elements. The **sign** of the number it returns decides the order:"
+msgstr "`sort(compareFn)` извиква `compareFn(a, b)` за двойки елементи. **Знакът** на числото, което тя връща, решава реда:"
+
+#. table cell
+#: site/lectures/07-array-methods.md:975
+msgid "`compareFn(a, b)` returns"
+msgstr "`compareFn(a, b)` връща"
+
+#. table cell
+#: site/lectures/07-array-methods.md:975 site/lectures/07-array-methods.md:1416
+msgid "Order"
+msgstr "Ред"
+
+#. table cell
+#: site/lectures/07-array-methods.md:977
+msgid "a negative number"
+msgstr "отрицателно число"
+
+#. table cell
+#: site/lectures/07-array-methods.md:977
+msgid "`a` comes **before** `b`"
+msgstr "`a` е **преди** `b`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:978
+msgid "a positive number"
+msgstr "положително число"
+
+#. table cell
+#: site/lectures/07-array-methods.md:978
+msgid "`a` comes **after** `b`"
+msgstr "`a` е **след** `b`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:979
+msgid "`a` and `b` keep their order"
+msgstr "`a` и `b` запазват реда си"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:981
+msgid "For numbers, `a - b` gives exactly that:"
+msgstr "За числа `a - b` дава точно това:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:991
+msgid "For strings, `localeCompare` returns a negative number, `0` or a positive number:"
+msgstr "За strings `localeCompare` връща отрицателно число, `0` или положително число:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:999
+msgid "For versions, `compareVersions` of lecture 5 **is** a compare function - it returns `-1`, `0` or `1`:"
+msgstr "За версии `compareVersions` от лекция 5 **е** функция за сравнение - тя връща `-1`, `0` или `1`:"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1018
+msgid "Sorting records"
+msgstr "Сортиране на записи"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1020
+msgid "Records are sorted by one of their keys. For example, the cities by population, highest first:"
+msgstr "Записите се сортират по някой от ключовете си. Например градовете по население, най-голямото първо:"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1034
+msgid "One compare function for any key"
+msgstr "Една функция за сравнение за всеки ключ"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1036
+msgid "One compare function can sort by **any** key:"
+msgstr "Една функция за сравнение може да сортира по **всеки** ключ:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1053
+msgid "The priorities are sorted as text: \"high\" < \"low\" < \"medium\". To sort them by meaning, map each one to a number first: `const rank = { high: 0, medium: 1, low: 2 };` and compare `rank[a.priority] - rank[b.priority]`."
+msgstr "Приоритетите се сортират като текст: \"high\" < \"low\" < \"medium\". За да ги сортирате по смисъл, първо превърнете всеки в число: `const rank = { high: 0, medium: 1, low: 2 };` и сравнявайте `rank[a.priority] - rank[b.priority]`."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1057
+msgid "Several keys"
+msgstr "Няколко ключа"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1059
+msgid "Sort by the first key; when it is equal (the result is `0`), use the second. `||` does it in one line: `0` is falsy, so `||` moves on to the next comparison. For example, books by `id`, then by title:"
+msgstr "Сортирайте по първия ключ; когато той е равен (резултатът е `0`), използвайте втория. `||` прави това на един ред: `0` е falsy, затова `||` преминава към следващото сравнение. Например книги по `id`, после по заглавие:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1075
+msgid "On the report - enclosures by type, then by firmware (lowest first), then by id:"
+msgstr "Върху отчета - enclosures по тип, после по firmware (най-ниският първи), после по id:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1096
+msgid "Since ES2019 `sort` is **stable**: elements that compare as equal keep their original order."
+msgstr "От ES2019 `sort` е **стабилен**: елементите, които се сравняват като равни, запазват първоначалния си ред."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1099
+msgid "`sort` changes the array - sort a copy"
+msgstr "`sort` променя array-я - сортирайте копие"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1114
+msgid "`[...arr].sort(...)` or `arr.slice().sort(...)` - copy, then sort. Works everywhere."
+msgstr "`[...arr].sort(...)` или `arr.slice().sort(...)` - копирайте, после сортирайте. Работи навсякъде."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1116
+msgid "`arr.toSorted(...)` - the same in one step (ES2023 - check that your rule engine supports it). Its brothers: `toReversed()`, `toSpliced()`, `with(index, value)`."
+msgstr "`arr.toSorted(...)` - същото с една стъпка (ES2023 - проверете дали вашият rule engine го поддържа). Неговите братя: `toReversed()`, `toSpliced()`, `with(index, value)`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1118
+msgid "**Never** `sort` an array of `doc` in place - the rest of the rule (and other helpers) would see the report in a different order."
+msgstr "**Никога** не прилагайте `sort` на място върху array от `doc` - останалата част от правилото (и другите helper функции) ще виждат отчета в друг ред."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1121
+msgid "`reverse` reverses the array in place; `toReversed` (ES2023) returns a reversed copy."
+msgstr "`reverse` обръща array-я на място; `toReversed` (ES2023) връща обърнато копие."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1124
+msgid "The boolean compare function - a bug in older code"
+msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1135
+msgid "`a > b` returns `true` or `false`, which become `1` and `0` - never a negative number. Some engines sorted such arrays by luck; in today's Node.js and Chrome the array above stays as it is. If you find `sort(function (a, b) { return a > b; })` in a rule, it is a bug."
+msgstr "`a > b` връща `true` или `false`, които стават `1` и `0` - никога отрицателно число. Някои engines сортираха такива arrays по случайност; в днешните Node.js и Chrome array-ят по-горе си остава какъвто е. Ако намерите `sort(function (a, b) { return a > b; })` в правило, това е бъг."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:1140
+msgid "11. `flat` and `flatMap` (ES2019) (advanced)"
+msgstr "11. `flat` и `flatMap` (ES2019) (advanced)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1142
+msgid "MDN: [Array.prototype.flat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat), [Array.prototype.flatMap()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)"
+msgstr "MDN: [Array.prototype.flat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat), [Array.prototype.flatMap()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1144
+msgid "`flat` turns an array of arrays into one array. `flatMap` is `map` followed by `flat` - useful when each element gives **several** values:"
+msgstr "`flat` превръща array от arrays в един array. `flatMap` е `map`, последван от `flat` - полезно, когато всеки елемент дава **няколко** стойности:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1152
+msgid "Packed values: every record holds a list `\"a;b\"`. `map` gives an array of arrays, `flatMap` gives one array:"
+msgstr "Пакетирани стойности: всеки запис съдържа списък `\"a;b\"`. `map` дава масив от масиви, `flatMap` дава един масив:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1164
+msgid "`flatMap` can also **drop** an element: return `[]` for it."
+msgstr "`flatMap` може и да **махне** елемент: върнете `[]` за него."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:1166
+msgid "12. Grouping records (optional)"
+msgstr "12. Групиране на записи (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1168
+msgid "MDN: [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)"
+msgstr "MDN: [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1170
+msgid "**Grouping** puts the elements of a list into an object: one key per group, and the elements of the group in an array. First on a list of words, grouped by their first letter:"
+msgstr "**Групирането** слага елементите на един списък в обект: един ключ за всяка група и елементите на групата в array. Първо върху списък от думи, групирани по първата им буква:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1187
+msgid "The record list of lecture 4 has one record per value - 79 records in `report-records.json`, thousands in a real export:"
+msgstr "Списъкът от записи от лекция 4 има по един запис за всяка стойност - 79 записа в `report-records.json`, хиляди в истински експорт:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1204
+msgid "A rule wants to ask \"what is the firmware of ENC-04?\" or \"which enclosures are there?\". Grouping turns the flat list into an object that answers such questions directly."
+msgstr "Правилото иска да попита \"какъв е firmware на ENC-04?\" или \"какви enclosures има?\". Групирането превръща плоския списък в обект, който отговаря на такива въпроси директно."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1208
+msgid "Four ways to write the same grouping"
+msgstr "Четири начина да се напише едно и също групиране"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1210
+msgid "The same task can be solved in several ways. All four group these records as `{ \"Global Resources\": [...], \"Enclosures\": [...], \"Pools\": [...] }`:"
+msgstr "Същата задача може да се реши по няколко начина. И четирите групират тези записи като `{ \"Global Resources\": [...], \"Enclosures\": [...], \"Pools\": [...] }`:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1250
+msgid "`Object.create(null)` makes a dictionary without inherited keys, so a group named `\"constructor\"` works too."
+msgstr "`Object.create(null)` създава dictionary без наследени ключове, така че група с име `\"constructor\"` също работи."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1252
+msgid "The **loop** and **`forEach`** versions are the easiest to read."
+msgstr "Версиите с **loop** и с **`forEach`** се четат най-лесно."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1253
+msgid "**`reduce`** keeps it in one expression - common in modern code."
+msgstr "**`reduce`** го държи в един израз - често в модерния код."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1254
+msgid "**`Object.groupBy`** is the shortest. It is new (ES2024, Node.js 21+): check that your rule engine supports it. Its result has no prototype, so Node.js prints it as `[Object: null prototype] { ... }` - it works like any other object, it only has no inherited keys such as `toString`."
+msgstr "**`Object.groupBy`** е най-краткият. Той е нов (ES2024, Node.js 21+): проверете дали вашият rule engine го поддържа. Резултатът му няма prototype, затова Node.js го отпечатва като `[Object: null prototype] { ... }` - работи като всеки друг обект, само няма наследени ключове като `toString`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1259
+msgid "You may also meet a \"short\" form: `acc[r.group] = (acc[r.group] || []).concat(r);`. It works, but `concat` builds a **new** array for every record and copies the old one into it - with thousands of records that is much slower than `push`."
+msgstr "Може да срещнете и \"кратка\" форма: `acc[r.group] = (acc[r.group] || []).concat(r);`. Работи, но `concat` създава **нов** array за всеки запис и копира стария в него - с хиляди записи това е много по-бавно от `push`."
+
+#. box title
+#: site/lectures/07-array-methods.md:1264
+msgid "`groupBy` in your library"
+msgstr "`groupBy` във вашата библиотека"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1265
+msgid "Your rule engine may not have `Object.groupBy`. The rule in section 14 shows `groupBy(list, keyOf)`, where `keyOf` returns the key of a record. This is optional preparation for the later project, not a required helper now."
+msgstr "Вашият rule engine може да няма `Object.groupBy`. Правилото в раздел 14 показва `groupBy(list, keyOf)`, където `keyOf` връща ключа на запис. Това е незадължителна подготовка за по-късния проект, а не задължителна helper функция сега."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1270
+msgid "Two levels: group, then item"
+msgstr "Две нива: група, после item"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1272
+msgid "For a record list, one level is not enough: you want `nested[\"Enclosures\"][\"ENC-04\"][\"Firmware\"]` - the record list read like the nested JSON document of lecture 6:"
+msgstr "За списък от записи едно ниво не стига: искате `nested[\"Enclosures\"][\"ENC-04\"][\"Firmware\"]` - списъкът от записи да се чете като вложения JSON документ от лекция 6:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1302
+msgid "Walk the list **once**, and every later question is a direct lookup. A long path with `?.` (lecture 6) works on the result too. This is what library helpers for record exports do: group once, then read by path."
+msgstr "Обходете списъка **веднъж** и всеки следващ въпрос е директно търсене. Дълъг път с `?.` (лекция 6) работи и върху резултата. Точно това правят helper функциите на библиотеките за експорти от записи: групират веднъж, после четат по път."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1306
+msgid "Counting per group"
+msgstr "Броене по групи"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1308
+msgid "With the groups ready, counting is `Object.entries` + `map`:"
+msgstr "Когато групите са готови, броенето е `Object.entries` + `map`:"
+
+#. heading 2
+#: site/lectures/07-array-methods.md:1317
+msgid "13. Indexes: an object, `Map` and `Set` (optional)"
+msgstr "13. Индекси: обект, `Map` и `Set` (optional)"
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1319
+msgid "An index: look up instead of searching"
+msgstr "Индекс: търсене по ключ вместо обхождане"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1321
+msgid "\"For every enclosure, find its state\" - with `find` inside `map`, each lookup may walk the whole list again. An **index** is an object built in one pass, keyed by what you look up:"
+msgstr "\"За всеки enclosure намери състоянието му\" - с `find` вътре в `map` всяко търсене може да обхожда целия списък отново. **Индексът** е обект, изграден с едно обхождане, с ключ това, по което търсите:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1346
+msgid "The index keys combine `item` and `code` with `\"|\"`. In this example neither part contains `\"|\"`, so different pairs give different keys. If a pair occurs again, the last record wins. By contrast, `find` returns the first match; decide which duplicate policy your data needs before replacing a search with an index. Read a missing value with `index[key] ?? \"?\"` to keep valid `0`, `false` and `\"\"`."
+msgstr "Ключовете на индекса съчетават `item` и `code` с `\"|\"`. В този пример нито една част не съдържа `\"|\"`, така че различните двойки дават различни ключове. Ако двойка се повтори, последният запис печели. За сравнение, `find` връща първото съвпадение; решете как да обработвате повторенията във вашите данни, преди да замените търсенето с индекс. Четете липсваща стойност с `index[key] ?? \"?\"`, за да запазите валидни `0`, `false` и `\"\"`."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1352
+msgid "**Try it:** look up an existing state and a missing state. Build the index before the lookups, not inside them. More practice: `homework-index.js` (optional)."
+msgstr "**Опитайте:** потърсете съществуващо състояние и липсващо състояние. Изградете индекса преди търсенията, а не вътре в тях. Още упражнение: `homework-index.js` (optional)."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1356
+msgid "How much faster?"
+msgstr "Колко по-бързо?"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1358
+msgid "With 9,500 records and 100 lookups, the slow version makes up to 950,000 comparisons; the index makes 9,500 steps once, and then each lookup is immediate. Try it - the times and the ratio vary by computer:"
+msgstr "С 9 500 записа и 100 търсения бавната версия прави до 950 000 сравнения; индексът прави 9 500 стъпки веднъж и после всяко търсене е мигновено. Опитайте - времената и съотношението зависят от компютъра:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1386
+msgid "MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)"
+msgstr "MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1388
+msgid "A `Map` is a collection of key / value pairs made for lookups:"
+msgstr "`Map` е колекция от двойки ключ / стойност, направена за търсене:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1403
+msgid "On the report: a `Map` built from `[key, value]` pairs - for example from `map()`. A `for...of` walks the pairs in the order they were added:"
+msgstr "Върху отчета: `Map`, построен от двойки `[key, value]` - например от `map()`. `for...of` обхожда двойките в реда, в който са добавени:"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1413
+msgid "Object as an index"
+msgstr "Обект като индекс"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1415
+msgid "Keys"
+msgstr "Ключове"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1415
+msgid "strings (numbers become strings)"
+msgstr "strings (числата стават strings)"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1415
+msgid "any value - also numbers, objects"
+msgstr "всяка стойност - също числа, обекти"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1416
+msgid "integer-like keys first, then creation order (lecture 6)"
+msgstr "първо ключовете, които приличат на цели числа, после реда на създаване (лекция 6)"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1416
+msgid "always the order of insertion"
+msgstr "винаги реда на добавяне"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1417
+msgid "Size"
+msgstr "Размер"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1418
+msgid "Inherited keys"
+msgstr "Наследени ключове"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1418
+msgid "yes (`constructor`, `toString`, ...)"
+msgstr "да (`constructor`, `toString`, ...)"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1418
+msgid "none"
+msgstr "няма"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1419
+msgid "JSON"
+msgstr "JSON"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1419
+msgid "`JSON.stringify` works"
+msgstr "`JSON.stringify` работи"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1419
+msgid "prints `{}` - convert with `Object.fromEntries(map)`"
+msgstr "отпечатва `{}` - преобразувайте с `Object.fromEntries(map)`"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1421
+msgid "For an index inside a rule, both work. Use `Map` when keys are not plain strings or when ids could clash with inherited keys; use an object when the result goes into JSON (an alert, a file)."
+msgstr "За индекс в правило и двете работят. Използвайте `Map`, когато ключовете не са обикновени strings или когато id-тата могат да съвпаднат с наследени ключове; използвайте обект, когато резултатът отива в JSON (alert, файл)."
+
+#. heading 3
+#: site/lectures/07-array-methods.md:1425
+msgid "`Set`: unique values"
+msgstr "`Set`: уникални стойности"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1427
+msgid "MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)"
+msgstr "MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1429
+msgid "A `Set` holds each value **once**:"
+msgstr "`Set` пази всяка стойност **веднъж**:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1437
+msgid "On the report - the different firmware levels of the enclosures:"
+msgstr "Върху отчета - различните firmware levels на enclosures:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1455
+msgid "The older way to remove duplicates is `list.filter((x, i, arr) => arr.indexOf(x) === i)` - \"keep the first occurrence\". It walks the array again for every element; `[...new Set(list)]` is shorter and faster."
+msgstr "По-старият начин да се махнат повторенията е `list.filter((x, i, arr) => arr.indexOf(x) === i)` - \"запази първото срещане\". Той обхожда array-я отново за всеки елемент; `[...new Set(list)]` е по-кратко и по-бързо."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1460
+msgid "`Set` and `Map` are ES2015 - available everywhere. ES2025 added set operations (`union`, `intersection`, `difference`, ...) - check that your rule engine supports them before you use them."
+msgstr "`Set` и `Map` са ES2015 - има ги навсякъде. ES2025 добави операции с множества (`union`, `intersection`, `difference`, ...) - проверете дали вашият rule engine ги поддържа, преди да ги използвате."
+
+#. heading 2
+#: site/lectures/07-array-methods.md:1464
+msgid "14. A longer rule to read (optional)"
+msgstr "14. Едно по-дълго правило за четене (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1466
+msgid "This rule also uses the reference sections: `reduce` (section 9), sorting (section 10) and grouping (section 12). It reports the enclosures whose firmware is below a minimum version, with `compareVersions` of lecture 5."
+msgstr "Това правило използва и справочните раздели: `reduce` (раздел 9), сортиране (раздел 10) и групиране (раздел 12). То съобщава за enclosures, чийто firmware е под минимална версия, с `compareVersions` от лекция 5."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1541
+msgid "Here is a rule in the older style that does the same work - `var`, `function (x)` callbacks, `forEach` with `push`, `for...in`, a catch-all `try`:"
+msgstr "Ето правило в по-стария стил, което върши същата работа - `var`, callbacks като `function (x)`, `forEach` с `push`, `for...in`, `try`, който хваща всичко:"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1605
+msgid "Match the parts: which lines of the old rule do the work of `filter`, of the `notNormal` list, of `groupBy`, of `Object.entries(...).map(...)`?"
+msgstr "Свържете частите: кои редове на старото правило вършат работата на `filter`, на списъка `notNormal`, на `groupBy`, на `Object.entries(...).map(...)`?"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1607
+msgid "For the second report the modern rule reports `ENC-02 (2.9); ENC-03 (2.12)`, the old rule only `ENC-03 (2.12)`. Which line misses ENC-02, and why? (Lecture 3.)"
+msgstr "За втория отчет модерното правило докладва `ENC-02 (2.9); ENC-03 (2.12)`, а старото - само `ENC-03 (2.12)`. Кой ред пропуска ENC-02 и защо? (Лекция 3.)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1609
+msgid "`outdated.sort(function (a, b) { return a.firmware > b.firmware; })` - what is wrong with it? Does it change `doc`?"
+msgstr "`outdated.sort(function (a, b) { return a.firmware > b.firmware; })` - какво не е наред? Променя ли `doc`?"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1611
+msgid "The old rule has no \"Lowest firmware\". Write it with `reduce` and `compareVersions`, in one line."
+msgstr "Старото правило няма \"Lowest firmware\". Напишете го с `reduce` и `compareVersions`, на един ред."
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1613
+msgid "A report has `enclosures: []`. What does each rule do? And a report **without** `enclosures`?"
+msgstr "Отчет има `enclosures: []`. Какво прави всяко от правилата? А отчет **без** `enclosures`?"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1617
 msgid "`encs.filter(function (e) { ... })` is the `filter`; the first `forEach` with `push` is `filter` + `map` (the `notNormal` list); the second `forEach` with `hasOwnProperty` is `groupBy`; the `for...in` loop with `push` is `Object.entries(byType).map(...)`."
 msgstr "`encs.filter(function (e) { ... })` е `filter`; първият `forEach` с `push` е `filter` + `map` (списъкът `notNormal`); вторият `forEach` с `hasOwnProperty` е `groupBy`; `for...in` loop-ът с `push` е `Object.entries(byType).map(...)`."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1301
+#: site/lectures/07-array-methods.md:1621
 msgid "`encs.filter(function (e) { return e.firmware < \"2.14\"; })` compares **strings**, character by character: `\"2.12\" < \"2.14\"` is `true` (`\"2\"` < `\"4\"` at position 3), but `\"2.9\" < \"2.14\"` is `false` (`\"9\"` > `\"1\"` at position 2) - although version 2.9 is lower than 2.14. The modern rule compares the parts as numbers with `compareVersions`. Nothing fails, so nobody notices: one outdated enclosure is silently missing from the alert."
 msgstr "`encs.filter(function (e) { return e.firmware < \"2.14\"; })` сравнява **strings**, символ по символ: `\"2.12\" < \"2.14\"` е `true` (`\"2\"` < `\"4\"` на позиция 3), но `\"2.9\" < \"2.14\"` е `false` (`\"9\"` > `\"1\"` на позиция 2) - макар че версия 2.9 е по-ниска от 2.14. Модерното правило сравнява частите като числа с `compareVersions`. Нищо не гърми, затова никой не забелязва: един остарял enclosure тихо липсва от alert-а."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1307
-msgid "The callback returns `true` / `false`, never a negative number - the order is not reliable (section 7). It does not change `doc`: `filter` made a new array, and `sort` changes only that one. `encs.sort(...)` would change `doc`."
-msgstr "Callback-ът връща `true` / `false`, никога отрицателно число - редът не е надежден (раздел 7). Не променя `doc`: `filter` създаде нов array и `sort` променя само него. `encs.sort(...)` би променил `doc`."
+#: site/lectures/07-array-methods.md:1627
+msgid "The callback returns `true` / `false`, never a negative number - the order is not reliable (section 10). It does not change `doc`: `filter` made a new array, and `sort` changes only that one. `encs.sort(...)` would change `doc`."
+msgstr "Callback-ът връща `true` / `false`, никога отрицателно число - редът не е надежден (раздел 10). Не променя `doc`: `filter` създаде нов array и `sort` променя само него. `encs.sort(...)` би променил `doc`."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1310
+#: site/lectures/07-array-methods.md:1630
 msgid "`const lowest = encs.map(e => e.firmware).reduce((low, fw) => (compareVersions(fw, low) < 0 ? fw : low));` - safe here, because the rule already returned when there were no enclosures (or give an initial value)."
 msgstr "`const lowest = encs.map(e => e.firmware).reduce((low, fw) => (compareVersions(fw, low) < 0 ? fw : low));` - тук е безопасно, защото правилото вече е приключило, когато няма enclosures (или дайте начална стойност)."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1313
+#: site/lectures/07-array-methods.md:1633
 msgid "`[]`: both return without an alert - nothing is outdated, nothing is not normal. Without `enclosures`: the old rule calls `undefined.filter` - a `TypeError`, swallowed by the `catch`: no alert and no error. The modern rule uses `?? []` and also gives no alert - but on purpose, and a real bug elsewhere would still show as an error."
 msgstr "`[]`: и двете приключват без alert - нищо не е остаряло, нищо не е в ненормално състояние. Без `enclosures`: старото правило извиква `undefined.filter` - `TypeError`, погълнат от `catch`: нито alert, нито грешка. Модерното правило използва `?? []` и също не дава alert - но нарочно, а истински бъг другаде пак би се показал като грешка."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:1320
-msgid "12. The course project: kickoff (later)"
-msgstr "12. Курсовият проект: старт (по-късно)"
+#: site/lectures/07-array-methods.md:1640
+msgid "15. Practice"
+msgstr "15. Упражнение"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1322
-msgid "The project starts later. There is no repository setup or library submission for this lesson. Keep your completed helper functions for reuse. The [project page](/project) describes the proposed library; the kickoff date and first assignment will be confirmed separately."
-msgstr "Проектът започва по-късно. За този урок не се изисква създаване на repository или предаване на библиотека. Запазете завършените helper функции за повторна употреба. [Страницата на проекта](/project) описва предложената библиотека; началната дата и първата задача ще бъдат потвърдени отделно."
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1327
-msgid "Grouping, `nestRecords`, `get` and modules are future project work, not assumed knowledge from this lesson."
-msgstr "Групирането, `nestRecords`, `get` и модулите са бъдеща работа по проекта, а не предполагаеми знания от този урок."
-
-#. heading 2
-#: site/lectures/07-array-methods.md:1330
-msgid "13. Practice"
-msgstr "13. Упражнения"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1332
+#: site/lectures/07-array-methods.md:1642
 msgid "Get the new tasks in your Homework repository:"
 msgstr "Изтеглете новите задачи във вашето Homework repository:"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1339
+#: site/lectures/07-array-methods.md:1649
 msgid "Write inside each `your code` block, then run the file again. The checks print `OK`, `FAIL` or `TODO`."
 msgstr "Пишете във всеки блок `your code`, после пуснете файла отново. Проверките отпечатват `OK`, `FAIL` или `TODO`."
 
-#. table cell
-#: site/lectures/07-array-methods.md:1342
-msgid "Route"
-msgstr "Път"
+#. paragraph
+#: site/lectures/07-array-methods.md:1652
+msgid "In class we write `practice/task1-core.js`: `some`, and the text of an alert with `filter`, `map` and `join` (sections 3, 4 and 6). The homework is `homework.js` (see [Homework](#homework) below)."
+msgstr "В час пишем `practice/task1-core.js`: `some` и текста на alert с `filter`, `map` и `join` (раздели 3, 4 и 6). Домашното е `homework.js` (вижте [Домашно](#homework) по-долу)."
+
+#. box title
+#: site/lectures/07-array-methods.md:1656
+msgid "More practice, for the reference sections (optional)"
+msgstr "Още упражнения, за справочните раздели (optional)"
+
+#. paragraph
+#: site/lectures/07-array-methods.md:1657
+msgid "None of these files is needed for the next session."
+msgstr "Никой от тези файлове не е нужен за следващото занятие."
 
 #. table cell
-#: site/lectures/07-array-methods.md:1342
+#: site/lectures/07-array-methods.md:1659
 msgid "File"
 msgstr "Файл"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1342
-msgid "Work"
-msgstr "Работа"
+#: site/lectures/07-array-methods.md:1659
+msgid "What you practise"
+msgstr "Какво упражнявате"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1344
-msgid "In class"
-msgstr "В час"
+#: site/lectures/07-array-methods.md:1659
+msgid "Sections"
+msgstr "Раздели"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1344
-msgid "`some` and alert text with `filter`, `map`, `join`"
-msgstr "`some` и текст за alert с `filter`, `map`, `join`"
+#: site/lectures/07-array-methods.md:1661
+msgid "Predict the results: the methods of the lesson, `forEach`, `reduce`, sorting, `Map`, `Set`"
+msgstr "Предвидете резултатите: методите от урока, `forEach`, `reduce`, сортиране, `Map`, `Set`"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1345
-msgid "Required homework"
-msgstr "Задължително домашно"
+#: site/lectures/07-array-methods.md:1662
+msgid "Parts 1 - 4 repeat the lesson; parts 5 - 8 add `reduce`, sorting and new objects"
+msgstr "Части 1 - 4 повтарят урока; части 5 - 8 добавят `reduce`, сортиране и нови обекти"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1345
-msgid "Four small helpers using `map`, `filter`, `find`, `every`"
-msgstr "Четири малки helper функции с `map`, `filter`, `find`, `every`"
+#: site/lectures/07-array-methods.md:1663
+msgid "Sorting numbers, names, versions and records, also by several keys"
+msgstr "Сортиране на числа, имена, версии и записи, също и по няколко ключа"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1346
-msgid "Only after the index lesson"
-msgstr "Само след урока за индекс"
+#: site/lectures/07-array-methods.md:1664
+msgid "Grouping, nesting, an index, unique values and totals"
+msgstr "Групиране, влагане, индекс, уникални стойности и суми"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1346
-msgid "Build an object index once; look up requested keys"
-msgstr "Изградете индекс с обект веднъж; търсете по зададени ключове"
+#: site/lectures/07-array-methods.md:1665
+msgid "Classic tasks with methods, sorting and grouping"
+msgstr "Класически задачи с методи, сортиране и групиране"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1347 site/lectures/07-array-methods.md:1348 site/lectures/07-array-methods.md:1349 site/lectures/07-array-methods.md:1350 site/lectures/07-array-methods.md:1351
-msgid "Optional reference practice"
-msgstr "Незадължителни справочни упражнения"
+#: site/lectures/07-array-methods.md:1666
+msgid "An object index, built once, for many lookups"
+msgstr "Индекс с обект, изграден веднъж, за много търсения"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1347
-msgid "Predictions, including `reduce`, sorting, `Map`, `Set`"
-msgstr "Предвиждане на резултати, включително `reduce`, сортиране, `Map`, `Set`"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1348
-msgid "Parts 1 - 4 repeat the basics; 5 - 8 extend them with `reduce`, sorting and new objects"
-msgstr "Части 1 - 4 повтарят основите; 5 - 8 ги разширяват с `reduce`, сортиране и нови обекти"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1349
-msgid "Sorting, including several keys (section 7)"
-msgstr "Сортиране, включително по няколко ключа (раздел 7)"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1350
-msgid "Grouping, nesting, `Map`, unique values and totals (sections 6, 7, 9, 10)"
-msgstr "Групиране, влагане, `Map`, уникални стойности и суми (раздели 6, 7, 9, 10)"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1351
-msgid "Extra examples with methods, sorting and grouping"
-msgstr "Допълнителни примери с методи, сортиране и групиране"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1352
-msgid "Optional extended homework"
-msgstr "Незадължително разширено домашно"
-
-#. table cell
-#: site/lectures/07-array-methods.md:1352
-msgid "Outdated modules, a pool report and repeated lookups"
-msgstr "Остарели модули, отчет за pools и многократни търсения"
-
-#. paragraph
-#: site/lectures/07-array-methods.md:1354
-msgid "The optional files are a practice bank. You do not need to finish them for the next session. The required work uses no `reduce`, sorting, `Map`, `Set`, grouping or project setup."
-msgstr "Незадължителните файлове са набор от упражнения. Не е нужно да ги завършите за следващото занятие. Задължителната работа не използва `reduce`, сортиране, `Map`, `Set`, групиране или настройване на проект."
+#: site/lectures/07-array-methods.md:1667
+msgid "Outdated modules, a pool report and many lookups"
+msgstr "Остарели модули, отчет за pools и много търсения"
 
 #. heading 2
-#: site/lectures/07-array-methods.md:1358
+#: site/lectures/07-array-methods.md:1670
 msgid "Summary"
 msgstr "Обобщение"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1360
+#: site/lectures/07-array-methods.md:1672
 msgid "Need"
 msgstr "Нужда"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1360
+#: site/lectures/07-array-methods.md:1672
 msgid "Use"
 msgstr "Използвайте"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1362
-msgid "One value per element"
-msgstr "Една стойност за всеки елемент"
+#: site/lectures/07-array-methods.md:1674
+msgid "One new value per element"
+msgstr "По една нова стойност за всеки елемент"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1362
-msgid "`map`; return the new value from the callback"
-msgstr "`map`; върнете новата стойност от callback-а"
+#: site/lectures/07-array-methods.md:1674
+msgid "`map`; the callback returns the new value"
+msgstr "`map`; callback-ът връща новата стойност"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1363
+#: site/lectures/07-array-methods.md:1675
+msgid "`version.split(\".\").map(x => parseInt(x, 10) \\|\\| 0)` - never `.map(parseInt)`"
+msgstr "`version.split(\".\").map(x => parseInt(x, 10) \\|\\| 0)` - никога `.map(parseInt)`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1676
 msgid "All matching records"
 msgstr "Всички съвпадащи записи"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1363
-msgid "`filter`; return a condition"
-msgstr "`filter`; върнете условие"
+#: site/lectures/07-array-methods.md:1676
+msgid "`filter`; the callback returns a test"
+msgstr "`filter`; callback-ът връща проверка"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1364
-msgid "First matching record"
+#: site/lectures/07-array-methods.md:1677
+msgid "The first matching record"
 msgstr "Първият съвпадащ запис"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1364
-msgid "`find`; handle `undefined`"
-msgstr "`find`; обработете `undefined`"
+#: site/lectures/07-array-methods.md:1677
+msgid "`find`; it gives `undefined` when nothing matches"
+msgstr "`find`; дава `undefined`, когато нищо не съвпада"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1365
-msgid "Any / all records match"
-msgstr "Някой / всички записи отговарят на условието"
+#: site/lectures/07-array-methods.md:1678
+msgid "Does any / do all records match?"
+msgstr "Някой / всички записи отговарят ли на условието?"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1365
+#: site/lectures/07-array-methods.md:1678
 msgid "`some` / `every`; decide what an empty list means"
 msgstr "`some` / `every`; решете какво означава празен списък"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1366
-msgid "Alert text"
-msgstr "Текст за alert"
+#: site/lectures/07-array-methods.md:1679
+msgid "Methods on a dictionary"
+msgstr "Методи върху dictionary"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1366
-msgid "`filter`, then `map`, then `join`"
-msgstr "`filter`, после `map`, после `join`"
+#: site/lectures/07-array-methods.md:1679
+msgid "`Object.values(obj)`, or `Object.entries(obj)` with `([key, value]) => ...`"
+msgstr "`Object.values(obj)` или `Object.entries(obj)` с `([key, value]) => ...`"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1367
-msgid "Repeated lookups"
-msgstr "Многократни търсения"
+#: site/lectures/07-array-methods.md:1680
+msgid "The text of an alert"
+msgstr "Текстът на alert"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1367
-msgid "Build an object index once; use brackets and `??`"
-msgstr "Изградете индекс с обект веднъж; използвайте квадратни скоби и `??`"
+#: site/lectures/07-array-methods.md:1680
+msgid "`filter`, then `map`, then `join`; `\"\"` when nothing matches"
+msgstr "`filter`, после `map`, после `join`; `\"\"`, когато нищо не съвпада"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1368
-msgid "Read old callbacks"
-msgstr "Четене на стари callbacks"
+#: site/lectures/07-array-methods.md:1681
+msgid "Older callbacks"
+msgstr "По-стари callbacks"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1368
-msgid "`function (x) { return ...; }` has the same role as `x => ...`"
-msgstr "`function (x) { return ...; }` има същата роля като `x => ...`"
+#: site/lectures/07-array-methods.md:1681
+msgid "`function (x) { return ...; }` does the same as `x => ...`"
+msgstr "`function (x) { return ...; }` прави същото като `x => ...`"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1369
+#: site/lectures/07-array-methods.md:1682
+msgid "Older loops"
+msgstr "По-стари loops"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1682
+msgid "`push` for every element = `map`; `if` + `push` = `filter`"
+msgstr "`push` за всеки елемент = `map`; `if` + `push` = `filter`"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1683
 msgid "Protect the report"
 msgstr "Пазете отчета"
 
 #. table cell
-#: site/lectures/07-array-methods.md:1369
-msgid "Do not change input records inside callbacks; a new array can still share objects"
-msgstr "Не променяйте входните записи в callbacks; нов array може да споделя обектите"
+#: site/lectures/07-array-methods.md:1683
+msgid "The callback must not change the records; build new objects instead"
+msgstr "Callback-ът не трябва да променя записите; вместо това изградете нови обекти"
 
 #. heading 2
-#: site/lectures/07-array-methods.md:1371
+#: site/lectures/07-array-methods.md:1685
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1373
-msgid "Complete `07-array-methods/homework.js`: ids, failed records, the first failed record, and a check that a non-empty list is all normal."
-msgstr "Завършете `07-array-methods/homework.js`: идентификатори, неизправни записи, първия неизправен запис и проверка дали непразен списък съдържа само нормални записи."
+#: site/lectures/07-array-methods.md:1687
+msgid "Complete `07-array-methods/homework.js` - six small helpers: the ids, the failed records, the first failed record, \"all normal\" for a non-empty list, the numbers of a version, and the failed modules of a dictionary (an older loop to rewrite with methods)."
+msgstr "Завършете `07-array-methods/homework.js` - шест малки helper функции: id-тата, неизправните записи, първия неизправен запис, \"всички са нормални\" за непразен списък, числата на една версия и неизправните модули на dictionary (по-стар loop, който да пренапишете с методи)."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1375
-msgid "Finish `practice/task6-core.js` if needed. Bring any failing check and the code you tried to the next session."
-msgstr "Довършете `practice/task6-core.js`, ако е нужно. Донесете неуспешните проверки и кода, който сте опитали, на следващото занятие."
+#: site/lectures/07-array-methods.md:1691
+msgid "Finish `practice/task1-core.js` if you did not finish it in class."
+msgstr "Довършете `practice/task1-core.js`, ако не сте го довършили в час."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1377
-msgid "Only if we built an index together: complete `homework-index.js`. Otherwise leave it until the index lesson. Preserve valid falsy values and use `\"?\"` only for missing or null values."
-msgstr "Само ако сме изградили индекс заедно: завършете `homework-index.js`. Иначе го оставете до урока за индекс. Запазвайте валидните falsy стойности и използвайте `\"?\"` само за липсващи или null стойности."
+#: site/lectures/07-array-methods.md:1692
+msgid "Bring any check that still fails, and the code you tried, to the next session."
+msgstr "Донесете на следващото занятие всяка проверка, която още не минава, и кода, който сте опитали."
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1380
-msgid "No project repository is required yet. The other files are optional extensions, not work to catch up on before the next session."
-msgstr "Все още не се изисква repository за проекта. Останалите файлове са незадължителни разширения, а не материал за наваксване преди следващото занятие."
+#: site/lectures/07-array-methods.md:1694
+msgid "The other files of `07-array-methods/` are optional (see Practice above)."
+msgstr "Останалите файлове в `07-array-methods/` не са задължителни (вижте Упражнение по-горе)."
 
 #. heading 2
-#: site/lectures/07-array-methods.md:1383
+#: site/lectures/07-array-methods.md:1696
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1385
-msgid "MDN: [Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
-msgstr "MDN: [Методи на Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
+#: site/lectures/07-array-methods.md:1698
+msgid "MDN: [Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
+msgstr "MDN: [Методи на Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1395
+#: site/lectures/07-array-methods.md:1709
 msgid "javascript.info: [Array methods](https://javascript.info/array-methods), [Map and Set](https://javascript.info/map-set)"
 msgstr "javascript.info: [Array methods](https://javascript.info/array-methods), [Map and Set](https://javascript.info/map-set)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1397
+#: site/lectures/07-array-methods.md:1711
 msgid "Eloquent JavaScript (4th edition): [Higher-order functions](https://eloquentjavascript.net/05_higher_order.html)"
 msgstr "Eloquent JavaScript (4-то издание): [Higher-order functions](https://eloquentjavascript.net/05_higher_order.html)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1398
+#: site/lectures/07-array-methods.md:1712
 msgid "Exercises: [JavaScript array exercises](https://www.w3resource.com/javascript-exercises/javascript-array-exercises.php) (w3resource)"
 msgstr "Упражнения: [JavaScript array exercises](https://www.w3resource.com/javascript-exercises/javascript-array-exercises.php) (w3resource)"
 
 #. paragraph
-#: site/lectures/07-array-methods.md:1400
+#: site/lectures/07-array-methods.md:1714
 msgid "**Next session:** strings, regular expressions, dates and numbers - clean the version formats of your products, read the patterns in existing rules, and turn the many date formats of the reports into dates you can compare."
 msgstr "**Следващото занятие:** strings, regular expressions, дати и числа - изчистване на форматите на версиите на вашите продукти, четене на шаблоните в съществуващи правила и превръщане на многото формати на дати в отчетите в дати, които можете да сравнявате."
+
+#~ msgid "7. Array methods: selecting records and simple lookups"
+#~ msgstr "7. Методи на arrays: избор на записи и прости търсения"
+
+#~ msgid "write a callback that answers one question about one record;"
+#~ msgstr "пишете callback, който отговаря на един въпрос за един запис;"
+
+#~ msgid "select records with `filter` and produce values with `map`;"
+#~ msgstr "избирате записи с `filter` и създавате стойности с `map`;"
+
+#~ msgid "find one record with `find`, or answer yes/no questions with `some` and `every`;"
+#~ msgstr "намирате един запис с `find` или отговаряте на въпроси с да/не чрез `some` и `every`;"
+
+#~ msgid "build alert text with `filter`, `map` and `join`, without changing the report;"
+#~ msgstr "съставяте текст за alert с `filter`, `map` и `join`, без да променяте отчета;"
+
+#~ msgid "build a simple object index for repeated lookups, if we reach it in class."
+#~ msgstr "изграждате прост индекс с обект за многократни търсения, ако стигнем до него в час."
+
+#~ msgid "Your route through this page"
+#~ msgstr "Как да преминете през тази страница"
+
+#~ msgid "Start with sections **1, 3, 4 and 5**, then **8: Chains** and the first example of **10: An index**. The short older-code example is in section 1. The other sections are optional reference material, not extra homework. If we defer the index, its task waits too. The course project starts later."
+#~ msgstr "Започнете с раздели **1, 3, 4 и 5**, после **8: Вериги** и първия пример от **10: Индекс**. Краткият пример със стар код е в раздел 1. Останалите раздели са незадължителен справочен материал, а не допълнително домашно. Ако отложим индекса, отлагаме и задачата за него. Курсовият проект започва по-късно."
+
+#~ msgid "Where this fits in the sample check rule - select the records, then describe them. Return to this example after sections 3, 4 and 8:"
+#~ msgstr "Къде се вписва това в примерното правило за проверка - изберете записите, после ги опишете. Върнете се към този пример след раздели 3, 4 и 8:"
+
+#~ msgid "This example assumes that `enclosures`, when present, is an array of records. A loop is still a good choice when it makes the steps easier to understand."
+#~ msgstr "Този пример приема, че `enclosures`, когато присъства, е array от записи. Loop остава добър избор, когато прави стъпките по-разбираеми."
+
+#~ msgid "The method walks the array. Your callback receives one element and returns one answer. First, trace a named function, then the equivalent arrow function:"
+#~ msgstr "Методът обхожда array. Вашият callback получава един елемент и връща един отговор. Първо проследете функция с име, после равностойната arrow function:"
+
+#~ msgid "`map` calls `double(2)`, `double(4)`, then `double(6)`, and collects the returned values. Pass `double`, not `double()`: the method supplies each argument."
+#~ msgstr "`map` извиква `double(2)`, `double(4)`, после `double(6)` и събира върнатите стойности. Подайте `double`, а не `double()`: методът подава всеки аргумент."
+
+#~ msgid "Question"
+#~ msgstr "Въпрос"
+
+#~ msgid "Result"
+#~ msgstr "Резултат"
+
+#~ msgid "One value from each element?"
+#~ msgstr "По една стойност от всеки елемент?"
+
+#~ msgid "A new array"
+#~ msgstr "Нов array"
+
+#~ msgid "A new array of matching elements"
+#~ msgstr "Нов array от съвпадащите елементи"
+
+#~ msgid "Which is the first match?"
+#~ msgstr "Кое е първото съвпадение?"
+
+#~ msgid "One element, or `undefined`"
+#~ msgstr "Един елемент или `undefined`"
+
+#~ msgid "Does any element match?"
+#~ msgstr "Има ли елемент, който отговаря на условието?"
+
+#~ msgid "A boolean"
+#~ msgstr "Стойност от тип boolean"
+
+#~ msgid "Does every element match?"
+#~ msgstr "Всеки елемент ли отговаря на условието?"
+
+#~ msgid "Reading existing callbacks"
+#~ msgstr "Четене на съществуващи callbacks"
+
+#~ msgid "Older rules use `function (enc) { ... }`. It is the same callback written in another form. Read the parameter and the returned value in both versions:"
+#~ msgstr "По-старите правила използват `function (enc) { ... }`. Това е същият callback, записан по друг начин. Прочетете параметъра и върнатата стойност и в двата варианта:"
+
+#~ msgid "These methods also pass the index and the array after the element; most callbacks need only the element. `reduce` and `sort` have different callback arguments; they are optional reference topics below."
+#~ msgstr "Тези методи подават също индекса и array след елемента; повечето callbacks се нуждаят само от елемента. `reduce` и `sort` подават различни аргументи на callback-а; те са незадължителни справочни теми по-долу."
+
+#~ msgid "Use a table to inspect the records before writing a condition:"
+#~ msgstr "Използвайте таблица, за да разгледате записите, преди да напишете условие:"
+
+#~ msgid "2. `forEach` - do something with every element (optional)"
+#~ msgstr "2. `forEach` - направи нещо с всеки елемент (optional)"
+
+#~ msgid "To stop at the first match, use `find` or `some` (section 5) - or a `for...of` loop with `break`."
+#~ msgstr "За да спрете при първото съвпадение, използвайте `find` или `some` (раздел 5) - или `for...of` loop с `break`."
+
+#~ msgid "Changing the elements (optional)"
+#~ msgstr "Промяна на елементите (optional)"
+
+#~ msgid "This changes the original objects - for the objects of `doc` that is exactly what a rule must **not** do (lectures 5 and 6). `map` can build new objects when its callback returns a new object literal (section 3). Merely using `map` does not prevent mutation."
+#~ msgstr "Това променя оригиналните обекти - а за обектите на `doc` точно това правилото **не** трябва да прави (лекции 5 и 6). `map` може да изгражда нови обекти, когато callback-ът връща нов обектен литерал (раздел 3). Самото използване на `map` не предотвратява промяната на входните данни."
+
+#~ msgid "3. `map` - a new array, one result per element"
+#~ msgstr "3. `map` - нов array, по един резултат за всеки елемент"
+
+#~ msgid "`map` puts what the callback **returns** into a new array of the same length:"
+#~ msgstr "`map` поставя това, което callback-ът **връща**, в нов array със същата дължина:"
+
+#~ msgid "With a body in braces, write `return`: `enc => { return enc.id; }`. `enc => { enc.id; }` returns `undefined` for each element."
+#~ msgstr "При тяло във фигурни скоби напишете `return`: `enc => { return enc.id; }`. `enc => { enc.id; }` връща `undefined` за всеки елемент."
+
+#~ msgid "A new array does not automatically mean new objects. The callback must avoid changing the input record. To return a changed record, create a new object:"
+#~ msgstr "Нов array не означава автоматично нови обекти. Callback-ът трябва да избягва промяната на входния запис. За да върнете променен запис, създайте нов обект:"
+
+#~ msgid "**Try it:** use `map` to return the state of each enclosure. Keep the same order."
+#~ msgstr "**Опитайте:** използвайте `map`, за да върнете състоянието на всеки enclosure. Запазете същия ред."
+
+#~ msgid "Versions, dictionaries and callback traps (optional)"
+#~ msgstr "Версии, dictionaries и капани с callbacks (optional)"
+
+#~ msgid "For `map`, the callback arguments are the element, its index and the input array:"
+#~ msgstr "При `map` аргументите на callback-а са елементът, неговият индекс и входният array:"
+
+#~ msgid "Lecture 4 promised it: the parts of a version as numbers."
+#~ msgstr "Обещано в лекция 4: частите на една версия като числа."
+
+#~ msgid "A dictionary has no `map`, but `Object.entries` turns it into an array of `[key, value]` pairs (lecture 6):"
+#~ msgstr "Dictionary няма `map`, но `Object.entries` го превръща в array от двойки `[key, value]` (лекция 6):"
+
+#~ msgid "Two traps"
+#~ msgstr "Два капана"
+
+#~ msgid "The second trap explains why existing rules write `.map(function (x) { return parseInt(x, 10) || 0; })` and not `.map(parseInt)`: `parseInt(\"2\", 1)` and `parseInt(\"3\", 2)` are `NaN` - base 1 does not exist, and \"3\" is not a digit in base 2."
+#~ msgstr "Вторият капан обяснява защо съществуващите правила пишат `.map(function (x) { return parseInt(x, 10) || 0; })`, а не `.map(parseInt)`: `parseInt(\"2\", 1)` и `parseInt(\"3\", 2)` са `NaN` - основа 1 не съществува, а \"3\" не е цифра в основа 2."
+
+#~ msgid "4. `filter` - the elements that pass"
+#~ msgstr "4. `filter` - елементите, които минават"
+
+#~ msgid "`filter` keeps an element when the callback returns a truthy value. Write a condition: the result contains the original matching elements, not the booleans."
+#~ msgstr "`filter` запазва елемент, когато callback-ът връща truthy стойност. Напишете условие: резултатът съдържа оригиналните съвпадащи елементи, а не booleans."
+
+#~ msgid "The result can be empty. It is a new array, but its objects are still shared with the input. Read them without changing them."
+#~ msgstr "Резултатът може да е празен. Това е нов array, но обектите му все още са споделени с входните данни. Четете ги, без да ги променяте."
+
+#~ msgid "**Try it:** keep only the enclosures whose state is `\"normal\"`. How many remain?"
+#~ msgstr "**Опитайте:** запазете само enclosures със състояние `\"normal\"`. Колко остават?"
+
+#~ msgid "The failed modules of a dictionary: `Object.entries`, then `filter`, then `map`."
+#~ msgstr "Повредените модули на dictionary: `Object.entries`, после `filter`, после `map`."
+
+#~ msgid "`[, m]` skips the first element of the pair - array destructuring with a hole (lecture 6)."
+#~ msgstr "`[, m]` прескача първия елемент на двойката - array destructuring с дупка (лекция 6)."
+
+#~ msgid "`Boolean` is a function too: `Boolean(x)` is `true` for truthy values. As a callback it drops `\"\"`, `undefined`, `null` - and also `0` and `false`:"
+#~ msgstr "`Boolean` също е функция: `Boolean(x)` е `true` за truthy стойности. Като callback тя маха `\"\"`, `undefined`, `null` - но също и `0` и `false`:"
+
+#~ msgid "Lecture 4 showed the bug of `splice` while walking forwards ([Array methods 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` does not change the array: build a new one with the elements you **keep**: `const left = list.filter(x => x.state !== \"removed\");`"
+#~ msgstr "Лекция 4 показа бъга със `splice` при обхождане напред ([Методи на arrays 7](../animations/arrayMethods.html#7){target=\"_blank\"}). `filter` не променя array-я: изградете нов с елементите, които **запазвате**: `const left = list.filter(x => x.state !== \"removed\");`"
+
+#~ msgid "5. `find`, `findIndex`, `some` and `every`"
+#~ msgstr "5. `find`, `findIndex`, `some` и `every`"
+
+#~ msgid "`find`: one record, or no match"
+#~ msgstr "`find`: един запис или липса на съвпадение"
+
+#~ msgid "`find` returns the first matching element, or `undefined`. It stops when it finds a match. Check the result before reading its properties:"
+#~ msgstr "`find` връща първия съвпадащ елемент или `undefined`. Спира, когато намери съвпадение. Проверете резултата, преди да четете неговите properties:"
+
+#~ msgid "`some` asks whether at least one element passes. `every` asks whether all pass. Both return a boolean and stop as soon as the answer is known."
+#~ msgstr "`some` пита дали поне един елемент отговаря на условието. `every` пита дали всички отговарят. И двата метода връщат boolean и спират веднага щом отговорът е известен."
+
+#~ msgid "`[].some(...)` is `false`; `[].every(...)` is `true`. If an empty list means \"no data\", do not report it as healthy. Check the length too: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
+#~ msgstr "`[].some(...)` е `false`; `[].every(...)` е `true`. Ако празният списък означава \"няма данни\", не го отчитайте като изправен. Проверете и дължината: `list.length > 0 && list.every(enc => enc.state === \"normal\")`."
+
+#~ msgid "**Try it:** write `allNormal(list)` and call it with normal records, a failed record, and `[]`. For this check, an empty list must give `false`."
+#~ msgstr "**Опитайте:** напишете `allNormal(list)` и го извикайте с нормални записи, с неизправен запис и с `[]`. За тази проверка празният списък трябва да дава `false`."
+
+#~ msgid "`findIndex` returns the position of the first match, or `-1`, instead of the record. Use `find` when you need the record itself."
+#~ msgstr "`findIndex` връща позицията на първото съвпадение или `-1`, вместо самия запис. Използвайте `find`, когато ви трябва записът."
+
+#~ msgid "`includes` (lecture 4) compares with `===` - for **exact values**. `some` takes a **condition**:"
+#~ msgstr "`includes` (лекция 4) сравнява с `===` - за **точни стойности**. `some` приема **условие**:"
+
+#~ msgid "One `find` is fine. A `find` **inside** a loop over thousands of records is the slow pattern of lecture 4 - [section 10](#_10-indexes-map-and-set) builds an index instead."
+#~ msgstr "Един `find` е наред. `find` **вътре** в loop върху хиляди записи е бавният модел от лекция 4 - [раздел 10](#_10-indexes-map-and-set) вместо това изгражда индекс."
+
+#~ msgid "6. `reduce` - many values into one (optional)"
+#~ msgstr "6. `reduce` - много стойности в една (optional)"
+
+#~ msgid "Without an initial value, `reduce` on an empty array throws a `TypeError`. A list from a report can be empty - so give the initial value, unless you have checked the length first. The extended rule in section 11 checks for an empty list before reaching its `reduce`."
+#~ msgstr "Без начална стойност `reduce` върху празен array хвърля `TypeError`. Списък от отчет може да е празен - затова давайте началната стойност, освен ако преди това не сте проверили дължината. Разширеното правило в раздел 11 проверява за празен списък, преди да стигне до своя `reduce`."
+
+#~ msgid "A count per value, into an object (more in section 9):"
+#~ msgstr "Брой за всяка стойност, в обект (повече в раздел 9):"
+
+#~ msgid "7. Sorting: `sort` and `toSorted` (optional)"
+#~ msgstr "7. Сортиране: `sort` и `toSorted` (optional)"
+
+#~ msgid "Sorting records (optional)"
+#~ msgstr "Сортиране на записи (optional)"
+
+#~ msgid "One compare function for any key (optional)"
+#~ msgstr "Една функция за сравнение за всеки ключ (optional)"
+
+#~ msgid "The boolean compare function - a bug in older code (optional)"
+#~ msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код (optional)"
+
+#~ msgid "8. Chaining, `flat` and `flatMap` - and when a loop is clearer"
+#~ msgstr "8. Вериги, `flat` и `flatMap` - и кога loop е по-ясен"
+
+#~ msgid "Chains"
+#~ msgstr "Вериги"
+
+#~ msgid "Start with separate steps. Each name lets you inspect the result:"
+#~ msgstr "Започнете с отделни стъпки. Всяко име ви позволява да разгледате резултата:"
+
+#~ msgid "The same steps form a chain because `filter` and `map` return arrays:"
+#~ msgstr "Същите стъпки образуват верига, защото `filter` и `map` връщат arrays:"
+
+#~ msgid "For debugging, use the separate variables again. Read the records without changing them. A plain `for...of` loop is equally valid when it is clearer."
+#~ msgstr "За откриване на грешки използвайте отново отделните variables. Четете записите, без да ги променяте. Обикновен `for...of` loop е също толкова подходящ, когато е по-ясен."
+
+#~ msgid "**Try it:** write `problemText(list)` with these steps. With no matching records, return `\"\"`. Keep the original order; no sorting is needed."
+#~ msgstr "**Опитайте:** напишете `problemText(list)` с тези стъпки. При липса на съвпадащи записи върнете `\"\"`. Запазете оригиналния ред; не е нужно сортиране."
+
+#~ msgid "More tasks of this kind are in practice task 5."
+#~ msgstr "Още задачи от този вид има в задача 5 за упражнение."
+
+#~ msgid "`flat` and `flatMap` (ES2019) (advanced)"
+#~ msgstr "`flat` и `flatMap` (ES2019) (advanced)"
+
+#~ msgid "you compute **several results in one pass** (a count, a list and a maximum at once);"
+#~ msgstr "изчислявате **няколко резултата с едно обхождане** (брой, списък и максимум наведнъж);"
+
+#~ msgid "the callback becomes long - a long `reduce` especially."
+#~ msgstr "callback-ът става дълъг - особено дългият `reduce`."
+
+#~ msgid "(`enc.firmware < lowest` compares strings - fine for `\"2.10\"` and `\"2.14\"`, but not for `\"2.9\"`. In a real rule, use `compareVersions`.)"
+#~ msgstr "(`enc.firmware < lowest` сравнява strings - наред е за `\"2.10\"` и `\"2.14\"`, но не и за `\"2.9\"`. В истинско правило използвайте `compareVersions`.)"
+
+#~ msgid "9. Grouping records (optional)"
+#~ msgstr "9. Групиране на записи (optional)"
+
+#~ msgid "Your rule engine may not have `Object.groupBy`. The extended rule in section 11 shows `groupBy(list, keyOf)`, where `keyOf` returns the key of a record. This is optional preparation for the later project, not a required helper now."
+#~ msgstr "Вашият rule engine може да няма `Object.groupBy`. Разширеното правило в раздел 11 показва `groupBy(list, keyOf)`, където `keyOf` връща ключа на запис. Това е незадължителна подготовка за по-късния проект, а не задължителна helper функция сега."
+
+#~ msgid "Counting per group (optional)"
+#~ msgstr "Броене по групи (optional)"
+
+#~ msgid "10. Indexes: `Map` and `Set`"
+#~ msgstr "10. Индекси: `Map` и `Set`"
+
+#~ msgid "**Try it:** look up an existing state and a missing state. Build the index before the lookups, not inside them. Use `homework-index.js` only if we practised this section in class."
+#~ msgstr "**Опитайте:** потърсете съществуващо състояние и липсващо състояние. Изградете индекса преди търсенията, а не вътре в тях. Използвайте `homework-index.js` само ако сме упражнили този раздел в час."
+
+#~ msgid "How much faster? (optional)"
+#~ msgstr "Колко по-бързо? (optional)"
+
+#~ msgid "`Map` (optional)"
+#~ msgstr "`Map` (optional)"
+
+#~ msgid "`Set`: unique values (optional)"
+#~ msgstr "`Set`: уникални стойности (optional)"
+
+#~ msgid "11. Reading existing rules (optional)"
+#~ msgstr "11. Четене на съществуващи правила (optional)"
+
+#~ msgid "This extended rule combines the optional topics. Read it after studying those sections; it is not the small rule from the start of the lecture."
+#~ msgstr "Това разширено правило съчетава незадължителните теми. Прочетете го след тези раздели; то не е краткото правило от началото на лекцията."
+
+#~ msgid "The callback returns `true` / `false`, never a negative number - the order is not reliable (section 7). It does not change `doc`: `filter` made a new array, and `sort` changes only that one. `encs.sort(...)` would change `doc`."
+#~ msgstr "Callback-ът връща `true` / `false`, никога отрицателно число - редът не е надежден (раздел 7). Не променя `doc`: `filter` създаде нов array и `sort` променя само него. `encs.sort(...)` би променил `doc`."
+
+#~ msgid "12. The course project: kickoff (later)"
+#~ msgstr "12. Курсовият проект: старт (по-късно)"
+
+#~ msgid "The project starts later. There is no repository setup or library submission for this lesson. Keep your completed helper functions for reuse. The [project page](/project) describes the proposed library; the kickoff date and first assignment will be confirmed separately."
+#~ msgstr "Проектът започва по-късно. За този урок не се изисква създаване на repository или предаване на библиотека. Запазете завършените helper функции за повторна употреба. [Страницата на проекта](/project) описва предложената библиотека; началната дата и първата задача ще бъдат потвърдени отделно."
+
+#~ msgid "Grouping, `nestRecords`, `get` and modules are future project work, not assumed knowledge from this lesson."
+#~ msgstr "Групирането, `nestRecords`, `get` и модулите са бъдеща работа по проекта, а не предполагаеми знания от този урок."
+
+#~ msgid "13. Practice"
+#~ msgstr "13. Упражнения"
+
+#~ msgid "Route"
+#~ msgstr "Път"
+
+#~ msgid "Work"
+#~ msgstr "Работа"
+
+#~ msgid "In class"
+#~ msgstr "В час"
+
+#~ msgid "`some` and alert text with `filter`, `map`, `join`"
+#~ msgstr "`some` и текст за alert с `filter`, `map`, `join`"
+
+#~ msgid "Required homework"
+#~ msgstr "Задължително домашно"
+
+#~ msgid "Four small helpers using `map`, `filter`, `find`, `every`"
+#~ msgstr "Четири малки helper функции с `map`, `filter`, `find`, `every`"
+
+#~ msgid "Only after the index lesson"
+#~ msgstr "Само след урока за индекс"
+
+#~ msgid "Build an object index once; look up requested keys"
+#~ msgstr "Изградете индекс с обект веднъж; търсете по зададени ключове"
+
+#~ msgid "Optional reference practice"
+#~ msgstr "Незадължителни справочни упражнения"
+
+#~ msgid "Predictions, including `reduce`, sorting, `Map`, `Set`"
+#~ msgstr "Предвиждане на резултати, включително `reduce`, сортиране, `Map`, `Set`"
+
+#~ msgid "Parts 1 - 4 repeat the basics; 5 - 8 extend them with `reduce`, sorting and new objects"
+#~ msgstr "Части 1 - 4 повтарят основите; 5 - 8 ги разширяват с `reduce`, сортиране и нови обекти"
+
+#~ msgid "Sorting, including several keys (section 7)"
+#~ msgstr "Сортиране, включително по няколко ключа (раздел 7)"
+
+#~ msgid "Grouping, nesting, `Map`, unique values and totals (sections 6, 7, 9, 10)"
+#~ msgstr "Групиране, влагане, `Map`, уникални стойности и суми (раздели 6, 7, 9, 10)"
+
+#~ msgid "Extra examples with methods, sorting and grouping"
+#~ msgstr "Допълнителни примери с методи, сортиране и групиране"
+
+#~ msgid "Optional extended homework"
+#~ msgstr "Незадължително разширено домашно"
+
+#~ msgid "Outdated modules, a pool report and repeated lookups"
+#~ msgstr "Остарели модули, отчет за pools и многократни търсения"
+
+#~ msgid "The optional files are a practice bank. You do not need to finish them for the next session. The required work uses no `reduce`, sorting, `Map`, `Set`, grouping or project setup."
+#~ msgstr "Незадължителните файлове са набор от упражнения. Не е нужно да ги завършите за следващото занятие. Задължителната работа не използва `reduce`, сортиране, `Map`, `Set`, групиране или настройване на проект."
+
+#~ msgid "One value per element"
+#~ msgstr "Една стойност за всеки елемент"
+
+#~ msgid "`map`; return the new value from the callback"
+#~ msgstr "`map`; върнете новата стойност от callback-а"
+
+#~ msgid "`filter`; return a condition"
+#~ msgstr "`filter`; върнете условие"
+
+#~ msgid "First matching record"
+#~ msgstr "Първият съвпадащ запис"
+
+#~ msgid "`find`; handle `undefined`"
+#~ msgstr "`find`; обработете `undefined`"
+
+#~ msgid "Any / all records match"
+#~ msgstr "Някой / всички записи отговарят на условието"
+
+#~ msgid "Alert text"
+#~ msgstr "Текст за alert"
+
+#~ msgid "`filter`, then `map`, then `join`"
+#~ msgstr "`filter`, после `map`, после `join`"
+
+#~ msgid "Repeated lookups"
+#~ msgstr "Многократни търсения"
+
+#~ msgid "Build an object index once; use brackets and `??`"
+#~ msgstr "Изградете индекс с обект веднъж; използвайте квадратни скоби и `??`"
+
+#~ msgid "Read old callbacks"
+#~ msgstr "Четене на стари callbacks"
+
+#~ msgid "`function (x) { return ...; }` has the same role as `x => ...`"
+#~ msgstr "`function (x) { return ...; }` има същата роля като `x => ...`"
+
+#~ msgid "Do not change input records inside callbacks; a new array can still share objects"
+#~ msgstr "Не променяйте входните записи в callbacks; нов array може да споделя обектите"
+
+#~ msgid "Complete `07-array-methods/homework.js`: ids, failed records, the first failed record, and a check that a non-empty list is all normal."
+#~ msgstr "Завършете `07-array-methods/homework.js`: идентификатори, неизправни записи, първия неизправен запис и проверка дали непразен списък съдържа само нормални записи."
+
+#~ msgid "Finish `practice/task6-core.js` if needed. Bring any failing check and the code you tried to the next session."
+#~ msgstr "Довършете `practice/task6-core.js`, ако е нужно. Донесете неуспешните проверки и кода, който сте опитали, на следващото занятие."
+
+#~ msgid "Only if we built an index together: complete `homework-index.js`. Otherwise leave it until the index lesson. Preserve valid falsy values and use `\"?\"` only for missing or null values."
+#~ msgstr "Само ако сме изградили индекс заедно: завършете `homework-index.js`. Иначе го оставете до урока за индекс. Запазвайте валидните falsy стойности и използвайте `\"?\"` само за липсващи или null стойности."
+
+#~ msgid "No project repository is required yet. The other files are optional extensions, not work to catch up on before the next session."
+#~ msgstr "Все още не се изисква repository за проекта. Останалите файлове са незадължителни разширения, а не материал за наваксване преди следващото занятие."
+
+#~ msgid "MDN: [Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
+#~ msgstr "MDN: [Методи на Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods), [map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)"
 
 #~ msgid "7. Array methods: transforming, grouping and indexing data"
 #~ msgstr "7. Методи на arrays: трансформиране, групиране и индексиране на данни"
@@ -1634,9 +2382,6 @@ msgstr "**Следващото занятие:** strings, regular expressions, �
 #~ msgid "With 9,500 records and 100 lookups, the slow version makes up to 950,000 comparisons; the index makes 9,500 steps once, and then each lookup is immediate. Try it - the times differ on every computer, the ratio does not:"
 #~ msgstr "С 9 500 записа и 100 търсения бавната версия прави до 950 000 сравнения; индексът прави 9 500 стъпки веднъж и после всяко търсене е мигновено. Опитайте - времената са различни на всеки компютър, съотношението не е:"
 
-#~ msgid "`Set`: unique values"
-#~ msgstr "`Set`: уникални стойности"
-
 #~ msgid "First, run the rule from the start of the lecture:"
 #~ msgstr "Първо изпълнете правилото от началото на лекцията:"
 
@@ -1817,12 +2562,6 @@ msgstr "**Следващото занятие:** strings, regular expressions, �
 #~ msgid "Finding a value in the record list"
 #~ msgstr "Търсене на стойност в списъка от записи"
 
-#~ msgid "Sorting records"
-#~ msgstr "Сортиране на записи"
-
-#~ msgid "The boolean compare function - a bug in older code"
-#~ msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код"
-
 #~ msgid "When a loop is clearer"
 #~ msgstr "Кога loop е по-ясен"
 
@@ -1895,9 +2634,6 @@ msgstr "**Следващото занятие:** strings, regular expressions, �
 #~ msgid "Predict 20 results: `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort`, `flat`, `Set`"
 #~ msgstr "Предвидете 20 резултата: `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort`, `flat`, `Set`"
 
-#~ msgid "Changing the elements"
-#~ msgstr "Промяна на елементите"
-
 #~ msgid "`filter(Boolean)`: drop the empty values"
 #~ msgstr "`filter(Boolean)`: махнете празните стойности"
 
@@ -1912,9 +2648,6 @@ msgstr "**Следващото занятие:** strings, regular expressions, �
 
 #~ msgid "A rule wants to ask \"what is the firmware of ENC-04?\" or \"which enclosures are there?\". **Grouping** turns the flat list into an object: one key per group, and the records of the group in an array."
 #~ msgstr "Правилото иска да попита \"какъв е firmware на ENC-04?\" или \"какви enclosures има?\". **Групирането** превръща плоския списък в обект: един ключ за всяка група и записите на групата в array."
-
-#~ msgid "Counting per group"
-#~ msgstr "Броене по групи"
 
 #~ msgid "A trap of objects as indexes"
 #~ msgstr "Капан при обекти като индекси"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -85,8 +85,8 @@ msgstr "Методи на arrays"
 
 #. table cell
 #: site/project.md:24
-msgid "Select and transform records; a simple index after guided practice"
-msgstr "Избор и преобразуване на записи; прост индекс след упражнение с преподавателя"
+msgid "Select and transform records; an index for many lookups (lecture 7, section 13)"
+msgstr "Избор и преобразуване на записи; индекс за много търсения (лекция 7, раздел 13)"
 
 #. table cell
 #: site/project.md:25
@@ -242,6 +242,9 @@ msgstr "Какво трябва да изберете"
 #: site/project.md:83
 msgid "Which product comes first, and which helpers are needed most. Collect examples of rules that are hard to write today."
 msgstr "Кой продукт е първи и кои helper функции трябват най-много. Съберете примери за правила, които днес се пишат трудно."
+
+#~ msgid "Select and transform records; a simple index after guided practice"
+#~ msgstr "Избор и преобразуване на записи; прост индекс след упражнение с преподавателя"
 
 #~ msgid "Session"
 #~ msgstr "Занятие"
