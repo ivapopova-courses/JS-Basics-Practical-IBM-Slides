@@ -686,8 +686,11 @@ answer = 42;
 
 // prints the value of answer to the console
 console.log(answer);
+```
 
-// a block: statements that belong together
+A block `{ ... }`: statements that belong together.
+
+```js run
 {
     const model = doc.overview.model;
     console.log("The model is", model);

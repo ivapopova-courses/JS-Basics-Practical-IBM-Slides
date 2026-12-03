@@ -1786,7 +1786,11 @@ This is where arrows shine. The older callback and the modern one, side by side:
 var parts1 = "4.2.1.7".split(".").map(function (x) { return parseInt(x, 10) || 0; });
 const parts2 = "4.2.1.7".split(".").map(x => parseInt(x, 10) || 0);
 console.log(parts1, parts2);
+```
 
+Arrows passed to your own helper - `countIf` from above:
+
+```js run
 function countIf(list, test) {
     let n = 0;
     for (const item of list) if (test(item)) n++;

@@ -43,17 +43,6 @@ section of this lecture:
 ```js
 const MODELS = ["XR-210", "XR-220"];
 
-// 5. our own path helper - the first function of the course project
-function get(obj, path, fallback) {
-    const keys = Array.isArray(path) ? path : path.split(".");
-    let current = obj;
-    for (const key of keys) {
-        if (current === undefined || current === null) return fallback;
-        current = current[key];                         // 3. brackets: the key is in a variable
-    }
-    return current ?? fallback;
-}
-
 // 6. a dictionary: the keys are ids, and each key carries information
 function failedModules(modules) {
     const failed = [];
@@ -65,29 +54,32 @@ function failedModules(modules) {
 }
 
 function rule(doc) {          // the engine calls rule(doc) - keep this line
-    const { model, serial_number: serial } = doc.overview ?? {};    // 9. destructuring
+    const model = doc.overview?.model;                  // 4. ?. - overview may be missing
     if (!MODELS.includes(model)) return;
 
-    const failed = failedModules(doc.inventory?.modules);          // 4. ?.
+    const failed = failedModules(doc.inventory?.modules);
     if (failed.length === 0) return;
 
     // 12. the details of the alert: one key per column, in this order
     const details = {
-        "Device": get(doc, "inventory.extended_info.json.data.system.name", "unknown"),
+        "Device": doc.inventory.extended_info?.json?.data?.system?.name ?? "unknown",  // 4. a long path
         "Model": model,
-        "Serial": serial,
-        "Firmware": doc.inventory.labels?.["Firmware Version"] ?? "",  // 3. a key with a space
+        "Serial": doc.overview.serial_number,                           // 3. the dot
+        "Firmware": doc.inventory.labels?.["Firmware Version"] ?? "",   // 3. brackets: a key with a space
         "Failed modules": failed.join(", ")
     };
-    emit(get(doc, ["status", "device_alias"]), {
-        details,                                                    // 2. shorthand property
-        column_order: Object.keys(details)                          // 6, 12. the keys, in order
+    emit(doc.status?.device_alias, {
+        details,                                         // 2. shorthand property
+        column_order: Object.keys(details)               // 6, 12. the keys, in order
     });
 }
 ```
 
-- `get` is the first helper of the **course project**: the practice task 2 makes it
-  robust, and your library grows from it in the next sessions.
+- The long path for `"Device"` needs `?.` after every key. In
+  [section 5](#_5-a-helper-for-paths-get-doc-path-fallback) you write
+  `get(doc, path, fallback)` to do this for you - the first helper of the **course
+  project**: the practice task 2 makes it robust, and your library grows from it in
+  the next sessions.
 - The example JSON document now has two new parts: `doc.inventory.modules` (a dictionary
   with keys like `"12_4.20"`) and `doc.inventory.labels` (keys with spaces). In
   [section 13](#_13-reading-existing-rules) you run this rule, and read an older
@@ -254,8 +246,12 @@ const name = "Ada";
 const age = 23;
 const person = { name, age };       // the same as { name: name, age: age }
 console.log(person);                // { name: 'Ada', age: 23 }
+```
 
-// on the report: values read into variables, then put together
+The same on the report: values read into variables, then put together. Older
+rules write each name twice:
+
+```js run
 const model = doc.overview.model;
 const version = doc.overview.version;
 
@@ -315,8 +311,11 @@ console.log(developer1.skills[0]);      // HTML
 
 developer1.firstName = "Stoyan";        // change a property
 console.log(developer1.firstName);      // Stoyan
+```
 
-// on the report: one dot per level
+On the report: one dot per level.
+
+```js run
 console.log(doc.overview.serial_number);    // SN4X7Q92
 console.log(doc.status.device_alias);       // D7F3A9C21E40B815
 ```
@@ -518,8 +517,11 @@ say *not found* - do not fall". It works with brackets and calls too: `a?.[key]`
 const bob = { name: "Bob" };
 console.log(bob.address?.town);                     // undefined, no error
 console.log(bob.address?.town ?? "no town");        // no town - ?? gives a fallback
+```
 
-// on the report
+The same on the report, with a fallback at the end:
+
+```js run
 console.log(doc.health?.state);                                     // undefined, no error
 console.log(doc.inventory?.extended_info?.json?.data?.system?.name); // LAB-DEV-01
 console.log(doc.inventory.labels?.["Last Check"]);                   // 12-10-2026 18:25:23
@@ -710,8 +712,11 @@ Keys can do the same. The key `"12_4.20"` **is** data: module number 12, version
 ```js run
 const [what, year] = "invoice_2026".split("_");
 console.log(what, year);        // invoice 2026
+```
 
-// on the report: every key of the modules dictionary
+On the report: every key of the modules dictionary.
+
+```js run
 for (const [key, m] of Object.entries(doc.inventory.modules)) {
     const [number, version] = key.split("_");
     console.log(`module ${number}, version ${version}: ${m.status}`);
@@ -1122,8 +1127,12 @@ with the same name.
 const person = { name: "Ada", age: 23, town: "Sofia" };
 const { name, age } = person;       // the same as: const name = person.name; const age = person.age;
 console.log(name, age);                     // Ada 23
+```
 
-// on the report
+On the report, with a different variable name, a default value, a nested
+pattern and the rest:
+
+```js run
 const { model, version } = doc.overview;
 console.log(model, version);                // XR-220 4.2.1.7
 
@@ -1159,8 +1168,11 @@ function greet({ name, age }) {
     console.log(`Hello ${name}. You are ${age} years old!`);
 }
 greet(userData);
+```
 
-// on the report: the parameter documents which fields the helper uses
+On the report: the parameter documents which fields the helper uses.
+
+```js run
 function describeEnclosure({ id, state, firmware = "?" }) {
     return `${id}: ${state}, firmware ${firmware}`;
 }
@@ -1471,16 +1483,6 @@ function emit(id, payload) {
 
 const MODELS = ["XR-210", "XR-220"];
 
-function get(obj, path, fallback) {
-    const keys = Array.isArray(path) ? path : path.split(".");
-    let current = obj;
-    for (const key of keys) {
-        if (current === undefined || current === null) return fallback;
-        current = current[key];
-    }
-    return current ?? fallback;
-}
-
 function failedModules(modules) {
     const failed = [];
     for (const [key, module] of Object.entries(modules ?? {})) {
@@ -1491,20 +1493,20 @@ function failedModules(modules) {
 }
 
 function rule(doc) {
-    const { model, serial_number: serial } = doc.overview ?? {};
+    const model = doc.overview?.model;
     if (!MODELS.includes(model)) return;
 
     const failed = failedModules(doc.inventory?.modules);
     if (failed.length === 0) return;
 
     const details = {
-        "Device": get(doc, "inventory.extended_info.json.data.system.name", "unknown"),
+        "Device": doc.inventory.extended_info?.json?.data?.system?.name ?? "unknown",
         "Model": model,
-        "Serial": serial,
+        "Serial": doc.overview.serial_number,
         "Firmware": doc.inventory.labels?.["Firmware Version"] ?? "",
         "Failed modules": failed.join(", ")
     };
-    emit(get(doc, ["status", "device_alias"]), {
+    emit(doc.status?.device_alias, {
         details,
         column_order: Object.keys(details)
     });
@@ -1577,22 +1579,22 @@ console.log("(end)");
 
 1. Match the parts: which line of the old rule does the work of `failedModules`
    (in the modern rule: it collects the modules whose status is not OK),
-   of `get(...)`, of the destructuring, of `Object.keys(details)`?
+   of the `?.` path for `"Device"`, of `Object.keys(details)`?
 2. "no modules": `doc.inventory.modules` is `undefined`. What does `for (var key in
    undefined)` do? Is that why the old rule gives no alert there?
 3. "no labels": the old rule gives **no** alert, the modern rule would. Which line
    fails, and why does nobody see an error?
 4. `details["Device"] = info && ... && info.json.data.system.name || "unknown"` -
    when does it give `"unknown"`? Is that the same as `?? "unknown"` at the end of
-   `get(...)`? Think of a name that is `""`.
+   the `?.` path? Think of a name that is `""`.
 5. The old rule builds `columns` with `for...in`. Do `Object.keys(details)` and this
    loop give the same order?
 
 ::: details Answer
 1. The `for...in` loop with `hasOwnProperty` and `split` is `failedModules`; the
-   `info && info.json && ...` chain is `get(doc, "inventory.extended_info...")`;
-   `var overview = doc.overview` plus `overview.model` / `overview.serial_number` is
-   the destructuring; the `for (var k in details)` loop is `Object.keys(details)`.
+   `info && info.json && ...` chain is the `?.` path
+   `doc.inventory.extended_info?.json?.data?.system?.name`; the
+   `for (var k in details)` loop is `Object.keys(details)`.
 2. `for...in` over `undefined` (or `null`) runs zero times - no error. `failed` stays
    empty and the rule returns: no alert, the same as the modern rule. Correct
    here, by luck.
@@ -1601,7 +1603,7 @@ console.log("(end)");
    module is never reported. The modern rule uses `labels?.["Firmware Version"] ??
    ""`.
 4. When any level is missing - **or** when the name is falsy: `""` gives
-   `"unknown"` with `||`. `get` uses `??`, so an empty name stays `""`. Decide which
+   `"unknown"` with `||`. The modern rule uses `??`, so an empty name stays `""`. Decide which
    one you want: for a display name, `||` (treat `""` as missing) is often right.
 5. Yes - both list the own keys in the same order (section 1).
 :::

@@ -110,7 +110,11 @@ console.log(2 === "2");     // false - different types, no conversion
 console.log(true == 1);     // true
 console.log(false == 0);    // true
 console.log(true > false);  // true
+```
 
+On the report:
+
+```js run
 const model = doc.overview.model;
 console.log(model === "XR-220");    // true
 console.log(model !== "XR-210");    // true
@@ -276,8 +280,11 @@ console.log(!true);            // false
 const userAge = 19;
 const userCountry = "BG";
 console.log(userAge >= 18 && userCountry === "UK");   // false (true && false)
+```
 
-// the same with the report
+The same with the report:
+
+```js run
 const model = doc.overview.model;
 const enabled = doc.inventory.details.remote_login_enabled;
 
@@ -530,7 +537,11 @@ if (age > 18) {
     status = "adult";
 }
 console.log(status);
+```
 
+On the report:
+
+```js run
 const version = doc.overview.version;
 if (version === "4.2.1.7") {
     console.log("exactly the recommended level");
@@ -554,7 +565,11 @@ if (x % 2) {                 // 1 is truthy, 0 is falsy
 } else {
     console.log("Even");
 }
+```
 
+On the report:
+
+```js run
 const enabled = doc.inventory.details.remote_login_enabled;
 if (enabled === "yes") {
     console.log("remote login is on");

@@ -120,8 +120,12 @@ const MODELS = [
     "XR-230",       // trailing comma: fine
 ];
 console.log(MODELS.length);     // 3
+```
 
-const features = doc.inventory.features;    // an array from the report
+An array from the report:
+
+```js run
+const features = doc.inventory.features;
 console.log(features);          // [ 'dedup', 'compression', 'encryption' ]
 ```
 
@@ -1074,8 +1078,11 @@ for (let x = 1; x <= 10; x++) {
     sum += x;
 }
 console.log("sum = " + sum);     // 55
+```
 
-// the same idea on the report: count the enclosures in a state
+The same idea on the report: count the enclosures in a state.
+
+```js run
 let normal = 0;
 for (const enc of doc.inventory.enclosures) {
     if (enc.state === "normal") {

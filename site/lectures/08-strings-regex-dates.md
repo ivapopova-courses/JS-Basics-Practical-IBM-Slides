@@ -194,8 +194,11 @@ const word = "JavaScript";
 console.log(word.includes("Script"));         // true
 console.log(word.startsWith("Java"));         // true
 console.log(word.indexOf("S"));               // 4 - the position of "S"
+```
 
-// the same questions about a value of the report
+The same questions about a value of the report:
+
+```js run
 const level = doc.inventory.details.firmware_level;   // "4.2.1.7 (build 412.17.2607151200)"
 
 console.log(level.includes("build"));         // true
@@ -230,8 +233,11 @@ const word = "JavaScript";
 console.log(word.slice(0, 4));                // Java   - positions 0, 1, 2, 3
 console.log(word.slice(4));                   // Script - from position 4 to the end
 console.log(word.slice(-6));                  // Script - the last six characters
+```
 
-// on the report: cut the firmware level at its first space
+On the report: cut the firmware level at its first space.
+
+```js run
 const level = doc.inventory.details.firmware_level;
 
 const space = level.indexOf(" ");
@@ -266,18 +272,20 @@ MDN: [String.prototype.replace()](https://developer.mozilla.org/en-US/docs/Web/J
 console.log("CON-01;CON-02".replace(";", ", "));     // CON-01, CON-02
 console.log("a-b-c".replace("-", "+"));              // a+b-c
 console.log("a-b-c".replaceAll("-", "+"));           // a+b+c
-
-// padStart / padEnd: fill up to a length (ES2017)
-console.log("7".padStart(2, "0"));                   // 07
-console.log("ENC-1".padEnd(8, ".") + "normal");      // ENC-1...normal
-
-// repeat
-console.log("-".repeat(20));
 ```
 
 `replaceAll` is ES2021 - check that your rule engine supports it. The older way to
 replace all matches is `split` + `join` (`"a-b-c".split("-").join("+")`) or a
 regular expression with the `g` flag (section 6).
+
+`padStart` and `padEnd` (ES2017) fill a string up to a length; `repeat` repeats
+it:
+
+```js run
+console.log("7".padStart(2, "0"));                   // 07
+console.log("ENC-1".padEnd(8, ".") + "normal");      // ENC-1...normal
+console.log("-".repeat(20));
+```
 
 ::: tip Strings in a rule: convert first
 `doc.overview.model.trim()` throws a `TypeError` when `model` is missing or is a
@@ -550,8 +558,11 @@ match at index 0, then the text of every **group** `( )`:
 const name = "Ada Lovelace".match(/(\w+) (\w+)/);
 console.log(name[0]);         // Ada Lovelace - the whole match
 console.log(name[1], "|", name[2]);     // Ada | Lovelace - group 1 and group 2
+```
 
-// on the report: five groups
+On the report: five groups. Without a match, `match` gives `null`.
+
+```js run
 const level = doc.inventory.details.firmware_level;   // "4.2.1.7 (build 412.17.2607151200)"
 
 const m = level.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+) \(build ([\d.]+)\)$/);
@@ -809,7 +820,15 @@ console.log(isNaN("abc"), Number.isNaN("abc"));       // true false
 console.log(Number.isNaN(Number("abc")));             // true - convert, then check
 console.log(Number.isInteger(5), Number.isInteger(5.5), Number.isInteger("5"));   // true false false
 console.log(Number.isFinite(1 / 0), Number.isFinite(42));                         // false true
+```
 
+The global `isNaN` converts its argument first (`isNaN("abc")` is `true`);
+`Number.isNaN` does not. Prefer the `Number.` versions.
+
+A helper that turns a text into a number - or into a fallback, when it is empty or
+not a number:
+
+```js run
 function toNumber(text, fallback = null) {
     const s = String(text ?? "").trim();
     if (s === "") return fallback;              // do not let "" become 0
@@ -818,9 +837,6 @@ function toNumber(text, fallback = null) {
 }
 console.log(toNumber("31"), toNumber(""), toNumber("n/a"), toNumber(" 7 "), toNumber(0));   // 31 null null 7 0
 ```
-
-The global `isNaN` converts its argument first (`isNaN("abc")` is `true`);
-`Number.isNaN` does not. Prefer the `Number.` versions.
 
 ::: warning Ids are strings
 Treat ids, serials and long codes as **strings** - even when they contain only
@@ -841,15 +857,18 @@ console.log(Math.round(percent * 10) / 10);   // 89.9 - a number
 
 console.log((1.005).toFixed(2));              // 1.00 - not 1.01! (1.005 is stored as 1.00499...)
 console.log(Math.round(2.5), Math.round(-2.5));   // 3 -2 - .5 rounds up, towards +Infinity
-
-// for people: thousands separators, by locale
-console.log((68096).toLocaleString("en-US"));                        // 68,096
-console.log(new Intl.NumberFormat("de-DE").format(1234567.891));     // 1.234.567,891
-console.log(new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 }).format(0.899));   // 89.9%
 ```
 
 `toFixed` returns a **string** - fine for an alert text, wrong for further
 calculation.
+
+For people: thousands separators, by locale.
+
+```js run
+console.log((68096).toLocaleString("en-US"));                        // 68,096
+console.log(new Intl.NumberFormat("de-DE").format(1234567.891));     // 1.234.567,891
+console.log(new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 }).format(0.899));   // 89.9%
+```
 
 ### `Math`
 
@@ -875,14 +894,20 @@ them directly, without `new`:
 const temps = ["31", "34", "37", "29"].map(Number);
 console.log(Math.max(...temps), Math.min(...temps));    // 37 29 - spread (lecture 6)
 console.log(Math.max(...[]));                           // -Infinity - an empty list!
+```
 
-// a whole random number from min to max (both included)
+A whole random number from `min` to `max` (both included):
+
+```js run
 function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 console.log(randomInt(1, 6));                           // 1 to 6, like a dice
+```
 
-// GiB -> TiB, rounded to 2 decimals
+GiB to TiB, rounded to 2 decimals:
+
+```js run
 const gib = 68096;
 console.log(Math.round(gib / 1024 * 100) / 100, "TiB");    // 66.5 TiB
 ```
@@ -1049,13 +1074,17 @@ const ms = reported - installed;
 console.log(ms);                                         // milliseconds
 console.log(Math.floor(ms / 86_400_000), "days");        // 326 days (1000 * 60 * 60 * 24 ms in a day)
 
-// equal moments: compare the numbers - two Date objects are never === (lecture 6)
-const a = new Date("2026-01-01"), b = new Date("2026-01-01");
-console.log(a === b, a.getTime() === b.getTime());       // false true
-
 // add 30 days
 const due = new Date(installed.getTime() + 30 * 86_400_000);
 console.log(due.toISOString().slice(0, 10));             // 2025-12-20
+```
+
+Equal moments: compare the numbers - two `Date` objects are never `===`
+(lecture 6).
+
+```js run
+const a = new Date("2026-01-01"), b = new Date("2026-01-01");
+console.log(a === b, a.getTime() === b.getTime());       // false true
 ```
 
 ## 11. Reading existing rules

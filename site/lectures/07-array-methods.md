@@ -348,12 +348,15 @@ console.log(enclosures.map(enc => enc.id));
 // a text from every record
 console.log(enclosures.map(enc => `${enc.id}: ${enc.state}`).join(", "));
 
-// lecture 4 promised it: the parts of a version as numbers
-console.log("4.2.1.7".split(".").map(Number));      // [ 4, 2, 1, 7 ]
-
 // a new object from every record - the round brackets are needed (lecture 5)
 const short = enclosures.map(enc => ({ id: enc.id, ok: enc.state === "normal" }));
 console.log(short[2]);              // { id: 'ENC-03', ok: false }
+```
+
+Lecture 4 promised it: the parts of a version as numbers.
+
+```js run
+console.log("4.2.1.7".split(".").map(Number));      // [ 4, 2, 1, 7 ]
 ```
 
 A dictionary has no `map`, but `Object.entries` turns it into an array of
@@ -426,8 +429,11 @@ console.log(hdd.map(enc => enc.id));            // [ 'ENC-03', 'ENC-04' ]
 
 // COUNT: the length of the filtered array
 console.log(enclosures.filter(enc => enc.firmware === "2.14").length);   // 2
+```
 
-// the failed modules of a dictionary: entries -> filter -> map
+The failed modules of a dictionary: `Object.entries`, then `filter`, then `map`.
+
+```js run
 const failed = Object.entries(doc.inventory.modules)
     .filter(([, m]) => m.status !== "OK")
     .map(([key]) => key);
@@ -475,8 +481,11 @@ console.log(input.find(x => x > 3));        // 4
 console.log(input.findIndex(x => x > 3));   // 3
 console.log(input.find(x => x > 10));       // undefined
 console.log(input.findIndex(x => x > 10));  // -1
+```
 
-// the first city with more than 500,000 people
+The first city with more than 500,000 people:
+
+```js run
 const cities = [
     { name: "Sofia", population: 1_236_000 },
     { name: "Plovdiv", population: 343_424 },
@@ -651,8 +660,11 @@ console.log(totalGiB);              // 17920
 // a maximum: keep the bigger one
 const biggest = records.reduce((best, r) => (Number(r.value) > Number(best.value) ? r : best));
 console.log(biggest.item);          // POOL-002
+```
 
-// a count per value, into an object (more in section 9)
+A count per value, into an object (more in section 9):
+
+```js run
 const states = doc.inventory.enclosures.reduce((counts, enc) => {
     counts[enc.state] = (counts[enc.state] ?? 0) + 1;
     return counts;
@@ -908,7 +920,9 @@ const filterWordsStartingWithLetter = (sentence, letter) =>
     sentence.split(" ").filter(word => word.startsWith(letter));
 console.log(filterWordsStartingWithLetter(quote, "t"));
 // [ 'that', 'trying', 'to', 'to', 'the' ]
+```
 
+```js run
 // TASK 2: the sum of the squares of the even numbers
 const sumOfSquaredEvens = arr =>
     arr.filter(x => x % 2 === 0).map(x => x * x).reduce((sum, x) => sum + x, 0);
@@ -927,8 +941,12 @@ MDN: [Array.prototype.flat()](https://developer.mozilla.org/en-US/docs/Web/JavaS
 ```js run
 console.log([[1, 2], [3, [4]]].flat());             // [ 1, 2, 3, [ 4 ] ] - one level
 console.log([[1, 2], [3, [4]]].flat(Infinity));     // [ 1, 2, 3, 4 ] - all levels
+```
 
-// packed values: every record holds a list "a;b"
+Packed values: every record holds a list `"a;b"`. `map` gives an array of
+arrays, `flatMap` gives one array:
+
+```js run
 const consoles = [
     { item: "SYS", value: "CON-01;CON-02" },
     { item: "BAK", value: "CON-03" },
@@ -1195,12 +1213,15 @@ console.log(states.has("ENC-01"));      // true
 console.log(states.size);               // 2
 states.delete("ENC-01");
 console.log(states);                    // Map(1) { 'ENC-03' => 'degraded' }
+```
 
-// from [key, value] pairs - for example from map()
+On the report: a `Map` built from `[key, value]` pairs - for example from `map()`.
+A `for...of` walks the pairs in the order they were added:
+
+```js run
 const byId = new Map(doc.inventory.enclosures.map(enc => [enc.id, enc]));
 console.log(byId.get("ENC-02").firmware);       // 2.10
 
-// walk it: the pairs, in the order they were added
 for (const [id, enc] of byId) console.log(id, enc.state);
 ```
 
