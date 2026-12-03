@@ -110,8 +110,8 @@ msgstr "`groupBy` е helper функция за вашата **курсова б
 
 #. paragraph
 #: site/lectures/07-array-methods.md:107
-msgid "In [section 11](#_11-reading-existing-rules) you run this rule, and read an older rule that does the same work - with two hidden bugs."
-msgstr "В [раздел 11](#_11-reading-existing-rules) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа - с два скрити бъга."
+msgid "In [section 11](#_11-reading-existing-rules-optional) you run this rule, and read an older rule that does the same work - with two hidden bugs."
+msgstr "В [раздел 11](#_11-reading-existing-rules-optional) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа - с два скрити бъга."
 
 #. paragraph
 #: site/lectures/07-array-methods.md:110
@@ -510,8 +510,8 @@ msgstr "`includes` (лекция 4) сравнява с `===` - за **точн�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:557
-msgid "Finding a value in the record list"
-msgstr "Търсене на стойност в списъка от записи"
+msgid "Finding a value in the record list (optional)"
+msgstr "Търсене на стойност в списъка от записи (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:559
@@ -690,8 +690,8 @@ msgstr "За версии `compareVersions` от лекция 5 **е** функ�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:757
-msgid "Sorting records"
-msgstr "Сортиране на записи"
+msgid "Sorting records (optional)"
+msgstr "Сортиране на записи (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:759
@@ -760,8 +760,8 @@ msgstr "`reverse` обръща array-я на място; `toReversed` (ES2023) �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:863
-msgid "The boolean compare function - a bug in older code"
-msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код"
+msgid "The boolean compare function - a bug in older code (optional)"
+msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:874
@@ -835,8 +835,8 @@ msgstr "`flatMap` може и да **махне** елемент: върнете
 
 #. heading 3
 #: site/lectures/07-array-methods.md:960
-msgid "When a loop is clearer"
-msgstr "Кога loop е по-ясен"
+msgid "When a loop is clearer (optional)"
+msgstr "Кога loop е по-ясен (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:962
@@ -1105,8 +1105,8 @@ msgstr "`Set` и `Map` са ES2015 - има ги навсякъде. ES2025 до
 
 #. heading 2
 #: site/lectures/07-array-methods.md:1279
-msgid "11. Reading existing rules"
-msgstr "11. Четене на съществуващи правила"
+msgid "11. Reading existing rules (optional)"
+msgstr "11. Четене на съществуващи правила (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1281
@@ -1487,6 +1487,24 @@ msgstr "Упражнения: [JavaScript array exercises](https://www.w3resourc
 #: site/lectures/07-array-methods.md:1598
 msgid "**Next session:** strings, regular expressions, dates and numbers - clean the version formats of your products, read the patterns in existing rules, and turn the many date formats of the reports into dates you can compare."
 msgstr "**Следващото занятие:** strings, regular expressions, дати и числа - изчистване на форматите на версиите на вашите продукти, четене на шаблоните в съществуващи правила и превръщане на многото формати на дати в отчетите в дати, които можете да сравнявате."
+
+#~ msgid "In [section 11](#_11-reading-existing-rules) you run this rule, and read an older rule that does the same work - with two hidden bugs."
+#~ msgstr "В [раздел 11](#_11-reading-existing-rules) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа - с два скрити бъга."
+
+#~ msgid "Finding a value in the record list"
+#~ msgstr "Търсене на стойност в списъка от записи"
+
+#~ msgid "Sorting records"
+#~ msgstr "Сортиране на записи"
+
+#~ msgid "The boolean compare function - a bug in older code"
+#~ msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код"
+
+#~ msgid "When a loop is clearer"
+#~ msgstr "Кога loop е по-ясен"
+
+#~ msgid "11. Reading existing rules"
+#~ msgstr "11. Четене на съществуващи правила"
 
 #~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
 #~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"

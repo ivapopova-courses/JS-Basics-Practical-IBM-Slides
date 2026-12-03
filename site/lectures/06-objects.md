@@ -82,7 +82,7 @@ function rule(doc) {          // the engine calls rule(doc) - keep this line
   the next sessions.
 - The example JSON document now has two new parts: `doc.inventory.modules` (a dictionary
   with keys like `"12_4.20"`) and `doc.inventory.labels` (keys with spaces). In
-  [section 13](#_13-reading-existing-rules) you run this rule, and read an older
+  [section 13](#_13-reading-existing-rules-optional) you run this rule, and read an older
   rule that does the same work.
 
 Everything in a report is an object: the report itself, every level of it, every
@@ -284,7 +284,7 @@ console.log(details);
 
 It works, but `{ ... }` is shorter and shows the whole object at once. Do not
 mix it up with `new Developer(...)` - that creates an object of a **class**
-([section 11](#_11-many-objects-of-one-kind)).
+([section 11](#_11-many-objects-of-one-kind-optional)).
 
 ## 3. Reading and writing properties
 
@@ -509,9 +509,7 @@ and `""` - values that can be real data.
 MDN: [Optional chaining (?.)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
 
 `a?.b` means: "if `a` is `undefined` or `null`, stop here and give `undefined`;
-otherwise read `a.b`". In the directions: "if there is no building B, stop and
-say *not found* - do not fall". It works with brackets and calls too: `a?.[key]`,
-`f?.()`.
+otherwise read `a.b`".
 
 ```js run
 const bob = { name: "Bob" };
@@ -1181,7 +1179,7 @@ for (const enc of doc.inventory.enclosures) console.log(describeEnclosure(enc));
 
 (Destructuring in parameters is also very common in React components.)
 
-## 10. Methods and `this`
+## 10. Methods and `this` (optional)
 
 MDN: [Method definitions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions)
 
@@ -1299,7 +1297,7 @@ console.log(versions.below("2.10", "2.14"), versions.compare("4.10", "4.2"));  /
 
 In session 9 the same idea becomes a **module** - a file that exports its helpers.
 
-## 11. Many objects of one kind
+## 11. Many objects of one kind (optional)
 
 Real programs often need many objects with the **same structure** - the same keys
 and methods, different values.
@@ -1472,7 +1470,7 @@ console.log(details(doc.inventory.enclosures[2]));
 Spreading `{}` adds nothing. This keeps the object in one expression - but an `if`
 is easier to read; choose the one your team reads more easily.
 
-## 13. Reading existing rules
+## 13. Reading existing rules (optional)
 
 First, run the rule from the start of the lecture:
 
@@ -1630,7 +1628,7 @@ print `OK` or `FAIL`.
 | 2 | `task2-get.js` | **The course project starts:** `get(obj, path, fallback)` with a string or an array path, and all the edge cases |
 | 3 | `task3-dictionaries.js` | The dictionaries of `report-dictionary.json`: keys, values, information in the keys, counting and grouping |
 | 4 | `task4-shapes.js` | The flattened export `report-export.json`: read single values, rebuild records from parallel arrays, compare with the nested document |
-| 5 | `task5-objects-classic.js` | Classic tasks: a factory, `swap` with destructuring, `createPerson` with shorthand and a method, `combineArrays` with spread, the youngest person |
+| 5 | `task5-objects-classic.js` | Classic tasks: a factory, `swap` with destructuring, `createPerson` with shorthand and a method, `combineArrays` with spread, the youngest person. Parts 1, 3 and 7 need methods: read sections 10 and 11 (optional) first |
 
 ## Summary
 

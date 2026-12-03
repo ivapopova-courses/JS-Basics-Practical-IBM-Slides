@@ -105,8 +105,8 @@ msgstr "Дългият път за `\"Device\"` иска `?.` след всек�
 
 #. paragraph
 #: site/lectures/06-objects.md:83
-msgid "The example JSON document now has two new parts: `doc.inventory.modules` (a dictionary with keys like `\"12_4.20\"`) and `doc.inventory.labels` (keys with spaces). In [section 13](#_13-reading-existing-rules) you run this rule, and read an older rule that does the same work."
-msgstr "Примерният JSON документ вече има две нови части: `doc.inventory.modules` (dictionary с ключове като `\"12_4.20\"`) и `doc.inventory.labels` (ключове с интервали). В [раздел 13](#_13-reading-existing-rules) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа."
+msgid "The example JSON document now has two new parts: `doc.inventory.modules` (a dictionary with keys like `\"12_4.20\"`) and `doc.inventory.labels` (keys with spaces). In [section 13](#_13-reading-existing-rules-optional) you run this rule, and read an older rule that does the same work."
+msgstr "Примерният JSON документ вече има две нови части: `doc.inventory.modules` (dictionary с ключове като `\"12_4.20\"`) и `doc.inventory.labels` (ключове с интервали). В [раздел 13](#_13-reading-existing-rules-optional) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа."
 
 #. paragraph
 #: site/lectures/06-objects.md:88
@@ -330,8 +330,8 @@ msgstr "По-старият код създава празен обект с г�
 
 #. paragraph
 #: site/lectures/06-objects.md:285
-msgid "It works, but `{ ... }` is shorter and shows the whole object at once. Do not mix it up with `new Developer(...)` - that creates an object of a **class** ([section 11](#_11-many-objects-of-one-kind))."
-msgstr "Работи, но `{ ... }` е по-кратко и показва целия обект наведнъж. Не го бъркайте с `new Developer(...)` - това създава обект от **клас** ([раздел 11](#_11-many-objects-of-one-kind))."
+msgid "It works, but `{ ... }` is shorter and shows the whole object at once. Do not mix it up with `new Developer(...)` - that creates an object of a **class** ([section 11](#_11-many-objects-of-one-kind-optional))."
+msgstr "Работи, но `{ ... }` е по-кратко и показва целия обект наведнъж. Не го бъркайте с `new Developer(...)` - това създава обект от **клас** ([раздел 11](#_11-many-objects-of-one-kind-optional))."
 
 #. heading 2
 #: site/lectures/06-objects.md:289
@@ -1155,8 +1155,8 @@ msgstr "(Destructuring в параметрите е много често и в 
 
 #. heading 2
 #: site/lectures/06-objects.md:1184
-msgid "10. Methods and `this`"
-msgstr "10. Методи и `this`"
+msgid "10. Methods and `this` (optional)"
+msgstr "10. Методи и `this` (optional)"
 
 #. paragraph
 #: site/lectures/06-objects.md:1186
@@ -1230,8 +1230,8 @@ msgstr "В занятие 9 същата идея става **модул** - ф
 
 #. heading 2
 #: site/lectures/06-objects.md:1302
-msgid "11. Many objects of one kind"
-msgstr "11. Много обекти от един вид"
+msgid "11. Many objects of one kind (optional)"
+msgstr "11. Много обекти от един вид (optional)"
 
 #. paragraph
 #: site/lectures/06-objects.md:1304
@@ -1355,8 +1355,8 @@ msgstr "Spread на `{}` не добавя нищо. Така обектът о�
 
 #. heading 2
 #: site/lectures/06-objects.md:1475
-msgid "13. Reading existing rules"
-msgstr "13. Четене на съществуващи правила"
+msgid "13. Reading existing rules (optional)"
+msgstr "13. Четене на съществуващи правила (optional)"
 
 #. paragraph
 #: site/lectures/06-objects.md:1477
@@ -1485,8 +1485,8 @@ msgstr "Сплесканият експорт `report-export.json`: четене
 
 #. table cell
 #: site/lectures/06-objects.md:1633
-msgid "Classic tasks: a factory, `swap` with destructuring, `createPerson` with shorthand and a method, `combineArrays` with spread, the youngest person"
-msgstr "Класически задачи: factory, `swap` с destructuring, `createPerson` със съкратени properties и метод, `combineArrays` със spread, най-младият човек"
+msgid "Classic tasks: a factory, `swap` with destructuring, `createPerson` with shorthand and a method, `combineArrays` with spread, the youngest person. Parts 1, 3 and 7 need methods: read sections 10 and 11 (optional) first"
+msgstr "Класически задачи: factory, `swap` с destructuring, `createPerson` със съкратени properties и метод, `combineArrays` със spread, най-младият човек. Части 1, 3 и 7 изискват методи: първо прочетете раздели 10 и 11 (optional)"
 
 #. heading 2
 #: site/lectures/06-objects.md:1635
@@ -1692,6 +1692,24 @@ msgstr "Видео: [Modern JavaScript Tutorial #5 - Objects](https://www.youtub
 #: site/lectures/06-objects.md:1687
 msgid "**Next session:** array methods - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - and grouping thousands of records into a dictionary once, instead of searching them again and again. The course project starts for real: choose the product, the sample documents and the first helpers."
 msgstr "**Следващото занятие:** методи на arrays - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - и групиране на хиляди записи в dictionary веднъж, вместо да ги търсите отново и отново. Курсовият проект започва истински: изберете продукта, примерните документи и първите helper функции."
+
+#~ msgid "The example JSON document now has two new parts: `doc.inventory.modules` (a dictionary with keys like `\"12_4.20\"`) and `doc.inventory.labels` (keys with spaces). In [section 13](#_13-reading-existing-rules) you run this rule, and read an older rule that does the same work."
+#~ msgstr "Примерният JSON документ вече има две нови части: `doc.inventory.modules` (dictionary с ключове като `\"12_4.20\"`) и `doc.inventory.labels` (ключове с интервали). В [раздел 13](#_13-reading-existing-rules) ще изпълните това правило и ще прочетете по-старо правило, което върши същата работа."
+
+#~ msgid "It works, but `{ ... }` is shorter and shows the whole object at once. Do not mix it up with `new Developer(...)` - that creates an object of a **class** ([section 11](#_11-many-objects-of-one-kind))."
+#~ msgstr "Работи, но `{ ... }` е по-кратко и показва целия обект наведнъж. Не го бъркайте с `new Developer(...)` - това създава обект от **клас** ([раздел 11](#_11-many-objects-of-one-kind))."
+
+#~ msgid "10. Methods and `this`"
+#~ msgstr "10. Методи и `this`"
+
+#~ msgid "11. Many objects of one kind"
+#~ msgstr "11. Много обекти от един вид"
+
+#~ msgid "13. Reading existing rules"
+#~ msgstr "13. Четене на съществуващи правила"
+
+#~ msgid "Classic tasks: a factory, `swap` with destructuring, `createPerson` with shorthand and a method, `combineArrays` with spread, the youngest person"
+#~ msgstr "Класически задачи: factory, `swap` с destructuring, `createPerson` със съкратени properties и метод, `combineArrays` със spread, най-младият човек"
 
 #~ msgid "`get` is the first helper of the **course project**: the practice task 2 makes it robust, and your library grows from it in the next sessions."
 #~ msgstr "`get` е първата helper функция на **курсовия проект**: задача 2 за упражнение я прави надеждна, а библиотеката ви расте от нея през следващите занятия."

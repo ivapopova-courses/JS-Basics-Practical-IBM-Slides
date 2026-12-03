@@ -104,7 +104,7 @@ function rule(doc) {          // the engine calls rule(doc) - keep this line
   inside the methods.
 - `groupBy` is a helper for your **course library**; the modern built-in
   `Object.groupBy` does the same ([section 9](#_9-grouping-records)).
-- In [section 11](#_11-reading-existing-rules) you run this rule, and read an older
+- In [section 11](#_11-reading-existing-rules-optional) you run this rule, and read an older
   rule that does the same work - with two hidden bugs.
 
 Lectures 4 and 5 built the parts: loops over arrays, and functions that take a
@@ -554,7 +554,7 @@ console.log(features.some(f => f.startsWith("encr")));         // a condition
 console.log(features.some(f => f.toLowerCase() === "DEDUP".toLowerCase()));   // case-insensitive
 ```
 
-### Finding a value in the record list
+### Finding a value in the record list (optional)
 
 The key / value records of lecture 4, with `find`:
 
@@ -754,7 +754,7 @@ console.log([...levels].sort(compareVersions));                       // [ '2.9'
 console.log([...levels].sort((a, b) => compareVersions(b, a)));       // highest first
 ```
 
-### Sorting records
+### Sorting records (optional)
 
 Records are sorted by one of their keys. For example, the cities by population,
 highest first:
@@ -860,7 +860,7 @@ console.log(byState.map(e => e.id).join(" "));          // ENC-03 ENC-01 ENC-02 
 `reverse` reverses the array in place; `toReversed` (ES2023) returns a reversed
 copy.
 
-### The boolean compare function - a bug in older code
+### The boolean compare function - a bug in older code (optional)
 
 ```js run
 const levels = ["2.14", "2.10", "2.12"];
@@ -957,7 +957,7 @@ console.log(consoles.flatMap(r => r.value.split(";")));  // [ 'CON-01', 'CON-02'
 
 `flatMap` can also **drop** an element: return `[]` for it.
 
-### When a loop is clearer
+### When a loop is clearer (optional)
 
 Methods are short and clear for **one** question at a time. A `for...of` loop is
 often better when:
@@ -1276,7 +1276,7 @@ faster.
 (`union`, `intersection`, `difference`, ...) - check that your rule engine supports
 them before you use them.
 
-## 11. Reading existing rules
+## 11. Reading existing rules (optional)
 
 First, run the rule from the start of the lecture:
 
