@@ -28,7 +28,7 @@ The dates may change: the [Calendar](/calendar) always shows the current ones.
 | 4 | Fri 23.10 | [Arrays and lists of records](/lectures/04-arrays-and-records) |
 | 5 | Fri 30.10 | [Functions, and reading older code](/lectures/05-functions) |
 | 6 | Fri 27.11 | [Objects: deep paths, dictionaries, different data shapes](/lectures/06-objects) |
-| 7 | Fri 04.12 | [Array methods: transforming, grouping and indexing data](/lectures/07-array-methods); project kickoff |
+| 7 | Fri 04.12 | [Array methods: selecting records and simple lookups](/lectures/07-array-methods) |
 | 8 | Fri 11.12 | [Strings, regular expressions, dates and numbers](/lectures/08-strings-regex-dates) |
 | 9 | Fri 18.12 | [JSON, Node.js, modules and errors; running rules locally](/lectures/09-json-node-modules-errors) |
 | 10 | <span style="color: var(--vp-c-danger-1)">Fri 25.12</span> | [Tests, JSDoc types and code quality; Git workflow; project review](/lectures/10-tests-types-git) |
@@ -98,20 +98,15 @@ The dates may change: the [Calendar](/calendar) always shows the current ones.
 - **Practice:** `get(doc, path, fallback)` with the path as a string **or** an
   array; the details object for `emit`, with its columns in a fixed order.
 
-### 7. Array methods: transforming, grouping and indexing data
+### 7. Array methods: selecting records and simple lookups
 
-- `forEach`, `map`, `filter`, `find` / `findIndex` / `findLast`, `some`, `every`,
-  `reduce`; `flat` and `flatMap`.
-- Sorting: `sort` with a compare function, `toSorted`; numbers, strings, versions,
-  several keys.
-- Chaining methods; when a plain loop is clearer; `console.table` for records.
-- Turning a list of records into a nested object (group by resource, then by
-  keyword); building an index once instead of searching thousands of records again
-  and again (`Object.groupBy`, `Map`); unique values with `Set`.
-- Reading the older forms: `function (x) { ... }` callbacks, `forEach` with `push`.
-- **Project kickoff:** choose the product and the sample documents, set up the
-  repository, start `library.js` with the first helpers.
-- **Practice:** outdated elements; group records; sort devices by firmware level.
+- Callbacks: a named function, an arrow function, and the older `function (x)` form.
+- `map` and `filter`: values and matching records; short chains ending with `join`.
+- `find`, `some`, `every`: missing matches and empty arrays.
+- A simple object index for repeated lookups, if reached in class.
+- **Practice:** small helpers and alert text. Index homework only after the index lesson.
+- **Optional reference:** `forEach`, `reduce`, sorting, grouping, `Map`, `Set`,
+  `flat` and `flatMap`. The project kickoff is later; no repository setup now.
 
 ### 8. Strings, regular expressions, dates and numbers
 

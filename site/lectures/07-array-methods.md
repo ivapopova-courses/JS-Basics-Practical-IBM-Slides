@@ -2,7 +2,7 @@
 title: 7. Array methods
 ---
 
-# 7. Array methods: transforming, grouping and indexing data
+# 7. Array methods: selecting records and simple lookups
 
 <div class="lecture-meta">
   <span>Session 7</span><span>practice: <code>07-array-methods/</code> in the homework repository</span>
@@ -11,198 +11,93 @@ title: 7. Array methods
 
 **Today you will learn to:**
 
-- replace the loops of lecture 4 with array methods: `forEach`, `map`, `filter`,
-  `find`, `findIndex`, `some`, `every` and `reduce`;
-- write the callbacks of these methods - with the element, the index and the
-  array as arguments;
-- sort numbers, strings, versions and records with `sort` and `toSorted` - also by
-  several keys - without changing the report;
-- chain methods (`filter(...).map(...).join(...)`), flatten lists with `flat` and
-  `flatMap`, and decide when a plain loop is clearer;
-- group a long list of records into a nested object, the way your library helpers
-  do;
-- build an **index** once (an object or a `Map`) instead of searching thousands of
-  records again and again, and find unique values with a `Set`;
-- print records as a table with `console.table`;
-- read the older callbacks of existing rules: `function (x) { return ...; }`,
-  `forEach` with `push`;
+- write a callback that answers one question about one record;
+- select records with `filter` and produce values with `map`;
+- find one record with `find`, or answer yes/no questions with `some` and `every`;
+- build alert text with `filter`, `map` and `join`, without changing the report;
+- build a simple object index for repeated lookups, if we reach it in class.
 
-::: tip Sections marked (advanced) or (optional)
-This lecture has more than fits into one session. Sections marked **(advanced)**
-go deeper, and sections marked **(optional)** add one more example of a topic you
-already know. In class we may skip them - read them at home. The homework does not
-need them.
+::: tip Your route through this page
+Start with sections **1, 3, 4 and 5**, then **8: Chains** and the first example of
+**10: An index**. The short older-code example is in section 1. The other
+sections are optional reference material, not extra homework. If we defer the
+index, its task waits too. The course project starts later.
 :::
 
-Where this fits in the sample check rule - today's rule answers several questions
-about the enclosures, each with **one method**. The number in each comment is the
-section of this lecture:
+Where this fits in the sample check rule - select the records, then describe them.
+Return to this example after sections 3, 4 and 8:
 
 ```js
-const MODELS = ["XR-210", "XR-220"];
-const MIN_FIRMWARE = "2.14";
-
-// lecture 5: compare two versions part by part (3. map)
-function compareVersions(a, b) {
-    const pa = String(a ?? "").split(".").map(x => parseInt(x, 10) || 0);
-    const pb = String(b ?? "").split(".").map(x => parseInt(x, 10) || 0);
-    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-        const x = pa[i] ?? 0, y = pb[i] ?? 0;
-        if (x !== y) return x < y ? -1 : 1;
-    }
-    return 0;
-}
-
-// 9. a helper for the course library: group a list by a key
-function groupBy(list, keyOf) {
-    const groups = {};
-    for (const item of list) {
-        const key = keyOf(item);
-        if (!groups[key]) groups[key] = [];
-        groups[key].push(item);
-    }
-    return groups;
-}
-
-function rule(doc) {          // the engine calls rule(doc) - keep this line
-    if (!MODELS.includes(doc.overview?.model)) return;
+function rule(doc) {
     const enclosures = doc.inventory?.enclosures ?? [];
-
-    // 4. filter: the outdated enclosures; 5. some: is any of them not normal?
-    const outdated = enclosures.filter(enc => compareVersions(enc.firmware, MIN_FIRMWARE) < 0);
-    const anyNotNormal = enclosures.some(enc => enc.state !== "normal");
-    if (outdated.length === 0 && !anyNotNormal) return;
-
-    // 3. map + 6. reduce: the lowest firmware of all enclosures
-    const lowest = enclosures
-        .map(enc => enc.firmware)
-        .reduce((low, fw) => (compareVersions(fw, low) < 0 ? fw : low));
-
-    // 7. sort a copy, lowest firmware first; 8. a chain: sort -> map
-    const lines = [...outdated]
-        .sort((a, b) => compareVersions(a.firmware, b.firmware) || a.id.localeCompare(b.id))
-        .map(enc => `${enc.id} (${enc.firmware})`);
-
-    // 9. group by type, then one text per group
-    const byType = groupBy(enclosures, enc => enc.type);
-    const types = Object.entries(byType).map(([type, list]) => `${type}: ${list.length}`);
-
-    emit(doc.status.device_alias, {
-        "Model": doc.overview.model,
-        "Enclosures": types.join(", "),
-        "Lowest firmware": lowest,
-        "Outdated": lines.join("; "),
-        "Not normal": enclosures.filter(enc => enc.state !== "normal").map(enc => enc.id).join(", ")
-    });
+    const problems = enclosures.filter(enc => enc.state !== "normal"); // 4
+    const lines = problems.map(enc => `${enc.id}: ${enc.state}`);      // 3
+    if (lines.length === 0) return;
+    emit(doc.status.device_alias, { "Problems": lines.join("; ") });   // 8
 }
 ```
 
-- Every question - "which ones?", "is there any?", "what is the lowest?", "in which
-  order?", "how many of each kind?" - is one line. The loops are still there, but
-  inside the methods.
-- `groupBy` is a helper for your **course library**; the modern built-in
-  `Object.groupBy` does the same ([section 9](#_9-grouping-records)).
-- In [section 11](#_11-reading-existing-rules-optional) you run this rule, and read an older
-  rule that does the same work - with two hidden bugs.
-
-Lectures 4 and 5 built the parts: loops over arrays, and functions that take a
-function (callbacks). Today the two meet: arrays have methods that run your
-callback for every element.
+This example assumes that `enclosures`, when present, is an array of records.
+A loop is still a good choice when it makes the steps easier to understand.
 
 ## 1. From loops to methods
 
-Lecture 4 asked three questions of a list of records - find, count, collect - with
-three loops. Lecture 5 wrote helpers that take a callback: `customFilter`,
-`customMap`, `countIf`. Arrays have such helpers **built in**:
+MDN: [Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods)
+
+The method walks the array. Your callback receives one element and returns one
+answer. First, trace a named function, then the equivalent arrow function:
+
+```js run
+function double(number) {
+    return number * 2;
+}
+const numbers = [2, 4, 6];
+console.log(numbers.map(double));             // [4, 8, 12]
+console.log(numbers.map(number => number * 2)); // [4, 8, 12]
+```
+
+`map` calls `double(2)`, `double(4)`, then `double(6)`, and collects the returned
+values. Pass `double`, not `double()`: the method supplies each argument.
+
+| Question | Method | Result |
+|---|---|---|
+| One value from each element? | `map` | A new array |
+| Which elements match? | `filter` | A new array of matching elements |
+| Which is the first match? | `find` | One element, or `undefined` |
+| Does any element match? | `some` | A boolean |
+| Does every element match? | `every` | A boolean |
+
+### Reading existing callbacks
+
+Older rules use `function (enc) { ... }`. It is the same callback written in
+another form. Read the parameter and the returned value in both versions:
 
 ```js run
 const enclosures = doc.inventory.enclosures;
-
-// lecture 4: a loop that collects
-const notNormal = [];
-for (const enc of enclosures) {
-    if (enc.state !== "normal") notNormal.push(enc.id);
-}
-console.log(notNormal);                     // [ 'ENC-03' ]
-
-// today: two methods with callbacks
-const notNormal2 = enclosures
-    .filter(enc => enc.state !== "normal")  // keep the records that pass
-    .map(enc => enc.id);                    // one value from each
-console.log(notNormal2);                    // [ 'ENC-03' ]
+const ids = enclosures.map(enc => enc.id);
+var olderIds = enclosures.map(function (enc) { return enc.id; });
+console.log(ids, olderIds);
 ```
 
-The method walks the array; your callback answers **one question about one
-element**. You say *what* you want, not *how* to walk.
+These methods also pass the index and the array after the element; most callbacks
+need only the element. `reduce` and `sort` have different callback arguments;
+they are optional reference topics below.
 
-| Method | The callback answers | Returns | Changes the array? |
-|---|---|---|---|
-| `forEach` | (does something with the element) | `undefined` | no |
-| `map` | "what is the new value for this element?" | a new array, same length | no |
-| `filter` | "keep this element?" (`true` / `false`) | a new array with the elements that pass | no |
-| `find` / `findIndex` | "is this the one?" | the first match / its index (`undefined` / `-1`) | no |
-| `some` / `every` | "does this element pass?" | `true` / `false` | no |
-| `reduce` | "what is the result so far, with this element?" | one value | no |
-| `sort` | "which of these two comes first?" (a number) | the **same** array, sorted | **yes** |
-
-All of them are old enough for any rule engine (ES5, 2009; `find` and `findIndex`
-ES2015) - except a few newer ones, marked in the sections below.
-
-::: info Animations
-**Functions are values:** [4. Callbacks](../animations/functionsAsValues.html#4){target="_blank"};
+::: info Animation
 **Functions and data:** [5. A callback, call by call](../animations/functionsAndData.html#5){target="_blank"}
 :::
 
-### The arguments of the callback
-
-The method calls your callback with **three** arguments: the element, its index and
-the whole array. Most callbacks need only the first one - a function may ignore
-the rest (lecture 5):
-
-```js run
-const input = ["a", "b", "c"];
-input.map((e, i, arr) => {
-    console.log(e, i, arr);
-});
-// a 0 [ 'a', 'b', 'c' ]
-// b 1 [ 'a', 'b', 'c' ]
-// c 2 [ 'a', 'b', 'c' ]
-```
-
-The callback is written as an arrow function or as a classic function expression -
-both work the same here. Older rules use the classic form:
-
-```js run
-const levels = ["4.2.1.7", "4.1.9.3"];
-
-const majors1 = levels.map(function (v) { return v.split(".")[0]; });   // older style
-const majors2 = levels.map(v => v.split(".")[0]);                       // arrow function
-
-console.log(majors1, majors2);      // [ '4', '4' ] [ '4', '4' ]
-```
-
-### Look at the data first: `console.table`
+### Look at the data first: `console.table` (optional)
 
 MDN: [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)
 
-Before you write a method chain, look at the records. `console.table` prints a list
-of objects as a table - one row per record, one column per key:
+Use a table to inspect the records before writing a condition:
 
 ```js run
-console.table(doc.inventory.enclosures);
-
-// only some columns
 console.table(doc.inventory.enclosures, ["id", "state"]);
 ```
 
-It works in Node.js and in the browser console too. A dictionary (an object of
-objects, lecture 6) prints with its keys as the row names:
-
-```js run
-console.table(doc.inventory.modules);
-```
-
-## 2. `forEach` - do something with every element
+## 2. `forEach` - do something with every element (optional) {#_2-foreach-do-something-with-every-element}
 
 MDN: [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)
 
@@ -291,28 +186,40 @@ console.log(users);
 ```
 
 This changes the original objects - for the objects of `doc` that is exactly what
-a rule must **not** do (lectures 5 and 6). `map` (next section) builds new objects
-instead and leaves the input as it was.
+a rule must **not** do (lectures 5 and 6). `map` can build new objects when its callback returns a new object literal
+(section 3). Merely using `map` does not prevent mutation.
 
 ## 3. `map` - a new array, one result per element
 
 MDN: [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
 
-`map` calls the callback for every element and puts what the callback **returns**
-into a new array. The new array has the **same length**; the original does not
-change.
-
-```text
-newArray = array.map(element => newValue);
-```
+`map` puts what the callback **returns** into a new array of the same length:
 
 ```js run
-const input = ["a", "b", "c", "d"];
-const output = input.map(e => e.toUpperCase());
+const words = ["red", "blue"];
+console.log(words.map(word => word.toUpperCase())); // ["RED", "BLUE"]
 
-console.log(`input: ${input}`);     // input: a,b,c,d
-console.log(`output: ${output}`);   // output: A,B,C,D
+const enclosures = doc.inventory.enclosures;
+console.log(enclosures.map(enc => enc.id));
+console.log(enclosures.map(enc => `${enc.id}: ${enc.state}`));
 ```
+
+With a body in braces, write `return`: `enc => { return enc.id; }`.
+`enc => { enc.id; }` returns `undefined` for each element.
+
+A new array does not automatically mean new objects. The callback must avoid
+changing the input record. To return a changed record, create a new object:
+
+```js run
+const records = [{ id: "ENC-01", state: "normal" }];
+const rows = records.map(enc => ({ id: enc.id, ok: enc.state === "normal" }));
+console.log(rows);       // [{ id: "ENC-01", ok: true }]
+console.log(records);    // [{ id: "ENC-01", state: "normal" }] - unchanged
+```
+
+**Try it:** use `map` to return the state of each enclosure. Keep the same order.
+
+### More transformations (optional)
 
 Two tasks on a list of cities - the names only, and each name changed with a
 dictionary (lecture 6):
@@ -334,21 +241,15 @@ const cityCodes = cities.map(city => codes[city.name]);
 console.log(cityCodes);             // [ 'SOF', 'PDV', 'BOJ', 'VAR' ]
 ```
 
-### `map` on the report
+### Versions, dictionaries and callback traps (optional)
+
+For `map`, the callback arguments are the element, its index and the input array:
 
 ```js run
-const enclosures = doc.inventory.enclosures;
-
-// one value from every record
-console.log(enclosures.map(enc => enc.id));
-// [ 'ENC-01', 'ENC-02', 'ENC-03', 'ENC-04' ]
-
-// a text from every record
-console.log(enclosures.map(enc => `${enc.id}: ${enc.state}`).join(", "));
-
-// a new object from every record - the round brackets are needed (lecture 5)
-const short = enclosures.map(enc => ({ id: enc.id, ok: enc.state === "normal" }));
-console.log(short[2]);              // { id: 'ENC-03', ok: false }
+["a", "b", "c"].map((element, index, array) => {
+    console.log(element, index, array);
+    return element.toUpperCase();
+});
 ```
 
 Lecture 4 promised it: the parts of a version as numbers.
@@ -366,7 +267,7 @@ const lines = Object.entries(doc.inventory.modules)
 console.log(lines);     // [ '12_4.20: OK', '12_4.08: OK', '47_1.07: FAILED' ]
 ```
 
-### Two traps
+#### Two traps
 
 ```js run
 // 1. braces without return: every result is undefined (lecture 5)
@@ -387,20 +288,23 @@ The second trap explains why existing rules write
 
 MDN: [Array.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
 
-`filter` calls the callback for every element and keeps the element when the
-callback returns a **truthy** value. The result is a new array - shorter, or
-equally long, or empty.
-
-```text
-newArray = array.filter(element => condition);
-```
+`filter` keeps an element when the callback returns a truthy value. Write a
+condition: the result contains the original matching elements, not the booleans.
 
 ```js run
-const input = [0, 1, 2, 3, 4];
-const output = input.filter(x => x % 2 === 0);
-console.log(`input: ${input}`);     // input: 0,1,2,3,4
-console.log(`output: ${output}`);   // output: 0,2,4
+console.log([1, 2, 3, 4].filter(number => number > 2)); // [3, 4]
+
+const problems = doc.inventory.enclosures.filter(enc => enc.state !== "normal");
+console.log(problems);        // the matching records
+console.log(problems.length); // 1
 ```
+
+The result can be empty. It is a new array, but its objects are still shared with
+the input. Read them without changing them.
+
+**Try it:** keep only the enclosures whose state is `"normal"`. How many remain?
+
+### More conditions (optional)
 
 The cities with more than 340,000 people:
 
@@ -416,19 +320,6 @@ console.log(populatedCities);
 // [ { name: 'Sofia', population: 1236000 }, { name: 'Plovdiv', population: 343424 } ]
 ```
 
-### `filter` on the report
-
-```js run
-const enclosures = doc.inventory.enclosures;
-
-// the records that match - whole objects
-const hdd = enclosures.filter(enc => enc.type.startsWith("HDD"));
-console.log(hdd.map(enc => enc.id));            // [ 'ENC-03', 'ENC-04' ]
-
-// COUNT: the length of the filtered array
-console.log(enclosures.filter(enc => enc.firmware === "2.14").length);   // 2
-```
-
 The failed modules of a dictionary: `Object.entries`, then `filter`, then `map`.
 
 ```js run
@@ -441,7 +332,7 @@ console.log(failed);                            // [ '47_1.07' ]
 `[, m]` skips the first element of the pair - array destructuring with a hole
 (lecture 6).
 
-### `filter(Boolean)`: drop the empty values (optional)
+#### `filter(Boolean)`: drop the empty values (optional)
 
 `Boolean` is a function too: `Boolean(x)` is `true` for truthy values. As a
 callback it drops `""`, `undefined`, `null` - and also `0` and `false`:
@@ -463,81 +354,53 @@ does not change the array: build a new one with the elements you **keep**:
 
 ## 5. `find`, `findIndex`, `some` and `every`
 
-MDN: [Array.prototype.find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [Array.prototype.findIndex()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex), [Array.prototype.some()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some), [Array.prototype.every()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every)
+MDN: [find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find), [some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some), [every](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every)
 
-These methods **stop early**: as soon as the answer is known, the rest of the array
-is not visited.
+### `find`: one record, or no match
 
-### `find` and `findIndex`
-
-`find` returns the **first element** for which the callback is truthy - or
-`undefined` when there is none. `findIndex` returns its **index** - or `-1`.
+`find` returns the first matching element, or `undefined`. It stops when it finds
+a match. Check the result before reading its properties:
 
 ```js run
-const input = [1, 2, 3, 4, 5];
-console.log(input.find(x => x > 3));        // 4
-console.log(input.findIndex(x => x > 3));   // 3
-console.log(input.find(x => x > 10));       // undefined
-console.log(input.findIndex(x => x > 10));  // -1
-```
-
-The first city with more than 500,000 people:
-
-```js run
-const cities = [
-    { name: "Sofia", population: 1_236_000 },
-    { name: "Plovdiv", population: 343_424 },
-];
-console.log(cities.find(city => city.population > 500_000));
-// { name: 'Sofia', population: 1236000 }
-```
-
-On the report - **check** the result before you use it:
-
-```js run
+console.log([1, 2, 3].find(number => number > 1)); // 2
 const enclosures = doc.inventory.enclosures;
-
 const firstBad = enclosures.find(enc => enc.state !== "normal");
-console.log(firstBad?.id ?? "all normal");          // ENC-03
-
+console.log(firstBad?.id ?? "none");             // ENC-03
 const missing = enclosures.find(enc => enc.id === "ENC-99");
-console.log(missing);                               // undefined
-console.log(missing?.state ?? "no such enclosure"); // no such enclosure
+console.log(missing?.state ?? "not found");      // not found
 ```
 
 ### `some` and `every`
 
-- `some` - is there **at least one** element that passes? (OR over all elements)
-- `every` - do **all** elements pass? (AND over all elements)
+`some` asks whether at least one element passes. `every` asks whether all pass.
+Both return a boolean and stop as soon as the answer is known.
 
 ```js run
-const input = [1, 2, 3, 4, 5];
-console.log(input.some(x => x > 4));        // true  - 5 passes
-console.log(input.some(x => x > 10));       // false - no element passes
-console.log(input.every(x => x > 0));       // true  - all pass
-console.log(input.every(x => x > 1));       // false - 1 does not pass
-```
-
-On the report:
-
-```js run
+console.log([1, 2, 3].some(number => number > 2));  // true
+console.log([1, 2, 3].every(number => number > 2)); // false
 const enclosures = doc.inventory.enclosures;
-
-console.log(enclosures.some(enc => enc.state === "degraded"));     // true
-console.log(enclosures.every(enc => enc.state === "normal"));      // false
-console.log(enclosures.every(enc => enc.id.startsWith("ENC-")));   // true
-
-// the same as !some(...): "none of them"
-console.log(!enclosures.some(enc => enc.state === "failed"));      // true
+console.log(enclosures.some(enc => enc.state !== "normal"));  // true
+console.log(enclosures.every(enc => enc.state === "normal")); // false
 ```
 
 ::: warning An empty array
-`[].some(...)` is `false` - there is no element that passes. `[].every(...)` is
-**`true`** - there is no element that fails. A rule that checks
-`enclosures.every(enc => enc.state === "normal")` on a report **without**
-enclosures says "all normal". If "no enclosures" is suspicious, check the length
-first.
+`[].some(...)` is `false`; `[].every(...)` is `true`. If an empty list means
+"no data", do not report it as healthy. Check the length too:
+`list.length > 0 && list.every(enc => enc.state === "normal")`.
 :::
+
+**Try it:** write `allNormal(list)` and call it with normal records, a failed
+record, and `[]`. For this check, an empty list must give `false`.
+
+### `findIndex` (optional)
+
+`findIndex` returns the position of the first match, or `-1`, instead of the
+record. Use `find` when you need the record itself.
+
+```js run
+console.log([1, 2, 3].findIndex(number => number > 1)); // 1
+console.log([1, 2, 3].findIndex(number => number > 9)); // -1
+```
 
 ### `includes` or `some`? (optional)
 
@@ -571,7 +434,7 @@ One `find` is fine. A `find` **inside** a loop over thousands of records is the
 slow pattern of lecture 4 - [section 10](#_10-indexes-map-and-set) builds an index
 instead.
 
-## 6. `reduce` - many values into one
+## 6. `reduce` - many values into one (optional) {#_6-reduce-many-values-into-one}
 
 MDN: [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
 
@@ -639,8 +502,8 @@ console.log([].reduce((acc, curr) => acc + curr, 0));     // 0 - fine
 
 Without an initial value, `reduce` on an empty array throws a `TypeError`. A list
 from a report can be empty - so give the initial value, unless you have checked
-the length first. (The sample rule at the top can skip it: it returned before,
-when there were no enclosures.)
+the length first. The extended rule in section 11 checks for an empty list
+before reaching its `reduce`.
 
 ### `reduce` on the report
 
@@ -677,7 +540,7 @@ beyond a few lines, a `for...of` loop or a helper with a name is usually clearer
 `reduceRight` is the same as `reduce`, from the last element to the first.
 :::
 
-## 7. Sorting: `sort` and `toSorted`
+## 7. Sorting: `sort` and `toSorted` (optional) {#_7-sorting-sort-and-tosorted}
 
 MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort), [Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)
 
@@ -878,36 +741,30 @@ in a rule, it is a bug.
 
 ### Chains
 
-`map` and `filter` return arrays - so you can call the next method on the result
-right away. Write one method per line:
+Start with separate steps. Each name lets you inspect the result:
 
 ```js run
-const numbers = [1, 2, 3, 4, 5, 6];
-
-const result = numbers
-    .filter(x => x % 2 === 0)       // [ 2, 4, 6 ]   - the even numbers
-    .map(x => x * 10)               // [ 20, 40, 60 ] - each one times 10
-    .join(" + ");                   // one string
-console.log(result);                // 20 + 40 + 60
+const problems = doc.inventory.enclosures.filter(enc => enc.state !== "normal");
+const lines = problems.map(enc => `${enc.id}: ${enc.state}`);
+const text = lines.join("; ");
+console.log(problems.length, text); // 1 ENC-03: degraded
 ```
 
-On the report:
+The same steps form a chain because `filter` and `map` return arrays:
 
 ```js run
 const text = doc.inventory.enclosures
-    .filter(enc => enc.state === "normal")      // the normal ones
-    .map(enc => `${enc.id} (${enc.firmware})`)  // a text for each
-    .join("; ");                                // one string
-console.log(text);      // ENC-01 (2.14); ENC-02 (2.10); ENC-04 (2.10)
+    .filter(enc => enc.state !== "normal")
+    .map(enc => `${enc.id}: ${enc.state}`)
+    .join("; ");
+console.log(text); // ENC-03: degraded
 ```
 
-Read a chain from top to bottom: each line takes the array of the line above.
+For debugging, use the separate variables again. Read the records without
+changing them. A plain `for...of` loop is equally valid when it is clearer.
 
-::: tip Debugging a chain
-When a chain gives a wrong result, cut it: put the first two lines into a
-variable and print it, then add the next line. Or print inside a callback:
-`.map(enc => { console.log(enc); return enc.id; })`.
-:::
+**Try it:** write `problemText(list)` with these steps. With no matching records,
+return `""`. Keep the original order; no sorting is needed.
 
 ### Two classic tasks as chains (optional)
 
@@ -987,7 +844,7 @@ for `"2.9"`. In a real rule, use `compareVersions`.)
 
 Choose what your team reads most easily. Both are correct; mixing is fine.
 
-## 9. Grouping records
+## 9. Grouping records (optional) {#_9-grouping-records}
 
 MDN: [Object.groupBy()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)
 
@@ -1031,7 +888,7 @@ directly.
 
 ### Four ways to write the same grouping
 
-The same task can be solved in several ways. All four give
+The same task can be solved in several ways. All four group these records as
 `{ "Global Resources": [...], "Enclosures": [...], "Pools": [...] }`:
 
 ```js run
@@ -1043,14 +900,14 @@ const records = [
 ];
 
 // 1. a for...of loop (lecture 6)
-const byGroup1 = {};
+const byGroup1 = Object.create(null);
 for (const r of records) {
     if (!byGroup1[r.group]) byGroup1[r.group] = [];
     byGroup1[r.group].push(r);
 }
 
 // 2. forEach - the same, as a method
-const byGroup2 = {};
+const byGroup2 = Object.create(null);
 records.forEach(r => {
     if (!byGroup2[r.group]) byGroup2[r.group] = [];
     byGroup2[r.group].push(r);
@@ -1061,7 +918,7 @@ const byGroup3 = records.reduce((acc, r) => {
     if (!acc[r.group]) acc[r.group] = [];
     acc[r.group].push(r);
     return acc;
-}, {});
+}, Object.create(null));
 
 // 4. Object.groupBy (ES2024): built in
 const byGroup4 = Object.groupBy(records, r => r.group);
@@ -1071,6 +928,8 @@ console.log(Object.keys(byGroup3), byGroup3.Enclosures.length);
 console.log(byGroup4);
 ```
 
+- `Object.create(null)` makes a dictionary without inherited keys, so a group
+  named `"constructor"` works too.
 - The **loop** and **`forEach`** versions are the easiest to read.
 - **`reduce`** keeps it in one expression - common in modern code.
 - **`Object.groupBy`** is the shortest. It is new (ES2024, Node.js 21+): check that
@@ -1084,9 +943,9 @@ You may also meet a "short" form:
 records that is much slower than `push`.
 
 ::: tip `groupBy` in your library
-Your rule engine may not have `Object.groupBy`. A small helper - the sample rule at
-the top has one - works everywhere: `groupBy(list, keyOf)`, where `keyOf` is a
-callback that returns the key of a record. Put it into `library.js` (section 12).
+Your rule engine may not have `Object.groupBy`. The extended rule in section 11
+shows `groupBy(list, keyOf)`, where `keyOf` returns the key of a record. This is
+optional preparation for the later project, not a required helper now.
 :::
 
 ### Two levels: group, then item
@@ -1140,7 +999,7 @@ console.log(counts.join(", "));         // normal: 3, degraded: 1
 
 ### An index: look up instead of searching
 
-"For every enclosure, find its state" - with `find` inside `map`, each lookup walks
+"For every enclosure, find its state" - with `find` inside `map`, each lookup may walk
 the whole list again. An **index** is an object built in one pass, keyed by what
 you look up:
 
@@ -1165,11 +1024,21 @@ const fast = ["ENC-03", "ENC-04"].map(id => index[`${id}|ST`]);
 console.log(slow, fast);            // [ 'degraded', 'normal' ] [ 'degraded', 'normal' ]
 ```
 
+The index keys combine `item` and `code` with `"|"`. In this example neither
+part contains `"|"`, so different pairs give different keys. If a pair occurs
+again, the last record wins. By contrast, `find` returns the first match; decide
+which duplicate policy your data needs before replacing a search with an index.
+Read a missing value with `index[key] ?? "?"` to keep valid `0`, `false` and `""`.
+
+**Try it:** look up an existing state and a missing state. Build the index before
+the lookups, not inside them. Use `homework-index.js` only if we practised this
+section in class.
+
 ### How much faster? (optional)
 
 With 9,500 records and 100 lookups, the slow version makes up to 950,000
 comparisons; the index makes 9,500 steps once, and then each lookup is immediate.
-Try it - the times differ on every computer, the ratio does not:
+Try it - the times and the ratio vary by computer:
 
 ```js run
 // 10,000 made-up records: 2,500 items with 4 codes each
@@ -1193,7 +1062,7 @@ console.timeEnd("index");
 console.log(a.join() === b.join());     // true - the same answers
 ```
 
-### `Map`
+### `Map` (optional) {#map}
 
 MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
@@ -1234,7 +1103,7 @@ For an index inside a rule, both work. Use `Map` when keys are not plain strings
 when ids could clash with inherited keys; use an object when the result goes into
 JSON (an alert, a file).
 
-### `Set`: unique values
+### `Set`: unique values (optional) {#set-unique-values}
 
 MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 
@@ -1275,7 +1144,8 @@ them before you use them.
 
 ## 11. Reading existing rules (optional)
 
-First, run the rule from the start of the lecture:
+This extended rule combines the optional topics. Read it after studying those
+sections; it is not the small rule from the start of the lecture.
 
 ```js run
 function emit(id, details) {          // fake: prints instead of creating an alert
@@ -1296,7 +1166,7 @@ function compareVersions(a, b) {
 }
 
 function groupBy(list, keyOf) {
-    const groups = {};
+    const groups = Object.create(null);
     for (const item of list) {
         const key = keyOf(item);
         if (!groups[key]) groups[key] = [];
@@ -1449,133 +1319,66 @@ console.log("(end)");
 
 ## 12. The course project: kickoff (later) {#_12-the-course-project-kickoff}
 
-::: info Later
-The course project starts in a later session - this section is not part of
-today's lecture, and it will be updated before then.
-:::
+The project starts later. There is no repository setup or library submission for
+this lesson. Keep your completed helper functions for reuse. The
+[project page](/project) describes the proposed library; the kickoff date and
+first assignment will be confirmed separately.
 
-From today the helpers you write go into **your own repository** - the start of
-the course project ([Final project](/project)).
-
-### 1. Choose
-
-- **The product**: one product whose reports you know well.
-- **Two or three sample documents**: anonymised reports of that product - no real
-  customer names, serials or addresses in the repository.
-- **The rules**: two or three existing rules of that product that are hard to read
-  or that repeat code. The project rewrites them with the library.
-
-### 2. Set up the repository
-
-Create an empty repository on GitHub (private), clone it, and add the folders:
-
-```text
-my-library/
-|-- library.js        the helpers
-|-- try.js            a small script that uses them
-|-- samples/          the anonymised sample documents (*.json)
-|-- rules/            rules rewritten with the library (later)
-`-- README.md         one line for now: what the library is for
-```
-
-### 3. `library.js`: the helpers you already have
-
-Copy in the helpers you already have (your own versions from the practice tasks):
-`compareVersions`, `versionBelow`, `get` - and `groupBy` when you have written it.
-The last lines **export** them, so that other files can use them:
-
-```js
-// library.js - helpers for the reports of <product>
-"use strict";
-
-function compareVersions(a, b) { /* lecture 5 */ }
-function versionBelow(current, minimum) { /* lecture 5 */ }
-function get(obj, path, fallback) { /* the course project */ }
-function groupBy(list, keyOf) { /* lecture 7 */ }
-
-module.exports = { compareVersions, versionBelow, get, groupBy };
-```
-
-and use them from another file, with `require` - the same way every practice task
-loads `check.js`, and the same way your rules load `require("library.js")`:
-
-```js
-// try.js - run it with: node try.js
-"use strict";
-const lib = require("./library.js");
-const doc = require("./samples/report-01.json");
-
-console.log(lib.get(doc, "overview.model"));
-console.log(lib.versionBelow("4.10", "4.2"));       // false
-```
-
-`module.exports` and `require` are explained in lecture 9 - today, use them as a
-recipe. Commit and push.
-
-### 4. Plan the first helpers
-
-Look at your rules and your sample documents, and write down:
-
-- the paths you read again and again - each one can become a small helper
-  (`firmwareVersion(doc)`, `deviceName(doc)`);
-- the shape of the lists in your product's reports - a list of records, a
-  dictionary, a flattened export (lecture 6) - and which helper turns it into
-  something easy to read (`nestRecords`, `asList`, an index);
-- the version formats of your product (lecture 8 normalises them).
-
-Lectures 8 - 10 add version and date parsing, a local rule runner with a fake
-`emit`, tests and JSDoc types.
+Grouping, `nestRecords`, `get` and modules are future project work, not assumed
+knowledge from this lesson.
 
 ## 13. Practice
 
-In your copy of the Homework repository, first get the new tasks:
+Get the new tasks in your Homework repository:
 
 ```bash
 git pull --no-rebase --no-edit upstream main
-node 07-array-methods/practice/task1-predict.js
+node 07-array-methods/practice/task6-core.js
 ```
 
-Each file is split into parts. A part has its description, then the `your code`
-lines - write your code between them - and right after them its checks, which
-print `OK` or `FAIL`.
+Write inside each `your code` block, then run the file again. The checks print
+`OK`, `FAIL` or `TODO`.
 
-| Task | File | What you do |
-|------|------|-------------|
-| 1 | `task1-predict.js` | Predict 20 results: `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort`, `Set`, `Map` |
-| 2 | `task2-enclosures.js` | Questions about the enclosures, one method each: ids, outdated, first not normal, all normal?, lowest firmware, a summary text |
-| 3 | `task3-sort.js` | Sort numbers, names, versions and records - by several keys, without changing the input |
-| 4 | `task4-group-records.js` | The 79 records of `report-records.json`: group, nest by group and item, an index, unique values, totals |
-| 5 | `task5-classic-methods.js` | Classic tasks with `map`, `filter`, `reduce`, `find` and `sort`: cities, todos, products, books |
+| Route | File | Work |
+|---|---|---|
+| In class | `practice/task6-core.js` | `some` and alert text with `filter`, `map`, `join` |
+| Required homework | `homework.js` | Four small helpers using `map`, `filter`, `find`, `every` |
+| Only after the index lesson | `homework-index.js` | Build an object index once; look up requested keys |
+| Optional reference practice | `practice/task1-predict.js` | Predictions, including `reduce`, sorting, `Map`, `Set` |
+| Optional reference practice | `practice/task2-enclosures.js` | Parts 1 - 4 repeat the basics; 5 - 8 extend them with `reduce`, sorting and new objects |
+| Optional reference practice | `practice/task3-sort.js` | Sorting, including several keys (section 7) |
+| Optional reference practice | `practice/task4-group-records.js` | Grouping, nesting, `Map`, unique values and totals (sections 6, 7, 9, 10) |
+| Optional reference practice | `practice/task5-classic-methods.js` | Extra examples with methods, sorting and grouping |
+| Optional extended homework | `homework-extension.js` | Outdated modules, a pool report and repeated lookups |
+
+The optional files are a practice bank. You do not need to finish them for the
+next session. The required work uses no `reduce`, sorting, `Map`, `Set`, grouping
+or project setup.
 
 ## Summary
 
-| Topic | Remember |
-|-------|----------|
-| Callbacks | The method calls your function with `(element, index, array)`; arrow or `function` - both work |
-| `forEach` | Side effects only; returns `undefined`; no `break` |
-| `map` | A new array, same length - one returned value per element; `({ ... })` for objects; not `.map(parseInt)` |
-| `filter` | A new array with the elements whose callback is truthy; `.length` counts; `filter(Boolean)` drops empty values |
-| `find` / `findIndex` | The first match / its index; `undefined` / `-1` when none - check before use |
-| `some` / `every` | At least one / all; stop early; `[].every(...)` is `true` |
-| `reduce` | Accumulator from element to element; always give the initial value |
-| `sort` | In place; without a compare function sorts as strings; `a - b`, `localeCompare`, `compareVersions`; several keys with `\|\|`; sort a copy (`[...arr]`, `toSorted`) |
-| Chains | One method per line; each line takes the array above; cut it to debug |
-| `flat` / `flatMap` | Flatten nested lists; `flatMap` for elements that give several values |
-| Grouping | One pass into `{ key: [records] }`; loop, `reduce` or `Object.groupBy` (ES2024); two levels for record lists |
-| Index | Build once, look up many times; object (watch inherited keys) or `Map` |
-| `Set` | Unique values; `new Set(list)`, `size`, `has`, `[...set]` |
-| `console.table` | Records as a table - look at the data first |
-| Old style | `function (x) { return ...; }`, `forEach` + `push`, string comparisons of versions, boolean compare functions - read it, modernise it |
+| Need | Use |
+|---|---|
+| One value per element | `map`; return the new value from the callback |
+| All matching records | `filter`; return a condition |
+| First matching record | `find`; handle `undefined` |
+| Any / all records match | `some` / `every`; decide what an empty list means |
+| Alert text | `filter`, then `map`, then `join` |
+| Repeated lookups | Build an object index once; use brackets and `??` |
+| Read old callbacks | `function (x) { return ...; }` has the same role as `x => ...` |
+| Protect the report | Do not change input records inside callbacks; a new array can still share objects |
 
 ## Homework
 
-1. `07-array-methods/homework.js` (in the homework repository): outdated modules
-   from a dictionary, sorted; a pool report from the record list; and an index for
-   a whole set of lookups.
-2. The practice tasks you did not finish in class - recommended, as later tasks
-   reuse them. Every check must print `OK`.
-3. Optional: take one of your rules and find every loop in it. Which could be a
-   method? Which should stay a loop?
+1. Complete `07-array-methods/homework.js`: ids, failed records, the first failed
+   record, and a check that a non-empty list is all normal.
+2. Finish `practice/task6-core.js` if needed. Bring any failing check and the
+   code you tried to the next session.
+3. Only if we built an index together: complete `homework-index.js`. Otherwise
+   leave it until the index lesson. Preserve valid falsy values and use `"?"`
+   only for missing or null values.
+4. No project repository is required yet. The other files are optional extensions,
+   not work to catch up on before the next session.
 
 ## Read more
 

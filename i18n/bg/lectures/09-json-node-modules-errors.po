@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -675,8 +675,8 @@ msgstr "Node.js: [Modules: CommonJS modules](https://nodejs.org/api/modules.html
 
 #. paragraph
 #: site/lectures/09-json-node-modules-errors.md:517
-msgid "The recipe of lecture 7, explained:"
-msgstr "Рецептата от лекция 7, обяснена:"
+msgid "A recipe for a helper library, ready for the later project kickoff:"
+msgstr "Рецепта за библиотека от helper функции, готова за по-късния старт на проекта:"
 
 #. paragraph
 #: site/lectures/09-json-node-modules-errors.md:544
@@ -1507,6 +1507,9 @@ msgstr "Инструменти: [JSONLint](https://jsonlint.com/)"
 #: site/lectures/09-json-node-modules-errors.md:1319
 msgid "**Next session:** tests with `node:test`, JSDoc types and `// @ts-check`, a linter, the Git workflow with branches and pull requests - and the review of your course project."
 msgstr "**Следващото занятие:** тестове с `node:test`, JSDoc типове и `// @ts-check`, linter, работа с Git с branches и pull requests - и прегледът на вашия курсов проект."
+
+#~ msgid "The recipe of lecture 7, explained:"
+#~ msgstr "Рецептата от лекция 7, обяснена:"
 
 #~ msgid "A class that **extends** `Error` (lecture 6) gives your errors their own name - and room for more information:"
 #~ msgstr "Клас, който **разширява** (extends) `Error` (лекция 6), дава на грешките ви собствено име - и място за повече информация:"

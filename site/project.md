@@ -7,36 +7,43 @@ other users, mainly by making it simpler and safer to read properties from the
 product's JSON. We build it for one product during the course; its structure
 should make the next products easy to add.
 
+::: info Project timing
+The kickoff is postponed. Lecture 7 requires no project repository or library
+submission. The start date, first assignment and presentation timetable will be
+confirmed separately. Keep the helper functions you finish in the course.
+:::
+
 ## How it grows
 
-| Session | What we add |
-|---------|-------------|
-| 5. Functions | `compareVersions(a, b)` and `versionBelow(a, b)` - compare version strings |
-| 6. Objects | `get(doc, path, fallback)` - safe access to deep paths; the path as a string or an array (for keys with dots) |
-| 7. Array methods | **kickoff**: your own repository, a chosen product, sample documents, `library.js`; helpers that group a list of records and build an index |
-| 8. Strings, regex, dates | normalise versions in any format; parse dates and keys with a regular expression |
-| 9. JSON, modules, errors | the library as a CommonJS module; a local runner that runs a rule on a folder of sample documents with a fake `emit`; clear errors for bad input |
-| 10. Tests, types, review | tests with `node:test`; JSDoc types for the product's JSON; a README; presentation and code review |
+These are possible building blocks, not assignments for specific sessions:
+
+| Topic | Possible library work |
+|---|---|
+| Functions | Small helpers with parameters and returned values |
+| Objects | Safe property access; later, a path helper such as `get` |
+| Array methods | Select and transform records; a simple index after guided practice |
+| Later extensions | Grouping, nested indexes and version comparison as needed |
+| Strings, regex, dates | Normalise versions and parse dates for the chosen reports |
+| Modules and errors | Export the helpers and try them on sample documents |
+| Tests and documentation | Test helpers and explain how colleagues can use them |
 
 ## Step by step
 
-Every session from 6 on has about 15 minutes for the project. Between the sessions
-you do one small step:
+When the kickoff is scheduled, we will choose the scope together:
 
-| Session | In class | At home, before the next session |
-|---------|----------|----------------------------------|
-| 6 | What the project is, and what you choose | Choose the product. Prepare two or three anonymised sample documents and two rules that are hard to read |
-| 7 | **Kickoff**: your repository, `library.js` and `try.js` running on one sample (lecture 7, section 12) | Put `get`, `compareVersions` and `versionBelow` into the repository. Write down the paths your rules read again and again |
-| 8 | The lists in your reports: which shape, and which helper reads it (`groupBy`, `nestRecords`, an index) | Add that helper. Collect the version and date formats of your product |
-| 9 | `normalizeVersion` and a date parser for your formats; choose the rule you rewrite | Rewrite the rule with the library. Prepare the presentation |
-| 10 | You present (10 - 15 minutes each); we write the first test for your library together | The project ends here. Recommended, on your own: the next steps below |
+1. Choose one product, two or three anonymised documents and one rule to improve.
+2. Create a repository with `library.js`, `try.js` and a `samples/` folder.
+3. Add completed helpers one at a time; run each on a sample before adding more.
+4. Add `get`, grouping or an index only when the chosen data needs it and the
+   technique has been explained.
+5. Rewrite the selected rule and prepare a presentation at the agreed time.
 
 Anonymised means: no real customer names, serials, addresses or product names in
 the repository.
 
 ## Deliverables
 
-For the presentation in session 10 - the minimum:
+For the presentation, once its date is agreed - the proposed minimum:
 
 1. A CommonJS module (`library.js`, or `<product>.js`) with your helpers; each one
    has a comment that says what it does, with an example.
@@ -44,7 +51,7 @@ For the presentation in session 10 - the minimum:
    on them.
 3. One existing rule rewritten with the library.
 
-The course project ends with the presentation in session 10.
+The course project ends with the agreed presentation.
 
 Recommended next steps, on your own after the course - the topics are taught in
 session 10, and a follow-up course could start right here:
@@ -56,7 +63,8 @@ session 10, and a follow-up course could start right here:
 
 ## The repository
 
-A suggested layout (the kickoff sets it up, lectures 9 and 10 fill it):
+A suggested layout for the later kickoff; lectures 9 and 10 explain modules,
+testing and documentation:
 
 ```text
 my-library/

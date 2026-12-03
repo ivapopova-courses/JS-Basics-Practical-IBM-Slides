@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -28,230 +28,310 @@ msgstr "**Помощна библиотека за JSON на един проду
 msgid "A small library of helper functions that makes writing check rules easier for other users, mainly by making it simpler and safer to read properties from the product's JSON. We build it for one product during the course; its structure should make the next products easy to add."
 msgstr "Малка библиотека от helper функции, която улеснява другите потребители при писането на правила за проверка - най-вече като прави четенето на properties от JSON на продукта по-просто и по-безопасно. По време на курса я изграждаме за един продукт; структурата ѝ трябва да улеснява добавянето на следващите продукти."
 
-#. heading 2
+#. box title
 #: site/project.md:10
+msgid "Project timing"
+msgstr "График на проекта"
+
+#. paragraph
+#: site/project.md:11
+msgid "The kickoff is postponed. Lecture 7 requires no project repository or library submission. The start date, first assignment and presentation timetable will be confirmed separately. Keep the helper functions you finish in the course."
+msgstr "Стартът е отложен. Лекция 7 не изисква repository за проекта или предаване на библиотека. Началната дата, първата задача и графикът за представяне ще бъдат потвърдени отделно. Запазете helper функциите, които завършвате в курса."
+
+#. heading 2
+#: site/project.md:16
 msgid "How it grows"
 msgstr "Как расте библиотеката"
 
-#. table cell
-#: site/project.md:12 site/project.md:26
-msgid "Session"
-msgstr "Занятие"
-
-#. table cell
-#: site/project.md:12
-msgid "What we add"
-msgstr "Какво добавяме"
-
-#. table cell
-#: site/project.md:14
-msgid "5. Functions"
-msgstr "5. Функции"
-
-#. table cell
-#: site/project.md:14
-msgid "`compareVersions(a, b)` and `versionBelow(a, b)` - compare version strings"
-msgstr "`compareVersions(a, b)` и `versionBelow(a, b)` - сравняване на версии, записани като strings"
-
-#. table cell
-#: site/project.md:15
-msgid "6. Objects"
-msgstr "6. Обекти"
-
-#. table cell
-#: site/project.md:15
-msgid "`get(doc, path, fallback)` - safe access to deep paths; the path as a string or an array (for keys with dots)"
-msgstr "`get(doc, path, fallback)` - безопасен достъп до дълбоки пътища; пътят е string или array (за ключове с точки)"
-
-#. table cell
-#: site/project.md:16
-msgid "7. Array methods"
-msgstr "7. Методи на arrays"
-
-#. table cell
-#: site/project.md:16
-msgid "**kickoff**: your own repository, a chosen product, sample documents, `library.js`; helpers that group a list of records and build an index"
-msgstr "**старт**: ваше собствено repository, избран продукт, примерни документи, `library.js`; helper функции, които групират списък от записи и изграждат индекс"
-
-#. table cell
-#: site/project.md:17
-msgid "8. Strings, regex, dates"
-msgstr "8. Strings, regex, дати"
-
-#. table cell
-#: site/project.md:17
-msgid "normalise versions in any format; parse dates and keys with a regular expression"
-msgstr "нормализиране на версии във всякакъв формат; разчитане (parse) на дати и ключове с regular expression"
-
-#. table cell
+#. paragraph
 #: site/project.md:18
-msgid "9. JSON, modules, errors"
-msgstr "9. JSON, модули, грешки"
+msgid "These are possible building blocks, not assignments for specific sessions:"
+msgstr "Това са възможни съставни части, а не задачи за конкретни занятия:"
 
 #. table cell
-#: site/project.md:18
-msgid "the library as a CommonJS module; a local runner that runs a rule on a folder of sample documents with a fake `emit`; clear errors for bad input"
-msgstr "библиотеката като CommonJS модул; локален runner, който изпълнява правило върху папка с примерни документи с фалшив `emit`; ясни грешки при лоши входни данни"
+#: site/project.md:20
+msgid "Topic"
+msgstr "Тема"
 
 #. table cell
-#: site/project.md:19
-msgid "10. Tests, types, review"
-msgstr "10. Тестове, типове, преглед"
+#: site/project.md:20
+msgid "Possible library work"
+msgstr "Възможна работа по библиотеката"
 
 #. table cell
-#: site/project.md:19
-msgid "tests with `node:test`; JSDoc types for the product's JSON; a README; presentation and code review"
-msgstr "тестове с `node:test`; JSDoc типове за JSON на продукта; README; представяне и code review"
+#: site/project.md:22
+msgid "Functions"
+msgstr "Функции"
+
+#. table cell
+#: site/project.md:22
+msgid "Small helpers with parameters and returned values"
+msgstr "Малки helper функции с параметри и върнати стойности"
+
+#. table cell
+#: site/project.md:23
+msgid "Objects"
+msgstr "Обекти"
+
+#. table cell
+#: site/project.md:23
+msgid "Safe property access; later, a path helper such as `get`"
+msgstr "Безопасен достъп до properties; по-късно helper за пътища като `get`"
+
+#. table cell
+#: site/project.md:24
+msgid "Array methods"
+msgstr "Методи на arrays"
+
+#. table cell
+#: site/project.md:24
+msgid "Select and transform records; a simple index after guided practice"
+msgstr "Избор и преобразуване на записи; прост индекс след упражнение с преподавателя"
+
+#. table cell
+#: site/project.md:25
+msgid "Later extensions"
+msgstr "По-късни разширения"
+
+#. table cell
+#: site/project.md:25
+msgid "Grouping, nested indexes and version comparison as needed"
+msgstr "Групиране, вложени индекси и сравняване на версии според нуждите"
+
+#. table cell
+#: site/project.md:26
+msgid "Strings, regex, dates"
+msgstr "Strings, regex, дати"
+
+#. table cell
+#: site/project.md:26
+msgid "Normalise versions and parse dates for the chosen reports"
+msgstr "Нормализиране на версии и разчитане на дати за избраните отчети"
+
+#. table cell
+#: site/project.md:27
+msgid "Modules and errors"
+msgstr "Модули и грешки"
+
+#. table cell
+#: site/project.md:27
+msgid "Export the helpers and try them on sample documents"
+msgstr "Експортирайте helper функциите и ги изпробвайте с примерни документи"
+
+#. table cell
+#: site/project.md:28
+msgid "Tests and documentation"
+msgstr "Тестове и документация"
+
+#. table cell
+#: site/project.md:28
+msgid "Test helpers and explain how colleagues can use them"
+msgstr "Тествайте helper функциите и обяснете как колегите могат да ги използват"
 
 #. heading 2
-#: site/project.md:21
+#: site/project.md:30
 msgid "Step by step"
 msgstr "Стъпка по стъпка"
 
 #. paragraph
-#: site/project.md:23
-msgid "Every session from 6 on has about 15 minutes for the project. Between the sessions you do one small step:"
-msgstr "Всяко занятие от 6 нататък има около 15 минути за проекта. Между занятията правите по една малка стъпка:"
-
-#. table cell
-#: site/project.md:26
-msgid "In class"
-msgstr "В час"
-
-#. table cell
-#: site/project.md:26
-msgid "At home, before the next session"
-msgstr "Вкъщи, преди следващото занятие"
-
-#. table cell
-#: site/project.md:28
-msgid "What the project is, and what you choose"
-msgstr "Какво представлява проектът и какво избирате"
-
-#. table cell
-#: site/project.md:28
-msgid "Choose the product. Prepare two or three anonymised sample documents and two rules that are hard to read"
-msgstr "Изберете продукта. Подгответе два или три анонимизирани примерни документа и две правила, които се четат трудно"
-
-#. table cell
-#: site/project.md:29
-msgid "**Kickoff**: your repository, `library.js` and `try.js` running on one sample (lecture 7, section 12)"
-msgstr "**Начало**: вашето repository, `library.js` и `try.js`, които работят върху един примерен документ (лекция 7, раздел 12)"
-
-#. table cell
-#: site/project.md:29
-msgid "Put `get`, `compareVersions` and `versionBelow` into the repository. Write down the paths your rules read again and again"
-msgstr "Сложете `get`, `compareVersions` и `versionBelow` в repository-то. Запишете пътищата, които правилата ви четат отново и отново"
-
-#. table cell
-#: site/project.md:30
-msgid "The lists in your reports: which shape, and which helper reads it (`groupBy`, `nestRecords`, an index)"
-msgstr "Списъците във вашите отчети: в каква форма са и коя helper функция ги чете (`groupBy`, `nestRecords`, индекс)"
-
-#. table cell
-#: site/project.md:30
-msgid "Add that helper. Collect the version and date formats of your product"
-msgstr "Добавете тази helper функция. Съберете форматите на версиите и датите на вашия продукт"
-
-#. table cell
-#: site/project.md:31
-msgid "`normalizeVersion` and a date parser for your formats; choose the rule you rewrite"
-msgstr "`normalizeVersion` и parser за дати за вашите формати; изберете правилото, което ще пренапишете"
-
-#. table cell
-#: site/project.md:31
-msgid "Rewrite the rule with the library. Prepare the presentation"
-msgstr "Пренапишете правилото с библиотеката. Подгответе презентацията"
-
-#. table cell
 #: site/project.md:32
-msgid "You present (10 - 15 minutes each); we write the first test for your library together"
-msgstr "Вие представяте (по 10 - 15 минути); заедно пишем първия тест за вашата библиотека"
-
-#. table cell
-#: site/project.md:32
-msgid "The project ends here. Recommended, on your own: the next steps below"
-msgstr "Проектът завършва тук. Препоръчително, самостоятелно: следващите стъпки по-долу"
+msgid "When the kickoff is scheduled, we will choose the scope together:"
+msgstr "Когато стартът е насрочен, ще изберем обхвата заедно:"
 
 #. paragraph
 #: site/project.md:34
+msgid "Choose one product, two or three anonymised documents and one rule to improve."
+msgstr "Изберете един продукт, два или три анонимизирани документа и едно правило за подобряване."
+
+#. paragraph
+#: site/project.md:35
+msgid "Create a repository with `library.js`, `try.js` and a `samples/` folder."
+msgstr "Създайте repository с `library.js`, `try.js` и папка `samples/`."
+
+#. paragraph
+#: site/project.md:36
+msgid "Add completed helpers one at a time; run each on a sample before adding more."
+msgstr "Добавяйте завършените helper функции една по една; пускайте всяка с пример, преди да добавяте още."
+
+#. paragraph
+#: site/project.md:37
+msgid "Add `get`, grouping or an index only when the chosen data needs it and the technique has been explained."
+msgstr "Добавете `get`, групиране или индекс само когато избраните данни го изискват и техниката е обяснена."
+
+#. paragraph
+#: site/project.md:39
+msgid "Rewrite the selected rule and prepare a presentation at the agreed time."
+msgstr "Пренапишете избраното правило и подгответе презентация за уговореното време."
+
+#. paragraph
+#: site/project.md:41
 msgid "Anonymised means: no real customer names, serials, addresses or product names in the repository."
 msgstr "Анонимизирани означава: без истински имена на клиенти, серийни номера, адреси или имена на продукти в repository-то."
 
 #. heading 2
-#: site/project.md:37
+#: site/project.md:44
 msgid "Deliverables"
 msgstr "Какво се предава"
 
 #. paragraph
-#: site/project.md:39
-msgid "For the presentation in session 10 - the minimum:"
-msgstr "За презентацията в занятие 10 - минимумът:"
+#: site/project.md:46
+msgid "For the presentation, once its date is agreed - the proposed minimum:"
+msgstr "За презентацията, след като датата е уговорена - предложеният минимум:"
 
 #. paragraph
-#: site/project.md:41
+#: site/project.md:48
 msgid "A CommonJS module (`library.js`, or `<product>.js`) with your helpers; each one has a comment that says what it does, with an example."
 msgstr "CommonJS модул (`library.js` или `<product>.js`) с вашите helper функции; всяка има коментар, който казва какво прави, с пример."
 
 #. paragraph
-#: site/project.md:43
+#: site/project.md:50
 msgid "Two or three anonymised sample documents, and a `try.js` that uses the library on them."
 msgstr "Два или три анонимизирани примерни документа и `try.js`, който използва библиотеката върху тях."
 
 #. paragraph
-#: site/project.md:45
+#: site/project.md:52
 msgid "One existing rule rewritten with the library."
 msgstr "Едно съществуващо правило, пренаписано с библиотеката."
 
 #. paragraph
-#: site/project.md:47
-msgid "The course project ends with the presentation in session 10."
-msgstr "Курсовият проект завършва с презентацията в сесия 10."
+#: site/project.md:54
+msgid "The course project ends with the agreed presentation."
+msgstr "Курсовият проект завършва с уговорената презентация."
 
 #. paragraph
-#: site/project.md:49
+#: site/project.md:56
 msgid "Recommended next steps, on your own after the course - the topics are taught in session 10, and a follow-up course could start right here:"
 msgstr "Препоръчителни следващи стъпки, самостоятелно след курса - темите се преподават в сесия 10, а един следващ курс може да започне точно оттук:"
 
 #. paragraph
-#: site/project.md:52
+#: site/project.md:59
 msgid "Tests with `node:test` on the sample documents."
 msgstr "Тестове с `node:test` върху примерните документи."
 
 #. paragraph
-#: site/project.md:53
+#: site/project.md:60
 msgid "JSDoc types (`@typedef`) for the product's JSON, checked with `// @ts-check`."
 msgstr "JSDoc типове (`@typedef`) за JSON на продукта, проверени с `// @ts-check`."
 
 #. paragraph
-#: site/project.md:54
+#: site/project.md:61
 msgid "The local runner `run-rule.js`, and a README with examples for other users."
 msgstr "Локалният runner `run-rule.js` и README с примери за другите потребители."
 
 #. paragraph
-#: site/project.md:55
+#: site/project.md:62
 msgid "One or two more rules rewritten with the library."
 msgstr "Още едно или две правила, пренаписани с библиотеката."
 
 #. heading 2
-#: site/project.md:57
+#: site/project.md:64
 msgid "The repository"
 msgstr "Repository-то"
 
 #. paragraph
-#: site/project.md:59
-msgid "A suggested layout (the kickoff sets it up, lectures 9 and 10 fill it):"
-msgstr "Предложена структура (създава се в началото на проекта, лекции 9 и 10 я попълват):"
+#: site/project.md:66
+msgid "A suggested layout for the later kickoff; lectures 9 and 10 explain modules, testing and documentation:"
+msgstr "Предложена структура за по-късния старт; лекции 9 и 10 обясняват модулите, тестването и документацията:"
 
 #. box title
-#: site/project.md:74
+#: site/project.md:82
 msgid "Choices to make"
 msgstr "Какво трябва да изберете"
 
 #. paragraph
-#: site/project.md:75
+#: site/project.md:83
 msgid "Which product comes first, and which helpers are needed most. Collect examples of rules that are hard to write today."
 msgstr "Кой продукт е първи и кои helper функции трябват най-много. Съберете примери за правила, които днес се пишат трудно."
+
+#~ msgid "Session"
+#~ msgstr "Занятие"
+
+#~ msgid "What we add"
+#~ msgstr "Какво добавяме"
+
+#~ msgid "5. Functions"
+#~ msgstr "5. Функции"
+
+#~ msgid "`compareVersions(a, b)` and `versionBelow(a, b)` - compare version strings"
+#~ msgstr "`compareVersions(a, b)` и `versionBelow(a, b)` - сравняване на версии, записани като strings"
+
+#~ msgid "6. Objects"
+#~ msgstr "6. Обекти"
+
+#~ msgid "`get(doc, path, fallback)` - safe access to deep paths; the path as a string or an array (for keys with dots)"
+#~ msgstr "`get(doc, path, fallback)` - безопасен достъп до дълбоки пътища; пътят е string или array (за ключове с точки)"
+
+#~ msgid "7. Array methods"
+#~ msgstr "7. Методи на arrays"
+
+#~ msgid "**kickoff**: your own repository, a chosen product, sample documents, `library.js`; helpers that group a list of records and build an index"
+#~ msgstr "**старт**: ваше собствено repository, избран продукт, примерни документи, `library.js`; helper функции, които групират списък от записи и изграждат индекс"
+
+#~ msgid "8. Strings, regex, dates"
+#~ msgstr "8. Strings, regex, дати"
+
+#~ msgid "normalise versions in any format; parse dates and keys with a regular expression"
+#~ msgstr "нормализиране на версии във всякакъв формат; разчитане (parse) на дати и ключове с regular expression"
+
+#~ msgid "9. JSON, modules, errors"
+#~ msgstr "9. JSON, модули, грешки"
+
+#~ msgid "the library as a CommonJS module; a local runner that runs a rule on a folder of sample documents with a fake `emit`; clear errors for bad input"
+#~ msgstr "библиотеката като CommonJS модул; локален runner, който изпълнява правило върху папка с примерни документи с фалшив `emit`; ясни грешки при лоши входни данни"
+
+#~ msgid "10. Tests, types, review"
+#~ msgstr "10. Тестове, типове, преглед"
+
+#~ msgid "tests with `node:test`; JSDoc types for the product's JSON; a README; presentation and code review"
+#~ msgstr "тестове с `node:test`; JSDoc типове за JSON на продукта; README; представяне и code review"
+
+#~ msgid "Every session from 6 on has about 15 minutes for the project. Between the sessions you do one small step:"
+#~ msgstr "Всяко занятие от 6 нататък има около 15 минути за проекта. Между занятията правите по една малка стъпка:"
+
+#~ msgid "In class"
+#~ msgstr "В час"
+
+#~ msgid "At home, before the next session"
+#~ msgstr "Вкъщи, преди следващото занятие"
+
+#~ msgid "What the project is, and what you choose"
+#~ msgstr "Какво представлява проектът и какво избирате"
+
+#~ msgid "Choose the product. Prepare two or three anonymised sample documents and two rules that are hard to read"
+#~ msgstr "Изберете продукта. Подгответе два или три анонимизирани примерни документа и две правила, които се четат трудно"
+
+#~ msgid "**Kickoff**: your repository, `library.js` and `try.js` running on one sample (lecture 7, section 12)"
+#~ msgstr "**Начало**: вашето repository, `library.js` и `try.js`, които работят върху един примерен документ (лекция 7, раздел 12)"
+
+#~ msgid "Put `get`, `compareVersions` and `versionBelow` into the repository. Write down the paths your rules read again and again"
+#~ msgstr "Сложете `get`, `compareVersions` и `versionBelow` в repository-то. Запишете пътищата, които правилата ви четат отново и отново"
+
+#~ msgid "The lists in your reports: which shape, and which helper reads it (`groupBy`, `nestRecords`, an index)"
+#~ msgstr "Списъците във вашите отчети: в каква форма са и коя helper функция ги чете (`groupBy`, `nestRecords`, индекс)"
+
+#~ msgid "Add that helper. Collect the version and date formats of your product"
+#~ msgstr "Добавете тази helper функция. Съберете форматите на версиите и датите на вашия продукт"
+
+#~ msgid "`normalizeVersion` and a date parser for your formats; choose the rule you rewrite"
+#~ msgstr "`normalizeVersion` и parser за дати за вашите формати; изберете правилото, което ще пренапишете"
+
+#~ msgid "Rewrite the rule with the library. Prepare the presentation"
+#~ msgstr "Пренапишете правилото с библиотеката. Подгответе презентацията"
+
+#~ msgid "You present (10 - 15 minutes each); we write the first test for your library together"
+#~ msgstr "Вие представяте (по 10 - 15 минути); заедно пишем първия тест за вашата библиотека"
+
+#~ msgid "The project ends here. Recommended, on your own: the next steps below"
+#~ msgstr "Проектът завършва тук. Препоръчително, самостоятелно: следващите стъпки по-долу"
+
+#~ msgid "For the presentation in session 10 - the minimum:"
+#~ msgstr "За презентацията в занятие 10 - минимумът:"
+
+#~ msgid "The course project ends with the presentation in session 10."
+#~ msgstr "Курсовият проект завършва с презентацията в сесия 10."
+
+#~ msgid "A suggested layout (the kickoff sets it up, lectures 9 and 10 fill it):"
+#~ msgstr "Предложена структура (създава се в началото на проекта, лекции 9 и 10 я попълват):"
 
 #~ msgid "Course project"
 #~ msgstr "Курсов проект"

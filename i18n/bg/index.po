@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude (claude-opus-5-5)\n"
-"PO-Revision-Date: 2026-10-20\n"
+"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -120,8 +120,8 @@ msgstr "[Обекти: дълбоки пътища, dictionaries, различн
 
 #. table cell
 #: site/index.md:40
-msgid "[Array methods: transforming, grouping and indexing data](/lectures/07-array-methods); project kickoff"
-msgstr "[Методи на arrays: трансформиране, групиране и индексиране на данни](/lectures/07-array-methods); старт на проекта"
+msgid "[Array methods: selecting records and simple lookups](/lectures/07-array-methods)"
+msgstr "[Методи на arrays: избор на записи и прости търсения](/lectures/07-array-methods)"
 
 #. table cell
 #: site/index.md:41
@@ -137,6 +137,9 @@ msgstr "[JSON, Node.js, модули и грешки; локално изпъл�
 #: site/index.md:43
 msgid "[Tests, JSDoc types and code quality; Git workflow; project review](/lectures/10-tests-types-git)"
 msgstr "[Тестове, JSDoc типове и качество на кода; работа с Git; преглед на проекта](/lectures/10-tests-types-git)"
+
+#~ msgid "[Array methods: transforming, grouping and indexing data](/lectures/07-array-methods); project kickoff"
+#~ msgstr "[Методи на arrays: трансформиране, групиране и индексиране на данни](/lectures/07-array-methods); старт на проекта"
 
 #~ msgid "First lectures"
 #~ msgstr "Първите лекции"

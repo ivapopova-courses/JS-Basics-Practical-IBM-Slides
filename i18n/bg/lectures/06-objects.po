@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Practical JavaScript Basics\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"Last-Translator: OpenAI GPT-6 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-03\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -1400,8 +1400,11 @@ msgstr "Видео: [Modern JavaScript Tutorial #5 - Objects](https://www.youtub
 
 #. paragraph
 #: site/lectures/06-objects.md:1235
-msgid "**Next session:** array methods - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - and grouping thousands of records into a dictionary once, instead of searching them again and again."
-msgstr "**Следващото занятие:** методи на arrays - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - и групиране на хиляди записи в dictionary веднъж, вместо да ги търсите отново и отново."
+msgid "**Next session:** select and transform records with `map`, `filter`, `find`, `some` and `every`; build alert text. If time permits, build a simple index for repeated lookups. Sorting, `reduce` and grouping remain optional reference."
+msgstr "**Следващото занятие:** избор и преобразуване на записи с `map`, `filter`, `find`, `some` и `every`; съставяне на текст за alert. Ако времето позволява, изграждаме прост индекс за многократни търсения. Сортирането, `reduce` и групирането остават незадължителен справочен материал."
+
+#~ msgid "**Next session:** array methods - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - and grouping thousands of records into a dictionary once, instead of searching them again and again."
+#~ msgstr "**Следващото занятие:** методи на arrays - `map`, `filter`, `find`, `some`, `every`, `reduce`, `sort` - и групиране на хиляди записи в dictionary веднъж, вместо да ги търсите отново и отново."
 
 #~ msgid "Predict 20 results: dot and brackets, missing keys, `?.`, `??`, references, spread, destructuring. Part 2 has two lines with `in` and `Object.hasOwn`, which this lecture does not teach - skip them"
 #~ msgstr "Предскажете 20 резултата: точка и квадратни скоби, липсващи ключове, `?.`, `??`, референции, spread, destructuring. Част 2 има два реда с `in` и `Object.hasOwn`, които тази лекция не преподава - пропуснете ги"

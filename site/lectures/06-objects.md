@@ -1232,6 +1232,6 @@ print `OK` or `FAIL`.
 - Exercises: [JavaScript Object - Exercises](https://www.w3resource.com/javascript-exercises/javascript-object-exercises.php) (w3resource)
 - Video: [Modern JavaScript Tutorial #5 - Objects](https://www.youtube.com/watch?v=X0ipw1k7ygU)
 
-**Next session:** array methods - `map`, `filter`, `find`, `some`, `every`,
-`reduce`, `sort` - and grouping thousands of records into a dictionary once,
-instead of searching them again and again.
+**Next session:** select and transform records with `map`, `filter`, `find`,
+`some` and `every`; build alert text. If time permits, build a simple index
+for repeated lookups. Sorting, `reduce` and grouping remain optional reference.

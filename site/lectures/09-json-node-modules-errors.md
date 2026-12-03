@@ -514,7 +514,7 @@ JavaScript has two module systems:
 
 Node.js: [Modules: CommonJS modules](https://nodejs.org/api/modules.html)
 
-The recipe of lecture 7, explained:
+A recipe for a helper library, ready for the later project kickoff:
 
 ```js
 // library.js
