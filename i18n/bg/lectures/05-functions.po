@@ -1600,8 +1600,8 @@ msgstr "Функцията може да извика **себе си** - тов
 
 #. paragraph
 #: site/lectures/05-functions.md:1966
-msgid "Recursion fits nested data of unknown depth - for example, finding a key at any level of a report (session 6). Without a base case the stack overflows: `RangeError: Maximum call stack size exceeded`."
-msgstr "Рекурсията е подходяща за вложени данни с неизвестна дълбочина - например търсене на ключ на всяко ниво на отчета (занятие 6). Без базов случай стекът прелива: `RangeError: Maximum call stack size exceeded`."
+msgid "Recursion fits nested data of unknown depth - for example, finding a key at any level of a report. Without a base case the stack overflows: `RangeError: Maximum call stack size exceeded`."
+msgstr "Рекурсията е подходяща за вложени данни с неизвестна дълбочина - например търсене на ключ на всяко ниво на отчета. Без базов случай стекът прелива: `RangeError: Maximum call stack size exceeded`."
 
 #. paragraph
 #: site/lectures/05-functions.md:1971
@@ -2207,6 +2207,9 @@ msgstr "Видео: [Learn JavaScript ARROW FUNCTIONS in 8 minutes](https://www.
 #: site/lectures/05-functions.md:2422
 msgid "**Next session:** objects. Deep paths and keys with dots, dictionaries keyed by ids, the same data as an array in one report and as an object in another - and your first version of `get(doc, path, fallback)` for the course project."
 msgstr "**Следващото занятие:** обекти. Дълбоки пътища и ключове с точки, речници с ключове id, едни и същи данни като array в един отчет и като обект в друг - и първата ви версия на `get(doc, path, fallback)` за курсовия проект."
+
+#~ msgid "Recursion fits nested data of unknown depth - for example, finding a key at any level of a report (session 6). Without a base case the stack overflows: `RangeError: Maximum call stack size exceeded`."
+#~ msgstr "Рекурсията е подходяща за вложени данни с неизвестна дълбочина - например търсене на ключ на всяко ниво на отчета (занятие 6). Без базов случай стекът прелива: `RangeError: Maximum call stack size exceeded`."
 
 #~ msgid "`doc` is an object, so a helper that gets `doc` (or a part of it) can change the report itself - and every check after it sees the changed data. (In the examples, `doc` is [the example document](../example-document), `sample-asset.json`; there `doc.inventory.enclosures[1]` is `{ id: \"ENC-02\", ..., firmware: \"2.10\" }`.)"
 #~ msgstr "`doc` е обект, затова helper функция, която получава `doc` (или част от него), може да промени самия отчет - и всяка проверка след нея вижда променените данни. (В примерите `doc` е [примерният документ](../example-document), `sample-asset.json`; там `doc.inventory.enclosures[1]` е `{ id: \"ENC-02\", ..., firmware: \"2.10\" }`.)"

@@ -828,8 +828,9 @@ console.log(parseOrNull('{"a": 1}'), parseOrNull("{a: 1}"));   // { a: 1 } null
 
 ### Your own error classes (advanced)
 
-A class that **extends** `Error` (lecture 6) gives your errors their own name - and
-room for more information:
+A `class` is a template for making objects; this course does not teach classes,
+so take this as a pattern to copy. A class that **extends** `Error` gives your
+errors their own name - and room for more information:
 
 ```js run
 class ReportError extends Error {

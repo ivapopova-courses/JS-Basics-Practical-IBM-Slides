@@ -839,8 +839,6 @@ checkFirmware(xr, doc, "4.2.2");
 checkFirmware(tl, tlReport, "1.12.0.1");
 ```
 
-- Lecture 6 showed the same idea with a class per product - the same interface, other
-  paths. Plain objects of functions, as here, are simpler and enough.
 - A new product = a new module + its samples + its tests. The core and the existing
   rules do not change.
 - A **README** with one example per helper, and a version number in `package.json`

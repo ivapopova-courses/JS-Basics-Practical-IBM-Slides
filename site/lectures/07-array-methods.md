@@ -26,8 +26,6 @@ title: 7. Array methods
 - print records as a table with `console.table`;
 - read the older callbacks of existing rules: `function (x) { return ...; }`,
   `forEach` with `push`;
-- start the course project: the repository, the sample documents and
-  `library.js`.
 
 ::: tip Sections marked (advanced) or (optional)
 This lecture has more than fits into one session. Sections marked **(advanced)**
@@ -1123,10 +1121,9 @@ console.log(Object.keys(nested["Enclosures"]));                    // [ 'ENC-01'
 console.log(nested["Pools"]?.["POOL-001"]?.["Capacity GiB"] ?? "no data");   // no data
 ```
 
-Walk the list **once**, and every later question is a direct lookup. The
-`get(nested, ["Enclosures", "ENC-04", "Firmware"])` of lecture 6 works on the
-result too. This is what library helpers for record exports do: group once, then
-read by path.
+Walk the list **once**, and every later question is a direct lookup. A long
+path with `?.` (lecture 6) works on the result too. This is what library helpers
+for record exports do: group once, then read by path.
 
 ### Counting per group (optional)
 
@@ -1450,7 +1447,12 @@ console.log("(end)");
    still show as an error.
 :::
 
-## 12. The course project: kickoff
+## 12. The course project: kickoff (later) {#_12-the-course-project-kickoff}
+
+::: info Later
+The course project starts in a later session - this section is not part of
+today's lecture, and it will be updated before then.
+:::
 
 From today the helpers you write go into **your own repository** - the start of
 the course project ([Final project](/project)).
@@ -1488,7 +1490,7 @@ The last lines **export** them, so that other files can use them:
 
 function compareVersions(a, b) { /* lecture 5 */ }
 function versionBelow(current, minimum) { /* lecture 5 */ }
-function get(obj, path, fallback) { /* lecture 6 */ }
+function get(obj, path, fallback) { /* the course project */ }
 function groupBy(list, keyOf) { /* lecture 7 */ }
 
 module.exports = { compareVersions, versionBelow, get, groupBy };
@@ -1571,11 +1573,8 @@ print `OK` or `FAIL`.
    from a dictionary, sorted; a pool report from the record list; and an index for
    a whole set of lookups.
 2. The practice tasks you did not finish in class - recommended, as later tasks
-   and the course project reuse them. Every check must print `OK`.
-3. **Course project:** create your repository (section 12) with `library.js`,
-   `try.js` and two or three anonymised sample documents. Put in your `get`,
-   `compareVersions`, `versionBelow` and `groupBy`, export them, and run `try.js`.
-4. Optional: take one of your rules and find every loop in it. Which could be a
+   reuse them. Every check must print `OK`.
+3. Optional: take one of your rules and find every loop in it. Which could be a
    method? Which should stay a loop?
 
 ## Read more

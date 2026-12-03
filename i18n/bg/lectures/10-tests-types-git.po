@@ -709,12 +709,12 @@ msgid "Problem"
 msgstr "Проблем"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:630 site/lectures/10-tests-types-git.md:991
+#: site/lectures/10-tests-types-git.md:630 site/lectures/10-tests-types-git.md:989
 msgid "Tests"
 msgstr "Тестове"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:630 site/lectures/10-tests-types-git.md:999
+#: site/lectures/10-tests-types-git.md:630 site/lectures/10-tests-types-git.md:997
 msgid "ESLint"
 msgstr "ESLint"
 
@@ -794,7 +794,7 @@ msgid "inconsistent layout"
 msgstr "непоследователно оформление"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:638 site/lectures/10-tests-types-git.md:1000
+#: site/lectures/10-tests-types-git.md:638 site/lectures/10-tests-types-git.md:998
 msgid "Prettier"
 msgstr "Prettier"
 
@@ -814,7 +814,7 @@ msgid "Lecture 1 used Git alone, on one line of history. Working in a team - or 
 msgstr "Лекция 1 използваше Git самостоятелно, върху една линия на историята. Работата в екип - или по промяна, която отнема няколко дни - изисква **branches**."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:648 site/lectures/10-tests-types-git.md:1001
+#: site/lectures/10-tests-types-git.md:648 site/lectures/10-tests-types-git.md:999
 msgid "Branches"
 msgstr "Branches"
 
@@ -970,448 +970,446 @@ msgstr "Сега едно правило може да проверява **и �
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:842
-msgid "Lecture 6 showed the same idea with a class per product - the same interface, other paths. Plain objects of functions, as here, are simpler and enough."
-msgstr "Лекция 6 показа същата идея с клас за всеки продукт - същият интерфейс, други пътища. Обикновени обекти от функции, както тук, са по-прости и достатъчни."
-
-#. paragraph
-#: site/lectures/10-tests-types-git.md:844
 msgid "A new product = a new module + its samples + its tests. The core and the existing rules do not change."
 msgstr "Нов продукт = нов модул + неговите примерни документи + неговите тестове. Ядрото и съществуващите правила не се променят."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:846
+#: site/lectures/10-tests-types-git.md:844
 msgid "A **README** with one example per helper, and a version number in `package.json` with a short list of changes per version (a *changelog*), help your colleagues to trust and update the library."
 msgstr "**README** с по един пример за всяка helper функция и номер на версия в `package.json` с кратък списък на промените за всяка версия (*changelog*) помагат на колегите ви да се доверят на библиотеката и да я обновяват."
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:850
+#: site/lectures/10-tests-types-git.md:848
 msgid "11. Reading existing rules: a code review (optional)"
 msgstr "11. Четене на съществуващи правила: code review (optional)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:852
+#: site/lectures/10-tests-types-git.md:850
 msgid "Here is an older rule, as it might arrive in a pull request. Run it - it seems to work:"
 msgstr "Ето по-старо правило, така както може да пристигне в pull request. Изпълнете го - изглежда, че работи:"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:882
+#: site/lectures/10-tests-types-git.md:880
 msgid "**Check yourself:** you are the reviewer."
 msgstr "**Проверете се:** вие сте reviewer-ът."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:884
+#: site/lectures/10-tests-types-git.md:882
 msgid "Write the names of five **tests** you would ask for - each one a small report that the rule handles wrongly. (Hint: lectures 4, 7, 8 and 9.)"
 msgstr "Напишете имената на пет **теста**, които бихте поискали - всеки е малък отчет, който правилото обработва грешно. (Подсказка: лекции 4, 7, 8 и 9.)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:886
+#: site/lectures/10-tests-types-git.md:884
 msgid "What would `// @ts-check` with a `Report` typedef report? And ESLint with the configuration of section 8?"
 msgstr "Какво би докладвал `// @ts-check` с typedef `Report`? А ESLint с конфигурацията от раздел 8?"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:888
+#: site/lectures/10-tests-types-git.md:886
 msgid "Write three review comments, as you would on GitHub - each one with the line, the problem and a suggestion."
 msgstr "Напишете три коментара от review, както бихте ги написали в GitHub - всеки с реда, проблема и предложение."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:890
+#: site/lectures/10-tests-types-git.md:888
 msgid "\"Days since check\" - what is wrong with it, even when no test fails today?"
 msgstr "\"Days since check\" - какво не е наред с него, дори когато днес никой тест не пада?"
 
 #. box title
-#: site/lectures/10-tests-types-git.md:892
+#: site/lectures/10-tests-types-git.md:890
 msgid "Answer"
 msgstr "Отговор"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:893
+#: site/lectures/10-tests-types-git.md:891
 msgid "For example:"
 msgstr "Например:"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:894
+#: site/lectures/10-tests-types-git.md:892
 msgid "`\"an enclosure with firmware 2.9 is reported\"` - `\"2.9\" < \"2.14\"` is `false` as text (lecture 7);"
 msgstr "`\"an enclosure with firmware 2.9 is reported\"` - `\"2.9\" < \"2.14\"` е `false` като текст (лекция 7);"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:896
+#: site/lectures/10-tests-types-git.md:894
 msgid "`\"a failed enclosure is reported\"` - only `\"degraded\"` is checked;"
 msgstr "`\"a failed enclosure is reported\"` - проверява се само `\"degraded\"`;"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:897
+#: site/lectures/10-tests-types-git.md:895
 msgid "`\"one enclosure sent as an object is checked\"` - `encs.length` is `undefined`, the loop runs zero times (lecture 4);"
 msgstr "`\"one enclosure sent as an object is checked\"` - `encs.length` е `undefined`, loop-ът се изпълнява нула пъти (лекция 4);"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:899
+#: site/lectures/10-tests-types-git.md:897
 msgid "`\"a report without labels still gets the alert\"` - `doc.inventory.labels` is `undefined`, the `TypeError` is swallowed by the catch-all (lecture 9);"
 msgstr "`\"a report without labels still gets the alert\"` - `doc.inventory.labels` е `undefined`, `TypeError`-ът се поглъща от catch-all (лекция 9);"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:901
+#: site/lectures/10-tests-types-git.md:899
 msgid "`\"a report without inventory gives no alert and no error\"` - fine today only by luck (the catch-all)."
 msgstr "`\"a report without inventory gives no alert and no error\"` - днес е наред само по случайност (заради catch-all)."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:903
+#: site/lectures/10-tests-types-git.md:901
 msgid "`@ts-check`: `doc.inventory`, `encs` and `doc.inventory.labels` are \"possibly undefined\" (seven places), and `Date.now() - new Date(checked)`: \"The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type\" - a `Date` is subtracted. ESLint with the configuration of section 8: `no-var` five times, `eqeqeq` for the `==`, and `'e' is defined but never used` in the `catch`."
 msgstr "`@ts-check`: `doc.inventory`, `encs` и `doc.inventory.labels` са \"possibly undefined\" (на седем места), а за `Date.now() - new Date(checked)`: \"The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type\" - изважда се `Date`. ESLint с конфигурацията от раздел 8: `no-var` пет пъти, `eqeqeq` за `==` и `'e' is defined but never used` в `catch`."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:909
+#: site/lectures/10-tests-types-git.md:907
 msgid "For example: \"`encs[i].firmware < \"2.14\"` compares text - `\"2.9\"` is not found. Use `compareVersions(encs[i].firmware, \"2.14\") < 0`.\" - \"`var encs = doc.inventory.enclosures`: please use `asList(doc.inventory?.enclosures)`, one enclosure can come as an object.\" - \"The catch-all `try` hides the missing `labels` - please remove it and use `?.` for the optional parts; there is a test case for it in the PR description.\""
 msgstr "Например: \"`encs[i].firmware < \"2.14\"` сравнява текст - `\"2.9\"` не се намира. Използвайте `compareVersions(encs[i].firmware, \"2.14\") < 0`.\" - \"`var encs = doc.inventory.enclosures`: моля, използвайте `asList(doc.inventory?.enclosures)`, един enclosure може да дойде като обект.\" - \"`try`, който хваща всичко, крие липсващия `labels` - моля, махнете го и използвайте `?.` за незадължителните части; в описанието на PR-а има тестов случай за това.\""
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:915
+#: site/lectures/10-tests-types-git.md:913
 msgid "Run it: the number is **negative**. `new Date(\"12-10-2026 18:25:23\")` guesses the format - in V8 it becomes 10 December, a date in the future (lecture 8); in other engines it is Invalid Date, and the days are `NaN`. And `Date.now()` makes the result depend on **when** the rule runs - a test cannot check it. Parse the format explicitly, and compare with the report's own time (its EPOCH) instead of \"now\"."
 msgstr "Изпълнете го: числото е **отрицателно**. `new Date(\"12-10-2026 18:25:23\")` гадае формата - във V8 става 10 декември, дата в бъдещето (лекция 8); в други engines е Invalid Date и дните са `NaN`. А `Date.now()` прави резултата зависим от това **кога** се изпълнява правилото - тест не може да го провери. Разчитайте формата изрично и сравнявайте с времето на самия отчет (неговия EPOCH) вместо с \"сега\"."
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:922
+#: site/lectures/10-tests-types-git.md:920
 msgid "12. The project review"
 msgstr "12. Прегледът на проекта"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:924
+#: site/lectures/10-tests-types-git.md:922
 msgid "The last part of the session belongs to your course project ([Final project](/project))."
 msgstr "Последната част на занятието е за вашия курсов проект ([Финален проект](/project))."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:926
+#: site/lectures/10-tests-types-git.md:924
 msgid "What to show (10 - 15 minutes)"
 msgstr "Какво да покажете (10 - 15 минути)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:928
+#: site/lectures/10-tests-types-git.md:926
 msgid "**The product and the problem**: which reports, which rules were hard to write."
 msgstr "**Продуктът и проблемът**: кои отчети, кои правила се пишеха трудно."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:929
+#: site/lectures/10-tests-types-git.md:927
 msgid "**The library**: the helpers, each with a comment and an example. Run `try.js` on a sample document."
 msgstr "**Библиотеката**: helper функциите, всяка с коментар и пример. Изпълнете `try.js` върху примерен документ."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:931
+#: site/lectures/10-tests-types-git.md:929
 msgid "**A rule before and after**: an existing rule rewritten with the library - shorter, and without the catch-all."
 msgstr "**Правило преди и след**: съществуващо правило, пренаписано с библиотеката - по-кратко и без catch-all."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:933
+#: site/lectures/10-tests-types-git.md:931
 msgid "**What next**: the helpers that are still missing, the second product."
 msgstr "**Какво следва**: helper функциите, които още липсват, вторият продукт."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:935
+#: site/lectures/10-tests-types-git.md:933
 msgid "That is the minimum: the library as a CommonJS module, two sample documents and one rewritten rule. Tests, JSDoc types and the local runner are topics of this session and of lecture 9 - nobody expects them in the presentation."
 msgstr "Това е минимумът: библиотеката като CommonJS модул, два примерни документа и едно пренаписано правило. Тестовете, JSDoc типовете и локалният runner са теми от това занятие и от лекция 9 - никой не ги очаква в презентацията."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:939
+#: site/lectures/10-tests-types-git.md:937
 msgid "In class: the first test"
 msgstr "В час: първият тест"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:941
+#: site/lectures/10-tests-types-git.md:939
 msgid "After the presentations we write the first test for one helper of **your** library together, and put `// @ts-check` on the first line of `library.js` - so that you leave the course with a test file that runs."
 msgstr "След презентациите пишем заедно първия тест за една helper функция от **вашата** библиотека и слагаме `// @ts-check` на първия ред на `library.js` - така си тръгвате от курса с тестов файл, който работи."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:945
+#: site/lectures/10-tests-types-git.md:943
 msgid "After the presentation"
 msgstr "След презентацията"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:947
+#: site/lectures/10-tests-types-git.md:945
 msgid "The course project ends with the presentation. Ten sessions are a start, not the end: the next steps - tests with `node:test`, JSDoc for the exported helpers, the local runner, a README - are recommended, at your own pace. Work on a branch and review your own pull request with the questions of \"Pull requests and code review\" in section 9. The second part of `10-tests-types-git/project-checklist.md` in the homework repository lists them. A follow-up course could start right here."
 msgstr "Курсовият проект завършва с презентацията. Десет сесии са начало, а не край: следващите стъпки - тестове с `node:test`, JSDoc за експортираните helper функции, локалния runner, README - са препоръчителни, със свое темпо. Работете в branch и прегледайте сами своя pull request с въпросите от \"Pull requests и code review\" в раздел 9. Втората част на `10-tests-types-git/project-checklist.md` в homework repository ги изброява. Един следващ курс може да започне точно оттук."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:954
+#: site/lectures/10-tests-types-git.md:952
 msgid "After the course"
 msgstr "След курса"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:956
+#: site/lectures/10-tests-types-git.md:954
 msgid "Keep your repositories: the Homework repository with all solutions, and the project. Pull the Labs repository once more for the class code."
 msgstr "Пазете repositories си: Homework repository с всички решения и проекта. Изтеглете (pull) още веднъж Labs repository за кода от часовете."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:958
+#: site/lectures/10-tests-types-git.md:956
 msgid "Next topics, when you need them: TypeScript itself (the [handbook](https://www.typescriptlang.org/docs/handbook/intro.html)), more of Node.js (streams for very large files), and testing with mocks."
 msgstr "Следващи теми, когато ви потрябват: самият TypeScript ([наръчникът](https://www.typescriptlang.org/docs/handbook/intro.html)), още от Node.js (streams за много големи файлове) и тестване с mocks."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:961
+#: site/lectures/10-tests-types-git.md:959
 msgid "Practise: small daily exercises on [Exercism](https://exercism.org/tracks/javascript) (with mentoring) or [Codewars](https://www.codewars.com/), and keep reading [javascript.info](https://javascript.info/) and MDN."
 msgstr "Упражнявайте се: малки ежедневни упражнения в [Exercism](https://exercism.org/tracks/javascript) (с ментори) или [Codewars](https://www.codewars.com/) и продължавайте да четете [javascript.info](https://javascript.info/) и MDN."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:964
+#: site/lectures/10-tests-types-git.md:962
 msgid "The best practice of all: improve one real rule a week - with a test."
 msgstr "Най-доброто упражнение от всички: подобрявайте по едно истинско правило седмично - с тест."
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:966
+#: site/lectures/10-tests-types-git.md:964
 msgid "13. Practice"
 msgstr "13. Упражнения"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:968
+#: site/lectures/10-tests-types-git.md:966
 msgid "In your copy of the Homework repository, first get the new tasks:"
 msgstr "Във вашето копие на Homework repository първо изтеглете новите задачи:"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:975
+#: site/lectures/10-tests-types-git.md:973
 msgid "Each file has the description of a part right before its `your code` lines, and its checks right after them. Tasks 2 and 4 have two files: in the `.test.js` file you write tests; the `-check.js` file runs them and prints `OK` or `FAIL`."
 msgstr "Всеки файл има описанието на всяка част точно преди нейните редове `your code`, а проверките ѝ - веднага след тях. Задачи 2 и 4 имат по два файла: във файла `.test.js` пишете тестове; файлът `-check.js` ги изпълнява и отпечатва `OK` или `FAIL`."
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:979
+#: site/lectures/10-tests-types-git.md:977
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:979
+#: site/lectures/10-tests-types-git.md:977
 msgid "File"
 msgstr "Файл"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:979
+#: site/lectures/10-tests-types-git.md:977
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:981
+#: site/lectures/10-tests-types-git.md:979
 msgid "Predict 20 results: which `assert` checks pass and which throw"
 msgstr "Предвидете 20 резултата: кои проверки с `assert` минават и кои хвърлят грешка"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:982
+#: site/lectures/10-tests-types-git.md:980
 msgid "Write tests with `node:test` for four library helpers. `task2-check.js` runs them against the correct library - they must pass - and against five versions with hidden bugs - each must be caught"
 msgstr "Напишете тестове с `node:test` за четири helper функции на библиотека. `task2-check.js` ги изпълнява срещу правилната библиотека - трябва да минат - и срещу пет версии със скрити бъгове - всеки трябва да бъде хванат"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:983
+#: site/lectures/10-tests-types-git.md:981
 msgid "Open it in VSCode: `// @ts-check` underlines six bugs. Fix them - the checks confirm - and write a `@typedef` for a record of the record list"
 msgstr "Отворете го във VSCode: `// @ts-check` подчертава шест бъга. Поправете ги - проверките потвърждават - и напишете `@typedef` за един запис от списъка със записи"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:984
+#: site/lectures/10-tests-types-git.md:982
 msgid "Write tests for the rule CHK-0211 on the sample reports, with a fake `emit`. `task4-check.js` runs them against the rule and against five broken versions of it"
 msgstr "Напишете тестове за правилото CHK-0211 върху примерните отчети, с фалшив `emit`. `task4-check.js` ги изпълнява срещу правилото и срещу пет негови развалени версии"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:985
+#: site/lectures/10-tests-types-git.md:983
 msgid "Clean an older helper the way a linter and a reviewer would ask: no `var`, no `==`, no catch-all - with the same results"
 msgstr "Изчистете по-стара helper функция така, както биха поискали linter и reviewer: без `var`, без `==`, без catch-all - със същите резултати"
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:987
+#: site/lectures/10-tests-types-git.md:985
 msgid "Summary"
 msgstr "Обобщение"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:989
+#: site/lectures/10-tests-types-git.md:987
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:989
+#: site/lectures/10-tests-types-git.md:987
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:991
+#: site/lectures/10-tests-types-git.md:989
 msgid "Small programs that check results; run them after every change; every fixed bug gets a test"
 msgstr "Малки програми, които проверяват резултати; изпълнявайте ги след всяка промяна; всеки поправен бъг получава тест"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:992
+#: site/lectures/10-tests-types-git.md:990
 msgid "`node:assert/strict`: `equal`, `deepEqual` (content, key order ignored), `ok`, `match`, `throws`, `rejects`"
 msgstr "`node:assert/strict`: `equal`, `deepEqual` (по съдържание, без значение от реда на ключовете), `ok`, `match`, `throws`, `rejects`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:993
+#: site/lectures/10-tests-types-git.md:991
 msgid "`test(\"sentence\", fn)`, `describe`, hooks, `mock.fn()`; `node --test` finds `test/` and `*.test.js`; exit code 1 on failure"
 msgstr "`test(\"sentence\", fn)`, `describe`, hooks, `mock.fn()`; `node --test` намира `test/` и `*.test.js`; exit code 1 при неуспех"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:994
+#: site/lectures/10-tests-types-git.md:992
 msgid "What to test"
 msgstr "Какво да тестваме"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:994
+#: site/lectures/10-tests-types-git.md:992
 msgid "Normal case, missing, empty, wrong type, odd formats, boundaries, `0` / `false` / `\"\"`"
 msgstr "Нормалният случай, липсващо, празно, грешен тип, странни формати, граници, `0` / `false` / `\"\"`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:995
+#: site/lectures/10-tests-types-git.md:993
 msgid "Rules"
 msgstr "Правила"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:995
+#: site/lectures/10-tests-types-git.md:993
 msgid "A fake `emit` (or `mock.fn()`), the runner of lecture 9 as a module, the sample reports"
 msgstr "Фалшив `emit` (или `mock.fn()`), runner-ът от лекция 9 като модул, примерните отчети"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:996
+#: site/lectures/10-tests-types-git.md:994
 msgid "JSDoc"
 msgstr "JSDoc"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:996
+#: site/lectures/10-tests-types-git.md:994
 msgid "`/** ... */` before a function: description, `@param {type} name`, `@returns`, `@example`, `@throws`"
 msgstr "`/** ... */` преди функция: описание, `@param {type} name`, `@returns`, `@example`, `@throws`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:997
+#: site/lectures/10-tests-types-git.md:995
 msgid "Names the shape of a report; `[name]` = optional; `import(\"./types.js\").Report`"
 msgstr "Дава име на формата на отчет; `[name]` = незадължително; `import(\"./types.js\").Report`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:998
+#: site/lectures/10-tests-types-git.md:996
 msgid "First line of a file; VSCode checks types, typos, possibly undefined; `jsconfig.json` for the whole project"
 msgstr "Първият ред на файла; VSCode проверява типове, правописни грешки, possibly undefined; `jsconfig.json` за целия проект"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:999
+#: site/lectures/10-tests-types-git.md:997
 msgid "Likely bugs and team rules (`no-undef`, `eqeqeq`, `no-var`); `npx eslint . --fix`"
 msgstr "Вероятни бъгове и правила на екипа (`no-undef`, `eqeqeq`, `no-var`); `npx eslint . --fix`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1000
+#: site/lectures/10-tests-types-git.md:998
 msgid "Only the layout; format on save; no style debates in reviews"
 msgstr "Само оформлението; форматиране при записване; без спорове за стил в прегледите"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1001
+#: site/lectures/10-tests-types-git.md:999
 msgid "`git switch -c name`, commit, `git switch main`, `git merge name`, `git branch -d name`"
 msgstr "`git switch -c name`, commit, `git switch main`, `git merge name`, `git branch -d name`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1002
+#: site/lectures/10-tests-types-git.md:1000
 msgid "Conflicts"
 msgstr "Конфликти"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1002
+#: site/lectures/10-tests-types-git.md:1000
 msgid "Edit between `<<<<<<<`, `=======`, `>>>>>>>`, remove the markers, `git add`, `git commit`"
 msgstr "Редактирайте между `<<<<<<<`, `=======`, `>>>>>>>`, махнете маркерите, `git add`, `git commit`"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1003
+#: site/lectures/10-tests-types-git.md:1001
 msgid "Pull requests"
 msgstr "Pull requests"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1003
+#: site/lectures/10-tests-types-git.md:1001
 msgid "Push the branch, open a PR, review, approve, merge, delete the branch"
 msgstr "Push на branch-а, отваряне на PR, преглед, одобрение, сливане, изтриване на branch-а"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1004
+#: site/lectures/10-tests-types-git.md:1002
 msgid "Several products"
 msgstr "Няколко продукта"
 
 #. table cell
-#: site/lectures/10-tests-types-git.md:1004
+#: site/lectures/10-tests-types-git.md:1002
 msgid "A core without product paths + one module per product with the same functions"
 msgstr "Ядро без пътища на продукти + по един модул за продукт със същите функции"
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:1006
+#: site/lectures/10-tests-types-git.md:1004
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1008
+#: site/lectures/10-tests-types-git.md:1006
 msgid "`10-tests-types-git/` (in the homework repository): write `fleetSummary` - a summary of a fleet of reports that uses something from every lecture - in `homework-fleet.js`, and at least three tests for it in `homework.test.js`. Check both with `node 10-tests-types-git/homework.js`."
 msgstr "`10-tests-types-git/` (в homework repository): напишете `fleetSummary` - обобщение на група отчети, което използва по нещо от всяка лекция - в `homework-fleet.js` и поне три теста за нея в `homework.test.js`. Проверете и двете с `node 10-tests-types-git/homework.js`."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1012
+#: site/lectures/10-tests-types-git.md:1010
 msgid "The practice tasks you did not finish in class - recommended, as later tasks and the course project reuse them. Every check must print `OK`."
 msgstr "Задачите за упражнение, които не сте довършили в час - препоръчително, защото следващите задачи и курсовият проект ги използват отново. Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1014
+#: site/lectures/10-tests-types-git.md:1012
 msgid "**Course project - recommended next steps** (the project itself ends with the presentation):"
 msgstr "**Курсов проект - препоръчителни следващи стъпки** (самият проект завършва с презентацията):"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1016
+#: site/lectures/10-tests-types-git.md:1014
 msgid "tests with `node:test` for the library and for one rule (`npm test`);"
 msgstr "тестове с `node:test` за библиотеката и за едно правило (`npm test`);"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1017
+#: site/lectures/10-tests-types-git.md:1015
 msgid "JSDoc for every exported helper, and `// @ts-check` in every file;"
 msgstr "JSDoc за всяка експортирана helper функция и `// @ts-check` във всеки файл;"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1018
+#: site/lectures/10-tests-types-git.md:1016
 msgid "`run-rule.js` (lecture 9): the rewritten rule gives the same alerts as the old one on your samples;"
 msgstr "`run-rule.js` (лекция 9): пренаписаното правило дава същите alerts като старото върху вашите примерни документи;"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1020
+#: site/lectures/10-tests-types-git.md:1018
 msgid "a README with an example per helper;"
 msgstr "README с пример за всяка helper функция;"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1021
+#: site/lectures/10-tests-types-git.md:1019
 msgid "put the last changes on a branch and review your own pull request. The checklist: `10-tests-types-git/project-checklist.md`, second part."
 msgstr "сложете последните промени в branch и прегледайте сами своя pull request. Списъкът за проверка: `10-tests-types-git/project-checklist.md`, втората част."
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1023
+#: site/lectures/10-tests-types-git.md:1021
 msgid "Optional: add ESLint to the project, run it on two of your existing rules, and count what it finds."
 msgstr "По желание: добавете ESLint в проекта, изпълнете го върху две от съществуващите си правила и пребройте какво намира."
 
 #. heading 2
-#: site/lectures/10-tests-types-git.md:1026
+#: site/lectures/10-tests-types-git.md:1024
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1028
+#: site/lectures/10-tests-types-git.md:1026
 msgid "Node.js: [Test runner](https://nodejs.org/api/test.html), [Assert](https://nodejs.org/api/assert.html), [Mocking in tests](https://nodejs.org/en/learn/test-runner/mocking)"
 msgstr "Node.js: [Test runner](https://nodejs.org/api/test.html), [Assert](https://nodejs.org/api/assert.html), [Mocking in tests](https://nodejs.org/en/learn/test-runner/mocking)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1031
+#: site/lectures/10-tests-types-git.md:1029
 msgid "JSDoc and types: [JSDoc Reference (TypeScript handbook)](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html), [Type Checking JavaScript Files](https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html), [JavaScript in VS Code](https://code.visualstudio.com/docs/languages/javascript), [jsconfig.json](https://code.visualstudio.com/docs/languages/jsconfig), [TypeScript in 5 minutes](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)"
 msgstr "JSDoc и типове: [JSDoc Reference (TypeScript handbook)](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html), [Type Checking JavaScript Files](https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html), [JavaScript in VS Code](https://code.visualstudio.com/docs/languages/javascript), [jsconfig.json](https://code.visualstudio.com/docs/languages/jsconfig), [TypeScript in 5 minutes](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1036
+#: site/lectures/10-tests-types-git.md:1034
 msgid "Tools: [ESLint - Getting started](https://eslint.org/docs/latest/use/getting-started), [Prettier](https://prettier.io/docs/), [ESLint extension for VS Code](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)"
 msgstr "Инструменти: [ESLint - Getting started](https://eslint.org/docs/latest/use/getting-started), [Prettier](https://prettier.io/docs/), [ESLint extension for VS Code](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1039
+#: site/lectures/10-tests-types-git.md:1037
 msgid "Git: [Pro Git - Git Branching](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell), [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), [Resolving a merge conflict on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github)"
 msgstr "Git: [Pro Git - Git Branching](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell), [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), [Resolving a merge conflict on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1042
+#: site/lectures/10-tests-types-git.md:1040
 msgid "javascript.info: [Automated testing with Mocha](https://javascript.info/testing-mocha) (the ideas are the same for `node:test`)"
 msgstr "javascript.info: [Automated testing with Mocha](https://javascript.info/testing-mocha) (идеите са същите за `node:test`)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1043
+#: site/lectures/10-tests-types-git.md:1041
 msgid "Videos: [Git Tutorial for Beginners: Command-Line Fundamentals](https://www.youtube.com/watch?v=HVsySz-h9r4), [GitHub Tutorial for Beginners](https://www.youtube.com/watch?v=0fKg7e37bQE)"
 msgstr "Видеа: [Git Tutorial for Beginners: Command-Line Fundamentals](https://www.youtube.com/watch?v=HVsySz-h9r4), [GitHub Tutorial for Beginners](https://www.youtube.com/watch?v=0fKg7e37bQE)"
 
 #. paragraph
-#: site/lectures/10-tests-types-git.md:1046
+#: site/lectures/10-tests-types-git.md:1044
 msgid "**This was the last session.** Thank you for the questions and the work. Keep the library growing - one helper, one test, one rule at a time."
 msgstr "**Това беше последното занятие.** Благодаря за въпросите и за работата. Нека библиотеката продължава да расте - по една helper функция, един тест, едно правило наведнъж."
+
+#~ msgid "Lecture 6 showed the same idea with a class per product - the same interface, other paths. Plain objects of functions, as here, are simpler and enough."
+#~ msgstr "Лекция 6 показа същата идея с клас за всеки продукт - същият интерфейс, други пътища. Обикновени обекти от функции, както тук, са по-прости и достатъчни."
 
 #~ msgid "<span><a href=\"../example-document\"><code>doc</code>: the example JSON document</a></span>"
 #~ msgstr "<span><a href=\"../example-document\"><code>doc</code>: примерният JSON документ</a></span>"

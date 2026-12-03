@@ -1964,7 +1964,7 @@ console.log(factorial(3));              // 6
 ```
 
 Recursion fits nested data of unknown depth - for example, finding a key at any
-level of a report (session 6). Without a base case the stack overflows:
+level of a report. Without a base case the stack overflows:
 `RangeError: Maximum call stack size exceeded`.
 
 ::: info Animation
