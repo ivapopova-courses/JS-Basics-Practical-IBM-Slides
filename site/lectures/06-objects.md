@@ -100,17 +100,16 @@ record in a list. Rules spend most of their lines reading objects - safely.
 
 MDN: [Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
 
-Imagine taking a piece of data and attaching a label to it, like the lines of a
-paper form:
+An array keeps values by **position**: `scores[0]`, `scores[1]`. An object keeps
+values by **name**: each value gets a label (a key), and you look it up by that
+label instead of counting positions:
 
 ```
 name: "Pesho",
 town: "Sofia"
 ```
 
-Instead of counting positions or slots as in arrays, you look values up by their
-label. In JavaScript, an object groups all those labeled details of one thing under
-one name.
+An object groups all the labeled details of one thing under one name.
 
 Each field is a **property**: a **key** (the label - a string) and a **value**
 (any type: a number, a string, an array, even another object).
@@ -132,8 +131,8 @@ console.log(student1.address.town);     // Sofia - first the address, then its t
 A value can also be a function - then the property is called a **method**: an
 action the object can do. Section 10 shows methods.
 
-The report is a form of the same kind. Its part `overview` is an object with
-three properties:
+The report works the same way. Its part `overview` is an object with three
+properties:
 
 ```js run
 console.log(doc.overview);
@@ -159,8 +158,10 @@ console.log(dictionary.banana);     // Banane
 ```
 
 A JSON report is exactly this: objects of data, with objects and arrays inside.
-Some of its objects are forms (`overview`: model, serial, version), and some are
-dictionaries: `doc.inventory.modules` looks a module up by its id (section 6).
+Some of its objects are **records** - fixed field names that describe one thing
+(`overview`: model, serial, version). Others are **dictionaries** - the keys are
+ids you do not know in advance: `doc.inventory.modules` looks a module up by its
+id (section 6).
 
 ### Objects and arrays
 
@@ -169,7 +170,7 @@ dictionaries: `doc.inventory.modules` looks a module up by its id (section 6).
 | Values are found by | a number: the **index** | a name: the **key** |
 | Written as | `["a", "b"]` | `{ x: "a", y: "b" }` |
 | Order | the order of the elements is the data | keys have an order too, but you look them up by name |
-| Typical use | a list of things of one kind | the parts of one thing; or a dictionary keyed by ids |
+| Typical use | a list of things of one kind | a record of one thing; or a dictionary keyed by ids |
 
 ![The same data in an array and in an object, in memory (simplified): the array keeps the values in a row and finds one by its index, which is not stored; the object stores each key next to its value and finds a value by its key](/diagrams/array-vs-object.svg){.diagram width=920 height=440}
 
@@ -366,9 +367,7 @@ console.log(doc.inventory.modules["12_4.20"].status);      // OK
 
 MDN: [delete](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete)
 
-Back to the paper form: if you look for a field that is not on it, you find
-nothing - but the form does not tear. If you write on an empty line, you have a
-new field. JavaScript objects work the same way:
+Objects are forgiving - sometimes too forgiving:
 
 - Reading a key that does not exist gives `undefined` - **no error**.
 - Writing to a key that does not exist **creates** it.
@@ -394,12 +393,12 @@ changing one. `// @ts-check` (session 10) can catch it.
 
 MDN: [Object.hasOwn()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn), [in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in)
 
-A form can have the line "Phone:" left empty, or have no "Phone" line at all.
+A key can be there with the value `undefined`, or not be there at all.
 Reading the value gives `undefined` in both cases - it cannot tell them apart. The
 operator `in` asks about the **key**, not the value:
 
 ```js run
-const person = { name: "Ada", phone: undefined };      // the line is there, but empty
+const person = { name: "Ada", phone: undefined };      // the key is there, but the value is empty
 
 console.log(person.phone, person.email);               // undefined undefined - the same answer
 console.log("phone" in person, "email" in person);     // true false - in tells them apart
@@ -1295,9 +1294,9 @@ and methods, different values.
 
 ### A factory function
 
-Instead of filling in every form by hand, you print many copies of one blank form
-and only write in the values. A **factory function** is that blank form: a
-function that **returns** a new object. Every object it makes has the same keys:
+Instead of writing the same keys in every object literal by hand, you write them
+once in a function and pass only the values. A **factory function** is a function
+that **returns** a new object. Every object it makes has the same keys:
 
 ```js run
 function developerFactory(firstName, surName, skills) {
