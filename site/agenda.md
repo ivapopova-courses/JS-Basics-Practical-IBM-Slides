@@ -78,8 +78,8 @@ The dates may change: the [Calendar](/calendar) always shows the current ones.
 - Declarations, expressions, arrow functions; parameters, defaults, `return`.
 - Scope; `var` vs `let` / `const`, hoisting; why rule guidelines ask for `const`
   globals that are never changed; pure functions.
-- Functions inside functions, closures; callbacks written as `function (x) {...}`
-  and as arrows.
+- Functions inside functions; callbacks written as `function (x) {...}` and as
+  arrows. Closures, IIFE and recursion: for reading at home (advanced).
 - The structure of a rule: helper functions first, then `rule(doc)`.
 - Reading and modernising an older rule, step by step.
 - **Practice:** our own `versionBelow(a, b)`; a long rule split into small helpers.

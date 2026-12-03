@@ -295,8 +295,8 @@ msgstr "Scope; `var` срещу `let` / `const`, hoisting; защо насоки
 
 #. paragraph
 #: site/agenda.md:81
-msgid "Functions inside functions, closures; callbacks written as `function (x) {...}` and as arrows."
-msgstr "Функции във функции, closures; callbacks, написани като `function (x) {...}` и като arrow functions."
+msgid "Functions inside functions; callbacks written as `function (x) {...}` and as arrows. Closures, IIFE and recursion: for reading at home (advanced)."
+msgstr "Функции във функции; callbacks, написани като `function (x) {...}` и като arrow functions. Closures, IIFE и рекурсия: за четене у дома (advanced)."
 
 #. paragraph
 #: site/agenda.md:83
@@ -517,6 +517,9 @@ msgstr "Финален проект"
 #: site/agenda.md:164
 msgid "See [Final project](/project)."
 msgstr "Вижте [Финален проект](/project)."
+
+#~ msgid "Functions inside functions, closures; callbacks written as `function (x) {...}` and as arrows."
+#~ msgstr "Функции във функции, closures; callbacks, написани като `function (x) {...}` и като arrow functions."
 
 #~ msgid "[Array methods: selecting records and simple lookups](/lectures/07-array-methods)"
 #~ msgstr "[Методи на arrays: избор на записи и прости търсения](/lectures/07-array-methods)"

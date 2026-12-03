@@ -23,7 +23,7 @@ title: 5. Functions, and reading older code
   **pure** helpers that do not change the report;
 - pass a function to another function (a **callback**) - written as
   `function (x) { ... }` and as `x => ...`;
-- write helpers inside other functions, and know what a closure is;
+- write helpers inside other functions;
 - build a rule from small helpers, in the order the rule engine expects, and
   write our own `versionBelow(a, b)`;
 - read an older rule - `var`, nested helpers, `function (x) { return ...; }`
@@ -1838,11 +1838,12 @@ The rule of thumb: arrows for **callbacks** and short helpers; `function`
 declarations for named helpers and **methods**.
 
 
-## 11. More function forms
+## 11. More function forms (advanced) {#_11-more-function-forms}
 
-Three more ways to use a function: keep its variables alive, run it at once, and
-let it call itself. You meet them in older code and in libraries. The homework
-needs the first one, closures; the other two are (advanced).
+Three more ways to use a function: keep its variables alive (a closure), run it at
+once (an IIFE), and let it call itself (recursion). They are rare in check rules,
+so this whole section is for reading at home, when you need it. Only part 2 of
+`homework.js` (`olderThan`) uses a closure, and that part is optional.
 
 ### Closures
 
@@ -1894,10 +1895,10 @@ console.log(hot);       // [ 44, 42 ]
 ```
 
 Every call of `above` has its own `limit`: `tooHot` remembers 40, `tooFull`
-remembers 90. In the homework you write `olderThan(minimum)` - the same idea for
-versions.
+remembers 90. In the homework you can write `olderThan(minimum)` - the same idea
+for versions (optional).
 
-### IIFE: run a function at once (advanced)
+### IIFE: run a function at once
 
 The only way to run an anonymous function that is not stored anywhere is to call it
 right where it is written - an **IIFE** (*Immediately Invoked Function
@@ -1950,7 +1951,7 @@ rarely needed. You still meet it in older code.
 **Functions are values:** [5. A function returns a function](../animations/functionsAsValues.html#5){target="_blank"} (the IIFE at the end)
 :::
 
-### A function that calls itself (advanced)
+### A function that calls itself
 
 A function can call **itself** - this is **recursion**. It needs a **base case**:
 a condition under which it stops. Each call gets its own frame:
@@ -2379,7 +2380,7 @@ Task 4, parts 2, 3 and 5 (`customMap`, `customFilter`, `compose`) go with the
 | Pure function | Result depends only on the arguments; changes nothing outside |
 | Callback | A function passed to a function: `countIf(list, enc => ...)`; `f` not `f()` |
 | Arrow function | `x => expr` returns `expr`; with `{ }` you need `return`; `({ ... })` for an object |
-| Closure | An inner function keeps the variables of the outer one alive |
+| Closure (advanced) | An inner function keeps the variables of the outer one alive |
 | Rule file | Header comment, `const` settings, pure helpers, then `function rule(doc)` |
 | Old style | Helpers inside `rule`, `var`, `function (x) { return ...; }`, catch-all `try / catch` - read it, modernise step by step |
 
@@ -2391,7 +2392,8 @@ Task 4, parts 2, 3 and 5 (`customMap`, `customFilter`, `compose`) go with the
    `return`. They use only sections 1 - 7 of this lecture and the earlier ones.
 2. `05-functions/homework.js` (in the homework repository): the best version of a
    module in a report, a function factory for version checks, and an older rule
-   split into helpers - with the same alerts.
+   split into helpers - with the same alerts. Part 2 (`olderThan`, a function
+   factory) is optional: it needs section 11, which is (advanced).
 3. The practice tasks you did not finish in class - recommended, as later tasks
    and the course project reuse them. Every check must print `OK`.
 4. Optional: take one of your own rules. List its functions: where is each
