@@ -290,8 +290,8 @@ msgstr "4. Какво да тестваме"
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:257
-msgid "Edge cases"
-msgstr "Гранични случаи"
+msgid "4.1. Edge cases"
+msgstr "4.1. Гранични случаи"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:259
@@ -380,8 +380,8 @@ msgstr "Когато поправяте бъг, първо напишете те
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:278
-msgid "Testing a rule"
-msgstr "Тестване на правило"
+msgid "4.2. Testing a rule"
+msgstr "4.2. Тестване на правило"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:280
@@ -475,8 +475,8 @@ msgstr "**Защо си струва?** Във VSCode коментарът се 
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:401
-msgid "The type syntax"
-msgstr "Синтаксисът на типовете"
+msgid "5.1. The type syntax"
+msgstr "5.1. Синтаксисът на типовете"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:403
@@ -580,8 +580,8 @@ msgstr "Примерите след `-` (`\"ENC-01\"`, `\"12_4.20\"`) струв
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:462
-msgid "Types in another file"
-msgstr "Типове в друг файл"
+msgid "6.1. Types in another file"
+msgstr "6.1. Типове в друг файл"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:464
@@ -630,8 +630,8 @@ msgstr "8. Linter и formatter"
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:530
-msgid "ESLint: suspicious code"
-msgstr "ESLint: подозрителен код"
+msgid "8.1. ESLint: suspicious code"
+msgstr "8.1. ESLint: подозрителен код"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:532
@@ -685,8 +685,8 @@ msgstr "Добавете `\"lint\": \"eslint .\"` в scripts на `package.json`
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:612
-msgid "Prettier: the same format for everybody (advanced)"
-msgstr "Prettier: един и същ формат за всички (advanced)"
+msgid "8.2. Prettier: the same format for everybody (advanced)"
+msgstr "8.2. Prettier: един и същ формат за всички (advanced)"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:614
@@ -700,8 +700,8 @@ msgstr "Настройките отиват в `.prettierrc.json` (наприм�
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:628
-msgid "Which tool finds what"
-msgstr "Кой инструмент какво намира"
+msgid "8.3. Which tool finds what"
+msgstr "8.3. Кой инструмент какво намира"
 
 #. table cell
 #: site/lectures/10-tests-types-git.md:630
@@ -814,9 +814,9 @@ msgid "Lecture 1 used Git alone, on one line of history. Working in a team - or 
 msgstr "Лекция 1 използваше Git самостоятелно, върху една линия на историята. Работата в екип - или по промяна, която отнема няколко дни - изисква **branches**."
 
 #. heading 3
-#: site/lectures/10-tests-types-git.md:648 site/lectures/10-tests-types-git.md:999
-msgid "Branches"
-msgstr "Branches"
+#: site/lectures/10-tests-types-git.md:648
+msgid "9.1. Branches"
+msgstr "9.1. Branches"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:650
@@ -830,8 +830,8 @@ msgstr "По-старите ръководства използват `git branc
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:668
-msgid "Merging (advanced)"
-msgstr "Сливане (merge) (advanced)"
+msgid "9.2. Merging (advanced)"
+msgstr "9.2. Сливане (merge) (advanced)"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:676
@@ -840,8 +840,8 @@ msgstr "Когато `main` не се е променял, откакто е с�
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:680
-msgid "Merge conflicts (advanced)"
-msgstr "Конфликти при сливане (advanced)"
+msgid "9.3. Merge conflicts (advanced)"
+msgstr "9.3. Конфликти при сливане (advanced)"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:682
@@ -895,8 +895,8 @@ msgstr "Изтривайте branches, след като са слети."
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:724
-msgid "Pull requests and code review"
-msgstr "Pull requests и code review"
+msgid "9.4. Pull requests and code review"
+msgstr "9.4. Pull requests и code review"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:726
@@ -1075,8 +1075,8 @@ msgstr "Последната част на занятието е за вашия
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:924
-msgid "What to show (10 - 15 minutes)"
-msgstr "Какво да покажете (10 - 15 минути)"
+msgid "12.1. What to show (10 - 15 minutes)"
+msgstr "12.1. Какво да покажете (10 - 15 минути)"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:926
@@ -1105,8 +1105,8 @@ msgstr "Това е минимумът: библиотеката като Common
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:937
-msgid "In class: the first test"
-msgstr "В час: първият тест"
+msgid "12.2. In class: the first test"
+msgstr "12.2. В час: първият тест"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:939
@@ -1115,8 +1115,8 @@ msgstr "След презентациите пишем заедно първия
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:943
-msgid "After the presentation"
-msgstr "След презентацията"
+msgid "12.3. After the presentation"
+msgstr "12.3. След презентацията"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:945
@@ -1125,8 +1125,8 @@ msgstr "Курсовият проект завършва с презентаци
 
 #. heading 3
 #: site/lectures/10-tests-types-git.md:952
-msgid "After the course"
-msgstr "След курса"
+msgid "12.4. After the course"
+msgstr "12.4. След курса"
 
 #. paragraph
 #: site/lectures/10-tests-types-git.md:954
@@ -1282,6 +1282,11 @@ msgstr "Вероятни бъгове и правила на екипа (`no-und
 #: site/lectures/10-tests-types-git.md:998
 msgid "Only the layout; format on save; no style debates in reviews"
 msgstr "Само оформлението; форматиране при записване; без спорове за стил в прегледите"
+
+#. table cell
+#: site/lectures/10-tests-types-git.md:999
+msgid "Branches"
+msgstr "Branches"
 
 #. table cell
 #: site/lectures/10-tests-types-git.md:999

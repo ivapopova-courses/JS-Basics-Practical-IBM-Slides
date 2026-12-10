@@ -95,8 +95,8 @@ msgstr "**Variables в паметта:** [1. Деклариране и прис�
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:62
-msgid "`let` and `const`"
-msgstr "`let` и `const`"
+msgid "1.1. `let` and `const`"
+msgstr "1.1. `let` и `const`"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:64
@@ -165,8 +165,8 @@ msgstr "**Variables в паметта:** [5. `const`](../animations/variablesInM
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:93
-msgid "Strict mode: no variables by accident"
-msgstr "Strict mode: без случайни variables"
+msgid "1.2. Strict mode: no variables by accident"
+msgstr "1.2. Strict mode: без случайни variables"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:95
@@ -340,8 +340,8 @@ msgstr "MDN: [typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Re
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:187
-msgid "Numbers"
-msgstr "Numbers"
+msgid "3.2. Numbers"
+msgstr "3.2. Numbers"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:189
@@ -364,9 +364,9 @@ msgid "**Numbers in memory:** [1. Bits and integers](../animations/numbersInMemo
 msgstr "**Числата в паметта:** [1. Битове и цели числа](../animations/numbersInMemory.html#1){target=\"_blank\"}, [2. Дроби и 0.1](../animations/numbersInMemory.html#2){target=\"_blank\"}, [4. 0.1 + 0.2](../animations/numbersInMemory.html#4){target=\"_blank\"}, [6. NaN и Infinity](../animations/numbersInMemory.html#6){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/02-variables-and-types.md:210 site/lectures/02-variables-and-types.md:481
-msgid "Strings"
-msgstr "Strings"
+#: site/lectures/02-variables-and-types.md:210
+msgid "3.3. Strings"
+msgstr "3.3. Strings"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:212
@@ -390,8 +390,8 @@ msgstr "**Template strings** (с обратни кавички) могат да 
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:246
-msgid "`undefined` and `null`"
-msgstr "`undefined` и `null`"
+msgid "3.4. `undefined` and `null`"
+msgstr "3.4. `undefined` и `null`"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:248
@@ -435,8 +435,8 @@ msgstr "5. Оператори"
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:287
-msgid "Assignment"
-msgstr "Присвояване"
+msgid "5.1. Assignment"
+msgstr "5.1. Присвояване"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:289
@@ -455,8 +455,8 @@ msgstr "**Как се изчислява един израз:** [3. Присво
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:308
-msgid "Arithmetic"
-msgstr "Аритметика"
+msgid "5.2. Arithmetic"
+msgstr "5.2. Аритметика"
 
 #. table cell
 #: site/lectures/02-variables-and-types.md:310
@@ -500,8 +500,8 @@ msgstr "Пример с дисково пространство - от байт�
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:331
-msgid "Precedence"
-msgstr "Приоритет"
+msgid "5.3. Precedence"
+msgstr "5.3. Приоритет"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:333
@@ -555,13 +555,13 @@ msgstr "7. Преобразуване на стойности"
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:377
-msgid "The values in the report JSON are strings"
-msgstr "Стойностите в JSON отчета са strings"
+msgid "7.1. The values in the report JSON are strings"
+msgstr "7.1. Стойностите в JSON отчета са strings"
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:389
-msgid "String to number"
-msgstr "От string към number"
+msgid "7.2. String to number"
+msgstr "7.2. От string към number"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:391
@@ -600,8 +600,8 @@ msgstr "**Типове, сравнения и логика:** [2. От string к
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:417
-msgid "Number to string"
-msgstr "От number към string"
+msgid "7.3. Number to string"
+msgstr "7.3. От number към string"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:427
@@ -610,8 +610,8 @@ msgstr "Примерното правило обвива името в `String(.
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:430
-msgid "\"yes\" / \"no\" to boolean"
-msgstr "\"yes\" / \"no\" към boolean"
+msgid "7.4. \"yes\" / \"no\" to boolean"
+msgstr "7.4. \"yes\" / \"no\" към boolean"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:432
@@ -620,8 +620,8 @@ msgstr "Сравнявайте с текста, който очаквате - `=
 
 #. heading 3
 #: site/lectures/02-variables-and-types.md:443
-msgid "From EPOCH to a date"
-msgstr "От EPOCH към дата"
+msgid "7.5. From EPOCH to a date"
+msgstr "7.5. От EPOCH към дата"
 
 #. paragraph
 #: site/lectures/02-variables-and-types.md:445
@@ -722,6 +722,11 @@ msgstr "Типове"
 #: site/lectures/02-variables-and-types.md:480
 msgid "`number`, `string`, `boolean`, `undefined`, `null`; check with `typeof`"
 msgstr "`number`, `string`, `boolean`, `undefined`, `null`; проверка с `typeof`"
+
+#. table cell
+#: site/lectures/02-variables-and-types.md:481
+msgid "Strings"
+msgstr "Strings"
 
 #. table cell
 #: site/lectures/02-variables-and-types.md:481

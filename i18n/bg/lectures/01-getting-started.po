@@ -105,8 +105,8 @@ msgstr "1. За курса"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:54
-msgid "The trainer"
-msgstr "Преподавателят"
+msgid "1.1. The trainer"
+msgstr "1.1. Преподавателят"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:56
@@ -175,8 +175,8 @@ msgstr "Докторант по системи с изкуствен интел�
 
 #. heading 3
 #: site/lectures/01-getting-started.md:87
-msgid "The goal"
-msgstr "Целта"
+msgid "1.2. The goal"
+msgstr "1.2. Целта"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:89
@@ -210,8 +210,8 @@ msgstr "**Приложено към вашата работа:** да четет
 
 #. heading 3
 #: site/lectures/01-getting-started.md:108
-msgid "The sessions"
-msgstr "Занятията"
+msgid "1.3. The sessions"
+msgstr "1.3. Занятията"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:110
@@ -280,8 +280,8 @@ msgstr "Всеки пример е показан върху данните, с 
 
 #. heading 3
 #: site/lectures/01-getting-started.md:128
-msgid "How we work"
-msgstr "Как работим"
+msgid "1.4. How we work"
+msgstr "1.4. Как работим"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:130
@@ -305,8 +305,8 @@ msgstr "**Правенето е по-силно от слушането.** Хо�
 
 #. heading 3
 #: site/lectures/01-getting-started.md:143
-msgid "The materials"
-msgstr "Материалите"
+msgid "1.5. The materials"
+msgstr "1.5. Материалите"
 
 #. table cell
 #: site/lectures/01-getting-started.md:145
@@ -344,7 +344,7 @@ msgid "[Animations](/under-the-hood)"
 msgstr "[Анимации](/under-the-hood)"
 
 #. table cell
-#: site/lectures/01-getting-started.md:151 site/lectures/01-getting-started.md:153
+#: site/lectures/01-getting-started.md:151
 msgid "The course project"
 msgstr "Курсовият проект"
 
@@ -352,6 +352,11 @@ msgstr "Курсовият проект"
 #: site/lectures/01-getting-started.md:151
 msgid "[Final project](/project)"
 msgstr "[Финален проект](/project)"
+
+#. heading 3
+#: site/lectures/01-getting-started.md:153
+msgid "1.6. The course project"
+msgstr "1.6. Курсовият проект"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:155
@@ -455,8 +460,8 @@ msgstr "Инсталирайте версията **LTS** (\"long-term support\"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:186
-msgid "A folder for the course"
-msgstr "Папка за курса"
+msgid "2.1. A folder for the course"
+msgstr "2.1. Папка за курса"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:188
@@ -465,8 +470,8 @@ msgstr "Дръжте курса в една папка, например `JS_Bas
 
 #. heading 3
 #: site/lectures/01-getting-started.md:199
-msgid "File and folder names"
-msgstr "Имена на файлове и папки"
+msgid "2.2. File and folder names"
+msgstr "2.2. Имена на файлове и папки"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:201
@@ -495,8 +500,8 @@ msgstr "3. Писане на код: VSCode"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:211
-msgid "Text editors and IDEs"
-msgstr "Текстови редактори и IDE"
+msgid "3.1. Text editors and IDEs"
+msgstr "3.1. Текстови редактори и IDE"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:213
@@ -535,8 +540,8 @@ msgstr "VSCode е по средата: лек редактор, който ст�
 
 #. heading 3
 #: site/lectures/01-getting-started.md:228
-msgid "The parts of the window"
-msgstr "Частите на прозореца"
+msgid "3.2. The parts of the window"
+msgstr "3.2. Частите на прозореца"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:230
@@ -575,18 +580,18 @@ msgstr "Вижте [User Interface](https://code.visualstudio.com/docs/getstarte
 
 #. heading 3
 #: site/lectures/01-getting-started.md:244
-msgid "The Command Palette"
-msgstr "Command Palette"
+msgid "3.3. The Command Palette and shortcuts"
+msgstr "3.3. Command Palette и клавишни комбинации"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:246
 msgid "`Ctrl+Shift+P` (macOS: `Cmd+Shift+P`) opens the **Command Palette**: every command of VSCode and its extensions, with search by any part of the name. If you do not know the shortcut for something, type its name there - \"toggle terminal\", \"format document\", \"change language mode\". `Ctrl+P` opens a file by name."
 msgstr "`Ctrl+Shift+P` (macOS: `Cmd+Shift+P`) отваря **Command Palette**: всяка команда на VSCode и неговите разширения, с търсене по произволна част от името. Ако не знаете клавишната комбинация за нещо, напишете името му там - \"toggle terminal\", \"format document\", \"change language mode\". `Ctrl+P` отваря файл по име."
 
-#. heading 3
+#. paragraph
 #: site/lectures/01-getting-started.md:251
-msgid "Shortcuts worth learning first"
-msgstr "Клавишни комбинации, които си струва да научите първо"
+msgid "The shortcuts worth learning first:"
+msgstr "Клавишните комбинации, които си струва да научите първо:"
 
 #. table cell
 #: site/lectures/01-getting-started.md:253
@@ -650,8 +655,8 @@ msgstr "На macOS използвайте `Cmd` вместо `Ctrl` и `Option` 
 
 #. heading 3
 #: site/lectures/01-getting-started.md:268
-msgid "Extensions and themes"
-msgstr "Разширения и теми"
+msgid "3.4. Extensions and themes"
+msgstr "3.4. Разширения и теми"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:270
@@ -665,8 +670,8 @@ msgstr "4. Git и GitHub"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:280
-msgid "What they are"
-msgstr "Какво са"
+msgid "4.1. What they are"
+msgstr "4.1. Какво са"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:282
@@ -685,8 +690,8 @@ msgstr "Git е инструментът; GitHub е едно място, къде
 
 #. heading 3
 #: site/lectures/01-getting-started.md:292
-msgid "Why version control"
-msgstr "Защо контрол на версиите"
+msgid "4.2. Why version control"
+msgstr "4.2. Защо контрол на версиите"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:294
@@ -710,8 +715,8 @@ msgstr "**Branches**: изпробвайте нова функционалнос
 
 #. heading 3
 #: site/lectures/01-getting-started.md:301
-msgid "Local, centralized and distributed"
-msgstr "Локални, централизирани и разпределени"
+msgid "4.3. Local, centralized and distributed"
+msgstr "4.3. Локални, централизирани и разпределени"
 
 #. table cell
 #: site/lectures/01-getting-started.md:303
@@ -770,8 +775,8 @@ msgstr "**всяко** копие има цялата история; сървъ
 
 #. heading 3
 #: site/lectures/01-getting-started.md:309
-msgid "The main ideas"
-msgstr "Основните идеи"
+msgid "4.4. The main ideas"
+msgstr "4.4. Основните идеи"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:311
@@ -805,8 +810,8 @@ msgstr "**Clone** - копиране на отдалечено repository на �
 
 #. heading 3
 #: site/lectures/01-getting-started.md:321
-msgid "Set up Git once"
-msgstr "Настройте Git веднъж"
+msgid "4.5. Set up Git once"
+msgstr "4.5. Настройте Git веднъж"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:323
@@ -820,13 +825,13 @@ msgstr "Без `--global` настройката важи само за reposito
 
 #. heading 3
 #: site/lectures/01-getting-started.md:340
-msgid "A new repository: `git init`"
-msgstr "Ново repository: `git init`"
+msgid "4.6. A new repository: `git init`"
+msgstr "4.6. Ново repository: `git init`"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:347
-msgid "The three areas, and `git add` / `git commit`"
-msgstr "Трите области и `git add` / `git commit`"
+msgid "4.7. The three areas, and `git add` / `git commit`"
+msgstr "4.7. Трите области и `git add` / `git commit`"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:349
@@ -855,8 +860,8 @@ msgstr "По-старите версии на Git предлагат `git reset 
 
 #. heading 3
 #: site/lectures/01-getting-started.md:368
-msgid "Good commit messages"
-msgstr "Добри съобщения на commits"
+msgid "4.8. Good commit messages"
+msgstr "4.8. Добри съобщения на commits"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:370
@@ -885,8 +890,8 @@ msgstr "Не помага"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:379
-msgid "`git status` and `git log`"
-msgstr "`git status` и `git log`"
+msgid "4.9. `git status` and `git log`"
+msgstr "4.9. `git status` и `git log`"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:381
@@ -910,8 +915,8 @@ msgstr "GitHub пази [готови шаблони за `.gitignore`](https://
 
 #. heading 3
 #: site/lectures/01-getting-started.md:416
-msgid "From your computer to GitHub"
-msgstr "От компютъра ви към GitHub"
+msgid "4.11. From your computer to GitHub"
+msgstr "4.11. От компютъра ви към GitHub"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:418
@@ -930,8 +935,8 @@ msgstr "**Влизане.** VSCode ви вписва в GitHub с акаунта
 
 #. heading 3
 #: site/lectures/01-getting-started.md:433
-msgid "From GitHub to your computer: `git clone`"
-msgstr "От GitHub към компютъра ви: `git clone`"
+msgid "4.12. From GitHub to your computer: `git clone`"
+msgstr "4.12. От GitHub към компютъра ви: `git clone`"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:439
@@ -940,8 +945,8 @@ msgstr "Това създава папка с файловете и истори
 
 #. heading 3
 #: site/lectures/01-getting-started.md:442
-msgid "Git in VSCode"
-msgstr "Git във VSCode"
+msgid "4.13. Git in VSCode"
+msgstr "4.13. Git във VSCode"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:444
@@ -950,8 +955,8 @@ msgstr "Изгледът **Source Control** (`Ctrl+Shift+G`) прави също
 
 #. heading 3
 #: site/lectures/01-getting-started.md:450
-msgid "The course repositories"
-msgstr "Repositories на курса"
+msgid "4.14. The course repositories"
+msgstr "4.14. Repositories на курса"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:452
@@ -1030,8 +1035,8 @@ msgstr "Имената си приличат само заради маркет�
 
 #. heading 3
 #: site/lectures/01-getting-started.md:497
-msgid "Where JavaScript runs"
-msgstr "Къде се изпълнява JavaScript"
+msgid "5.1. Where JavaScript runs"
+msgstr "5.1. Къде се изпълнява JavaScript"
 
 #. table cell
 #: site/lectures/01-getting-started.md:501
@@ -1090,8 +1095,8 @@ msgstr "Вашите правила за проверка са последни�
 
 #. heading 3
 #: site/lectures/01-getting-started.md:513
-msgid "A short history"
-msgstr "Кратка история"
+msgid "5.2. A short history"
+msgstr "5.2. Кратка история"
 
 #. table cell
 #: site/lectures/01-getting-started.md:515
@@ -1170,8 +1175,8 @@ msgstr "6. Изпълнение на JavaScript"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:533
-msgid "In this site"
-msgstr "В този сайт"
+msgid "6.1. In this site"
+msgstr "6.1. В този сайт"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:535
@@ -1190,8 +1195,8 @@ msgstr "Целият документ, с карта на частите му, �
 
 #. heading 3
 #: site/lectures/01-getting-started.md:551
-msgid "In the browser"
-msgstr "В браузъра"
+msgid "6.2. In the browser"
+msgstr "6.2. В браузъра"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:553
@@ -1220,8 +1225,8 @@ msgstr "Браузърът чете страницата отгоре надол
 
 #. heading 3
 #: site/lectures/01-getting-started.md:578
-msgid "With Node.js in the terminal"
-msgstr "С Node.js в терминала"
+msgid "6.3. With Node.js in the terminal"
+msgstr "6.3. С Node.js в терминала"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:580
@@ -1260,8 +1265,8 @@ msgstr "7. Как се изпълнява една програма"
 
 #. heading 3
 #: site/lectures/01-getting-started.md:612
-msgid "Machine code, compilers and interpreters"
-msgstr "Машинен код, компилатори и интерпретатори"
+msgid "7.1. Machine code, compilers and interpreters"
+msgstr "7.1. Машинен код, компилатори и интерпретатори"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:614
@@ -1285,8 +1290,8 @@ msgstr "Модерните **JavaScript engines** съчетават двете:
 
 #. heading 3
 #: site/lectures/01-getting-started.md:629
-msgid "The JavaScript engine"
-msgstr "JavaScript engine-ът"
+msgid "7.2. The JavaScript engine"
+msgstr "7.2. JavaScript engine-ът"
 
 #. paragraph
 #: site/lectures/01-getting-started.md:631
@@ -1657,6 +1662,9 @@ msgstr "Engine-ът: [V8](https://v8.dev/)"
 #: site/lectures/01-getting-started.md:801
 msgid "**Next session:** variables, types and operators - `let` and `const`, numbers and strings, and turning the strings of a report into numbers."
 msgstr "**Следващото занятие:** variables, типове и оператори - `let` и `const`, числа и strings и превръщане на strings от отчета в числа."
+
+#~ msgid "Shortcuts worth learning first"
+#~ msgstr "Клавишни комбинации, които си струва да научите първо"
 
 #~ msgid "`console.log(...)` prints its value - our main tool to see what a program does. `doc` is the example JSON document (the file `data/sample-asset.json`); it is ready in every example on this site."
 #~ msgstr "`console.log(...)` отпечатва стойността си - основният ни инструмент, за да видим какво прави една програма. `doc` е примерният JSON документ (файлът `data/sample-asset.json`); той е готов във всеки пример на този сайт."

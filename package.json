@@ -19,7 +19,7 @@
     "i18n:import": "course-i18n import"
   },
   "dependencies": {
-    "@sciscend/course-kit": "github:SciScend/course-kit#v0.6.1"
+    "@sciscend/course-kit": "github:SciScend/course-kit#v0.7.1"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

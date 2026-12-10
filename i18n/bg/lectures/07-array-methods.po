@@ -150,8 +150,8 @@ msgstr "Името на параметъра избирате вие. `enc` е �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:92
-msgid "How the method calls your callback"
-msgstr "Как методът извиква вашия callback"
+msgid "1.1. How the method calls your callback"
+msgstr "1.1. Как методът извиква вашия callback"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:94
@@ -180,8 +180,8 @@ msgstr "**Функциите и данните:** [5. Callback, извикван
 
 #. heading 3
 #: site/lectures/07-array-methods.md:119
-msgid "The methods of this lesson"
-msgstr "Методите в този урок"
+msgid "1.2. The methods of this lesson"
+msgstr "1.2. Методите в този урок"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:121
@@ -265,8 +265,8 @@ msgstr "Никой от тях не променя оригиналния array.
 
 #. heading 3
 #: site/lectures/07-array-methods.md:134
-msgid "The older form: `function (enc) { ... }`"
-msgstr "По-старата форма: `function (enc) { ... }`"
+msgid "1.3. The older form: `function (enc) { ... }`"
+msgstr "1.3. По-старата форма: `function (enc) { ... }`"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:136
@@ -280,8 +280,8 @@ msgstr "И в двете форми `enc` е параметърът - един e
 
 #. heading 3
 #: site/lectures/07-array-methods.md:151
-msgid "Look at the data first: `console.table` (optional)"
-msgstr "Първо погледнете данните: `console.table` (optional)"
+msgid "1.4. Look at the data first: `console.table` (optional)"
+msgstr "1.4. Първо погледнете данните: `console.table` (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:153
@@ -310,8 +310,8 @@ msgstr "`map` създава **нов array** със същия брой еле�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:180
-msgid "Braces need `return`"
-msgstr "Фигурните скоби изискват `return`"
+msgid "2.1. Braces need `return`"
+msgstr "2.1. Фигурните скоби изискват `return`"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:182
@@ -325,8 +325,8 @@ msgstr "Третият callback изчислява `x * 2`, но не го вр�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:194
-msgid "New records, not changed ones"
-msgstr "Нови записи, а не променени"
+msgid "2.2. New records, not changed ones"
+msgstr "2.2. Нови записи, а не променени"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:196
@@ -339,9 +339,9 @@ msgid "This callback builds a **new** object and does not touch `enc`. That matt
 msgstr "Този callback създава **нов** обект и не пипа `enc`. Това е важно: правилото не трябва да променя отчета (лекция 6). `map` винаги дава нов array, но callback, който пише `enc.ok = ...`, пак би променил оригиналния запис в `doc`."
 
 #. heading 3
-#: site/lectures/07-array-methods.md:212 site/lectures/07-array-methods.md:1675
-msgid "The numbers of a version"
-msgstr "Числата на една версия"
+#: site/lectures/07-array-methods.md:212
+msgid "2.3. The numbers of a version"
+msgstr "2.3. Числата на една версия"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:214
@@ -365,8 +365,8 @@ msgstr "`parseInt(\"x\", 10)` е `NaN`, а `NaN || 0` е `0`, защото `NaN`
 
 #. heading 3
 #: site/lectures/07-array-methods.md:246
-msgid "A trap: `.map(parseInt)`"
-msgstr "Капан: `.map(parseInt)`"
+msgid "2.4. A trap: `.map(parseInt)`"
+msgstr "2.4. Капан: `.map(parseInt)`"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:248
@@ -390,8 +390,8 @@ msgstr "**Опитайте:** с `map` вземете firmware на всеки e
 
 #. heading 3
 #: site/lectures/07-array-methods.md:276
-msgid "More transformations (optional)"
-msgstr "Още преобразувания (optional)"
+msgid "2.5. More transformations (optional)"
+msgstr "2.5. Още преобразувания (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:278
@@ -435,8 +435,8 @@ msgstr "**Опитайте:** запазете само enclosures от тип `
 
 #. heading 3
 #: site/lectures/07-array-methods.md:324
-msgid "More conditions (optional)"
-msgstr "Още условия (optional)"
+msgid "3.1. More conditions (optional)"
+msgstr "3.1. Още условия (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:326
@@ -445,8 +445,8 @@ msgstr "Градовете с повече от 340 000 жители:"
 
 #. heading 3
 #: site/lectures/07-array-methods.md:340
-msgid "`filter(Boolean)`: drop the empty values (optional)"
-msgstr "`filter(Boolean)`: махнете празните стойности (optional)"
+msgid "3.2. `filter(Boolean)`: drop the empty values (optional)"
+msgstr "3.2. `filter(Boolean)`: махнете празните стойности (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:342
@@ -480,8 +480,8 @@ msgstr "Тези три метода приемат същия вид прове
 
 #. heading 3
 #: site/lectures/07-array-methods.md:368
-msgid "`find`: the first match, or nothing"
-msgstr "`find`: първото съвпадение или нищо"
+msgid "4.1. `find`: the first match, or nothing"
+msgstr "4.1. `find`: първото съвпадение или нищо"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:370
@@ -495,8 +495,8 @@ msgstr "`missing.state` би хвърлило `TypeError`, защото `missing
 
 #. heading 3
 #: site/lectures/07-array-methods.md:389
-msgid "`some` and `every`"
-msgstr "`some` и `every`"
+msgid "4.2. `some` and `every`"
+msgstr "4.2. `some` и `every`"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:391
@@ -530,8 +530,8 @@ msgstr "**Опитайте:** напишете `allNormal(list)` и го изв�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:414
-msgid "`findIndex` (optional)"
-msgstr "`findIndex` (optional)"
+msgid "4.3. `findIndex` (optional)"
+msgstr "4.3. `findIndex` (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:416
@@ -540,8 +540,8 @@ msgstr "`findIndex` връща **позицията** на първото съв
 
 #. heading 3
 #: site/lectures/07-array-methods.md:424
-msgid "`includes` or `some`? (optional)"
-msgstr "`includes` или `some`? (optional)"
+msgid "4.4. `includes` or `some`? (optional)"
+msgstr "4.4. `includes` или `some`? (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:426
@@ -550,8 +550,8 @@ msgstr "`includes` (лекция 4) сравнява с `===` - търси **т�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:437
-msgid "Finding a value in the record list (optional)"
-msgstr "Търсене на стойност в списъка от записи (optional)"
+msgid "4.5. Finding a value in the record list (optional)"
+msgstr "4.5. Търсене на стойност в списъка от записи (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:439
@@ -625,8 +625,8 @@ msgstr "След това методите на arrays работят както
 
 #. heading 3
 #: site/lectures/07-array-methods.md:488
-msgid "Key and value in the callback"
-msgstr "Ключ и стойност в callback-а"
+msgid "5.1. Key and value in the callback"
+msgstr "5.1. Ключ и стойност в callback-а"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:490
@@ -705,8 +705,8 @@ msgstr "**Опитайте:** напишете `problemText(list)` с тези �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:586
-msgid "Two classic tasks as chains (optional)"
-msgstr "Две класически задачи като вериги (optional)"
+msgid "6.1. Two classic tasks as chains (optional)"
+msgstr "6.1. Две класически задачи като вериги (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:597
@@ -720,8 +720,8 @@ msgstr "Още задачи от този вид има в задача 6 за �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:608
-msgid "When a loop is clearer (optional)"
-msgstr "Кога loop е по-ясен (optional)"
+msgid "6.2. When a loop is clearer (optional)"
+msgstr "6.2. Кога loop е по-ясен (optional)"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:610
@@ -935,8 +935,8 @@ msgstr "Общата сума на продажбите:"
 
 #. heading 3
 #: site/lectures/07-array-methods.md:789
-msgid "What `forEach` cannot do"
-msgstr "Какво `forEach` не може"
+msgid "8.1. What `forEach` cannot do"
+msgstr "8.1. Какво `forEach` не може"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:805
@@ -955,8 +955,8 @@ msgstr "По-старите правила често изграждат нов 
 
 #. heading 3
 #: site/lectures/07-array-methods.md:815
-msgid "Changing the elements"
-msgstr "Промяна на елементите"
+msgid "8.2. Changing the elements"
+msgstr "8.2. Промяна на елементите"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:817
@@ -1010,8 +1010,8 @@ msgstr "**Алгоритми с arrays:** [3. Сума на елементите
 
 #. heading 3
 #: site/lectures/07-array-methods.md:892
-msgid "Always give an initial value"
-msgstr "Винаги давайте начална стойност"
+msgid "9.1. Always give an initial value"
+msgstr "9.1. Винаги давайте начална стойност"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:903
@@ -1020,8 +1020,8 @@ msgstr "Без начална стойност `reduce` върху празен 
 
 #. heading 3
 #: site/lectures/07-array-methods.md:908
-msgid "`reduce` on the report"
-msgstr "`reduce` върху отчета"
+msgid "9.2. `reduce` on the report"
+msgstr "9.2. `reduce` върху отчета"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:926
@@ -1055,8 +1055,8 @@ msgstr "`sort` подрежда елементите **на място** - пр�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:950
-msgid "Without a compare function: as strings"
-msgstr "Без функция за сравнение: като strings"
+msgid "10.1. Without a compare function: as strings"
+msgstr "10.1. Без функция за сравнение: като strings"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:958
@@ -1070,8 +1070,8 @@ msgstr "И версиите са в грешен ред: `\"10.1\"` е първ�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:970
-msgid "The compare function"
-msgstr "Функцията за сравнение"
+msgid "10.2. The compare function"
+msgstr "10.2. Функцията за сравнение"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:972
@@ -1130,8 +1130,8 @@ msgstr "За версии `compareVersions` от лекция 5 **е** функ�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1018
-msgid "Sorting records"
-msgstr "Сортиране на записи"
+msgid "10.3. Sorting records"
+msgstr "10.3. Сортиране на записи"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1020
@@ -1140,8 +1140,8 @@ msgstr "Записите се сортират по някой от ключов
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1034
-msgid "One compare function for any key"
-msgstr "Една функция за сравнение за всеки ключ"
+msgid "10.4. One compare function for any key"
+msgstr "10.4. Една функция за сравнение за всеки ключ"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1036
@@ -1155,8 +1155,8 @@ msgstr "Приоритетите се сортират като текст: \"hi
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1057
-msgid "Several keys"
-msgstr "Няколко ключа"
+msgid "10.5. Several keys"
+msgstr "10.5. Няколко ключа"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1059
@@ -1175,8 +1175,8 @@ msgstr "От ES2019 `sort` е **стабилен**: елементите, кои
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1099
-msgid "`sort` changes the array - sort a copy"
-msgstr "`sort` променя array-я - сортирайте копие"
+msgid "10.6. `sort` changes the array - sort a copy"
+msgstr "10.6. `sort` променя array-я - сортирайте копие"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1114
@@ -1200,8 +1200,8 @@ msgstr "`reverse` обръща array-я на място; `toReversed` (ES2023) �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1124
-msgid "The boolean compare function - a bug in older code"
-msgstr "Функция за сравнение, която връща boolean - бъг в по-стария код"
+msgid "10.7. The boolean compare function - a bug in older code"
+msgstr "10.7. Функция за сравнение, която връща boolean - бъг в по-стария код"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1135
@@ -1260,8 +1260,8 @@ msgstr "Правилото иска да попита \"какъв е firmware �
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1208
-msgid "Four ways to write the same grouping"
-msgstr "Четири начина да се напише едно и също групиране"
+msgid "12.1. Four ways to write the same grouping"
+msgstr "12.1. Четири начина да се напише едно и също групиране"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1210
@@ -1305,8 +1305,8 @@ msgstr "Вашият rule engine може да няма `Object.groupBy`. Пра
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1270
-msgid "Two levels: group, then item"
-msgstr "Две нива: група, после item"
+msgid "12.2. Two levels: group, then item"
+msgstr "12.2. Две нива: група, после item"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1272
@@ -1320,8 +1320,8 @@ msgstr "Обходете списъка **веднъж** и всеки след�
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1306
-msgid "Counting per group"
-msgstr "Броене по групи"
+msgid "12.3. Counting per group"
+msgstr "12.3. Броене по групи"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1308
@@ -1335,8 +1335,8 @@ msgstr "13. Индекси: обект, `Map` и `Set` (optional)"
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1319
-msgid "An index: look up instead of searching"
-msgstr "Индекс: търсене по ключ вместо обхождане"
+msgid "13.1. An index: look up instead of searching"
+msgstr "13.1. Индекс: търсене по ключ вместо обхождане"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1321
@@ -1355,8 +1355,8 @@ msgstr "**Опитайте:** потърсете съществуващо със
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1356
-msgid "How much faster?"
-msgstr "Колко по-бързо?"
+msgid "13.2. How much faster?"
+msgstr "13.2. Колко по-бързо?"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1358
@@ -1450,8 +1450,8 @@ msgstr "За индекс в правило и двете работят. Изп
 
 #. heading 3
 #: site/lectures/07-array-methods.md:1425
-msgid "`Set`: unique values"
-msgstr "`Set`: уникални стойности"
+msgid "13.4. `Set`: unique values"
+msgstr "13.4. `Set`: уникални стойности"
 
 #. paragraph
 #: site/lectures/07-array-methods.md:1427
@@ -1647,6 +1647,11 @@ msgstr "По една нова стойност за всеки елемент"
 #: site/lectures/07-array-methods.md:1674
 msgid "`map`; the callback returns the new value"
 msgstr "`map`; callback-ът връща новата стойност"
+
+#. table cell
+#: site/lectures/07-array-methods.md:1675
+msgid "The numbers of a version"
+msgstr "Числата на една версия"
 
 #. table cell
 #: site/lectures/07-array-methods.md:1675

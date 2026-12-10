@@ -110,8 +110,8 @@ msgstr "Стойността може да е от всеки тип - също 
 
 #. heading 3
 #: site/lectures/06-objects.md:81
-msgid "Objects and arrays"
-msgstr "Обекти и arrays"
+msgid "1.1. Objects and arrays"
+msgstr "1.1. Обекти и arrays"
 
 #. paragraph
 #: site/lectures/06-objects.md:83
@@ -170,8 +170,8 @@ msgstr "![Едни и същи данни в array и в обект, в паме
 
 #. heading 3
 #: site/lectures/06-objects.md:94
-msgid "The report is an object"
-msgstr "Отчетът е обект"
+msgid "1.2. The report is an object"
+msgstr "1.2. Отчетът е обект"
 
 #. paragraph
 #: site/lectures/06-objects.md:96
@@ -220,8 +220,8 @@ msgstr "2. Създаване на обект"
 
 #. heading 3
 #: site/lectures/06-objects.md:125
-msgid "The object literal"
-msgstr "Обектният литерал"
+msgid "2.1. The object literal"
+msgstr "2.1. Обектният литерал"
 
 #. paragraph
 #: site/lectures/06-objects.md:127
@@ -240,8 +240,8 @@ msgstr "Запетая след последното property е позволе�
 
 #. heading 3
 #: site/lectures/06-objects.md:154
-msgid "When does a key need quotes?"
-msgstr "Кога ключът иска кавички?"
+msgid "2.2. When does a key need quotes?"
+msgstr "2.2. Кога ключът иска кавички?"
 
 #. paragraph
 #: site/lectures/06-objects.md:156
@@ -255,8 +255,8 @@ msgstr "JSON винаги пише кавичките: `{ \"site\": \"Demo Lab\"
 
 #. heading 3
 #: site/lectures/06-objects.md:173
-msgid "Shorthand properties (ES6)"
-msgstr "Съкратени properties (ES6)"
+msgid "2.3. Shorthand properties (ES6)"
+msgstr "2.3. Съкратени properties (ES6)"
 
 #. paragraph
 #: site/lectures/06-objects.md:175
@@ -275,8 +275,8 @@ msgstr "MDN: [Property accessors](https://developer.mozilla.org/en-US/docs/Web/J
 
 #. heading 3
 #: site/lectures/06-objects.md:191
-msgid "The dot"
-msgstr "Точката"
+msgid "3.1. The dot"
+msgstr "3.1. Точката"
 
 #. paragraph
 #: site/lectures/06-objects.md:193
@@ -295,8 +295,8 @@ msgstr "Това, което пишете след точката, се прие
 
 #. heading 3
 #: site/lectures/06-objects.md:218
-msgid "Square brackets"
-msgstr "Квадратни скоби"
+msgid "3.2. Square brackets"
+msgstr "3.2. Квадратни скоби"
 
 #. paragraph
 #: site/lectures/06-objects.md:220
@@ -320,8 +320,8 @@ msgstr "**Обектите в паметта:** [1. Точка или скоби
 
 #. heading 3
 #: site/lectures/06-objects.md:249
-msgid "A missing key, adding, deleting"
-msgstr "Липсващ ключ, добавяне, изтриване"
+msgid "3.3. A missing key, adding, deleting"
+msgstr "3.3. Липсващ ключ, добавяне, изтриване"
 
 #. paragraph
 #: site/lectures/06-objects.md:251
@@ -355,8 +355,8 @@ msgstr "Последният ред е чест бъг: правописна г�
 
 #. heading 3
 #: site/lectures/06-objects.md:275
-msgid "Missing, or empty?"
-msgstr "Липсва ли, или е празно?"
+msgid "3.4. Missing, or empty?"
+msgstr "3.4. Липсва ли, или е празно?"
 
 #. paragraph
 #: site/lectures/06-objects.md:277
@@ -395,8 +395,8 @@ msgstr "Отчетът е обекти в обекти - с дълги пъти�
 
 #. heading 3
 #: site/lectures/06-objects.md:344
-msgid "A missing level"
-msgstr "Липсващо ниво"
+msgid "4.1. A missing level"
+msgstr "4.1. Липсващо ниво"
 
 #. paragraph
 #: site/lectures/06-objects.md:346
@@ -410,8 +410,8 @@ msgstr "**Обектите в паметта:** [2. Дълъг път](../animat
 
 #. heading 3
 #: site/lectures/06-objects.md:364
-msgid "Optional chaining `?.` and `??` (ES2020)"
-msgstr "Optional chaining `?.` и `??` (ES2020)"
+msgid "4.2. Optional chaining `?.` and `??` (ES2020)"
+msgstr "4.2. Optional chaining `?.` и `??` (ES2020)"
 
 #. paragraph
 #: site/lectures/06-objects.md:366
@@ -450,8 +450,8 @@ msgstr "Слагайте `?.` след всяко ниво, което **мож�
 
 #. heading 3
 #: site/lectures/06-objects.md:403
-msgid "The older way: the `&&` chain"
-msgstr "По-старият начин: веригата с `&&`"
+msgid "4.3. The older way: the `&&` chain"
+msgstr "4.3. По-старият начин: веригата с `&&`"
 
 #. paragraph
 #: site/lectures/06-objects.md:405
@@ -465,8 +465,8 @@ msgstr "Работи, но пътят се пише отново и отново
 
 #. heading 3
 #: site/lectures/06-objects.md:421
-msgid "Arrays inside objects"
-msgstr "Arrays в обекти"
+msgid "4.4. Arrays inside objects"
+msgstr "4.4. Arrays в обекти"
 
 #. paragraph
 #: site/lectures/06-objects.md:423
@@ -535,8 +535,8 @@ msgstr "`Object.keys(obj).length` е броят на properties."
 
 #. heading 3
 #: site/lectures/06-objects.md:466
-msgid "Key and value together: `Object.entries`"
-msgstr "Ключ и стойност заедно: `Object.entries`"
+msgid "5.1. Key and value together: `Object.entries`"
+msgstr "5.1. Ключ и стойност заедно: `Object.entries`"
 
 #. paragraph
 #: site/lectures/06-objects.md:468
@@ -555,8 +555,8 @@ msgstr "Двата loops в този раздел вършат една и съ�
 
 #. heading 3
 #: site/lectures/06-objects.md:495
-msgid "The older loop: `for...in`"
-msgstr "По-старият цикъл: `for...in`"
+msgid "5.2. The older loop: `for...in`"
+msgstr "5.2. По-старият цикъл: `for...in`"
 
 #. paragraph
 #: site/lectures/06-objects.md:497
@@ -605,8 +605,8 @@ msgstr "**Обектите в паметта:** [4. Dictionary](../animations/ob
 
 #. heading 3
 #: site/lectures/06-objects.md:554
-msgid "Information in the key"
-msgstr "Информация в ключа"
+msgid "6.1. Information in the key"
+msgstr "6.1. Информация в ключа"
 
 #. paragraph
 #: site/lectures/06-objects.md:556
@@ -625,8 +625,8 @@ msgstr "Истинските експорти имат и ключове кат�
 
 #. heading 3
 #: site/lectures/06-objects.md:578
-msgid "Building a dictionary: counting and grouping"
-msgstr "Изграждане на dictionary: броене и групиране"
+msgid "6.2. Building a dictionary: counting and grouping"
+msgstr "6.2. Изграждане на dictionary: броене и групиране"
 
 #. paragraph
 #: site/lectures/06-objects.md:580
@@ -745,8 +745,8 @@ msgstr "ключовете са цели пътища с точки; стойн�
 
 #. heading 3
 #: site/lectures/06-objects.md:661
-msgid "Converting between the shapes"
-msgstr "Преобразуване между формите"
+msgid "7.1. Converting between the shapes"
+msgstr "7.1. Преобразуване между формите"
 
 #. paragraph
 #: site/lectures/06-objects.md:663
@@ -760,8 +760,8 @@ msgstr "Обратно, списък става dictionary, когато едн�
 
 #. heading 3
 #: site/lectures/06-objects.md:683
-msgid "A flattened export"
-msgstr "Сплескан (flattened) експорт"
+msgid "7.2. A flattened export"
+msgstr "7.2. Сплескан (flattened) експорт"
 
 #. paragraph
 #: site/lectures/06-objects.md:685
@@ -780,8 +780,8 @@ msgstr "8. Референции и копия"
 
 #. heading 3
 #: site/lectures/06-objects.md:716
-msgid "Primitives are copied, objects are shared"
-msgstr "Примитивите се копират, обектите се споделят"
+msgid "8.1. Primitives are copied, objects are shared"
+msgstr "8.1. Примитивите се копират, обектите се споделят"
 
 #. paragraph
 #: site/lectures/06-objects.md:718
@@ -815,8 +815,8 @@ msgstr "**Variables в паметта:** [2. Копиране на стойно�
 
 #. heading 3
 #: site/lectures/06-objects.md:753
-msgid "A copy"
-msgstr "Копие"
+msgid "8.2. A copy"
+msgstr "8.2. Копие"
 
 #. paragraph
 #: site/lectures/06-objects.md:755
@@ -880,8 +880,8 @@ msgstr "**Обектите в паметта:** [6. Копия](../animations/ob
 
 #. heading 3
 #: site/lectures/06-objects.md:789
-msgid "Do not change the report"
-msgstr "Не променяйте отчета"
+msgid "8.3. Do not change the report"
+msgstr "8.3. Не променяйте отчета"
 
 #. paragraph
 #: site/lectures/06-objects.md:791
@@ -905,8 +905,8 @@ msgstr "Две кратки форми на модерния JavaScript (ES6), �
 
 #. heading 3
 #: site/lectures/06-objects.md:819
-msgid "Spread `...` - pour out the contents"
-msgstr "Spread `...` - изсипване на съдържанието"
+msgid "9.1. Spread `...` - pour out the contents"
+msgstr "9.1. Spread `...` - изсипване на съдържанието"
 
 #. paragraph
 #: site/lectures/06-objects.md:821
@@ -920,8 +920,8 @@ msgstr "Spread никога не променя оригинала - за раз
 
 #. heading 3
 #: site/lectures/06-objects.md:841
-msgid "Array destructuring"
-msgstr "Array destructuring"
+msgid "9.2. Array destructuring"
+msgstr "9.2. Array destructuring"
 
 #. paragraph
 #: site/lectures/06-objects.md:843
@@ -930,8 +930,8 @@ msgstr "Destructuring е разопаковане: вадите нещата о�
 
 #. heading 3
 #: site/lectures/06-objects.md:860
-msgid "Object destructuring"
-msgstr "Object destructuring"
+msgid "9.3. Object destructuring"
+msgstr "9.3. Object destructuring"
 
 #. paragraph
 #: site/lectures/06-objects.md:862
@@ -995,8 +995,8 @@ msgstr "Върху отчета - по един запис за всеки enclo
 
 #. heading 3
 #: site/lectures/06-objects.md:951
-msgid "The details object of an alert"
-msgstr "Обектът с детайли на alert"
+msgid "11.1. The details object of an alert"
+msgstr "11.1. Обектът с детайли на alert"
 
 #. paragraph
 #: site/lectures/06-objects.md:953
@@ -1005,8 +1005,8 @@ msgstr "Представете си ред в таблица (spreadsheet): за
 
 #. heading 3
 #: site/lectures/06-objects.md:980
-msgid "Fixing the order of the columns"
-msgstr "Фиксиране на реда на колоните"
+msgid "11.2. Fixing the order of the columns"
+msgstr "11.2. Фиксиране на реда на колоните"
 
 #. paragraph
 #: site/lectures/06-objects.md:982

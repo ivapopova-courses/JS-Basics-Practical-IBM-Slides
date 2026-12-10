@@ -122,7 +122,7 @@ A JSON document with the six types:
 | array | `["a", "b"]` | an ordered list of values |
 | object | `{ "key": value }` | keys are **strings in double quotes** |
 
-### JSON is stricter than JavaScript
+### 1.1. JSON is stricter than JavaScript {#json-is-stricter-than-javascript}
 
 | Allowed in a JavaScript object literal | In JSON |
 |---|---|
@@ -135,7 +135,7 @@ A JSON document with the six types:
 VSCode checks `.json` files as you type (red underlines), and online validators such
 as [JSONLint](https://jsonlint.com/) show the exact position of an error.
 
-### `null`: "known to be empty"
+### 1.2. `null`: "known to be empty" {#null-known-to-be-empty}
 
 `undefined` does not exist in JSON - a key is either there or not. `null` is how a
 document says "this key exists, and it has no value" - which is different from a
@@ -186,7 +186,7 @@ console.log(typeof back, back);         // string {"title":"Learn HTML","complet
 The example document `doc` of this site is the result of `JSON.parse` of
 `data/sample-asset.json` - and every check rule gets its `doc` the same way.
 
-### Invalid JSON throws
+### 2.1. Invalid JSON throws {#invalid-json-throws}
 
 ```js run
 const broken = '{ "model": "XR-220", }';      // a trailing comma
@@ -211,7 +211,7 @@ for (const text of ["", "undefined", "{model: 1}", "'x'"]) {
 Data from outside - a file, a web API, a message - can always be broken. Parse it in
 a `try` (section 7), and say **which** file or message failed.
 
-### Readable output: indentation
+### 2.2. Readable output: indentation {#readable-output-indentation}
 
 `JSON.stringify(value, replacer, space)`: the third argument indents the text - 2
 spaces is the usual choice:
@@ -222,7 +222,7 @@ console.log(JSON.stringify(doc.overview, null, 2));
 console.log(JSON.stringify(doc.inventory.enclosures[0], null, "\t"));
 ```
 
-### Choosing what goes in: the replacer
+### 2.3. Choosing what goes in: the replacer {#choosing-what-goes-in-the-replacer}
 
 The second argument chooses the keys - an **array** of key names, or a **function**
 called for every key and value:
@@ -245,7 +245,7 @@ const masked = JSON.stringify(doc.overview, (key, value) =>
 console.log(masked);    // {"model":"XR-220","serial_number":"***92","version":"4.2.1.7"}
 ```
 
-### What JSON cannot hold
+### 2.4. What JSON cannot hold {#what-json-cannot-hold}
 
 `JSON.stringify` silently drops or changes what JSON cannot represent:
 
@@ -294,7 +294,7 @@ features to Node.js quickly; the course uses Node.js 24 (an LTS version).
   (`process`, `require`, the built-in modules) - and does not give them `document`
   or `window`.
 
-### `process`: the running program
+### 3.1. `process`: the running program {#process-the-running-program}
 
 Node.js: [process](https://nodejs.org/api/process.html)
 
@@ -317,7 +317,7 @@ process.exitCode = 1;                   // the exit code: 0 = OK, anything else 
 failed. `check.js` of the practice files does exactly this when a check fails.
 (`process.exit(1)` stops at once - output that is still being written can be lost.)
 
-### `__dirname`: where the file is
+### 3.2. `__dirname`: where the file is {#dirname-where-the-file-is}
 
 `process.cwd()` is the folder you **ran** the program from; `__dirname` is the folder
 of the **file** itself. To read a file next to your script, start from `__dirname` -
@@ -328,7 +328,7 @@ const path = require("node:path");
 const samples = path.join(__dirname, "samples");     // always next to this script
 ```
 
-### The `console` object
+### 3.3. The `console` object {#the-console-object}
 
 MDN: [console](https://developer.mozilla.org/en-US/docs/Web/API/console)
 
@@ -412,9 +412,13 @@ Linux, macOS and Windows.
 Some Windows tools save UTF-8 with a BOM (lecture 8), and `JSON.parse` fails on it.
 Remove it after reading:
 `const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");`
+
+A text file from Windows also ends its lines with `"\r\n"`. Split it into lines
+with `text.split(/\r?\n/)`, not with `"\n"` (lecture 8,
+[Line endings](./08-strings-regex-dates#line-endings-optional)).
 :::
 
-### `require` of a JSON file
+### 4.1. `require` of a JSON file {#require-of-a-json-file}
 
 `require` can read a JSON file directly - the practice files do this with
 `require("../data/sample-asset.json")`:
@@ -434,7 +438,7 @@ files, use `fs.readFileSync` + `JSON.parse`.
 command-line tool `npm`, and the **registry** at [npmjs.com](https://www.npmjs.com/) -
 millions of packages: small helpers, libraries, whole frameworks and tools.
 
-### A project: `package.json`
+### 5.1. A project: `package.json` {#a-project-package-json}
 
 ```bash
 mkdir my-library && cd my-library
@@ -466,7 +470,7 @@ often, and the **dependencies** - the packages it needs.
   long command lines.
 - `"type": "commonjs"` or `"module"` decides how `.js` files are treated (section 6).
 
-### Installing packages (advanced)
+### 5.2. Installing packages (advanced) {#installing-packages-advanced}
 
 ```bash
 npm install some-package              # a dependency of the project
@@ -510,7 +514,7 @@ JavaScript has two module systems:
 | Files | `.js` (default in Node.js), `.cjs` | `.mjs`, or `.js` with `"type": "module"` |
 | Used by | older Node.js code, many tools, **your rule engine** (`require("library.js")`) | browsers, modern Node.js code |
 
-### CommonJS: `module.exports` and `require`
+### 6.1. CommonJS: `module.exports` and `require` {#commonjs-module-exports-and-require}
 
 Node.js: [Modules: CommonJS modules](https://nodejs.org/api/modules.html)
 
@@ -560,7 +564,7 @@ from. Locally, Node.js would look for a **package** named `library.js` in
 `node_modules`; section 10 gives the rule our own file instead.
 :::
 
-### ES modules: `export` and `import` (advanced)
+### 6.2. ES modules: `export` and `import` (advanced) {#es-modules-export-and-import-advanced}
 
 MDN: [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export), [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 
@@ -601,7 +605,7 @@ library with `require`. Your tools and tests may use either.
 
 ## 7. Errors
 
-### What is an exception?
+### 7.1. What is an exception? {#what-is-an-exception}
 
 An **exception** is an event during the run of a program (a *runtime error*) that
 stops its normal flow: reading a key of `undefined`, calling something that is not a
@@ -632,7 +636,7 @@ Read a stack trace from the top: the first line is where the error happened.
 a stack trace is a picture of this stack at the moment of the error
 :::
 
-### The error types
+### 7.2. The error types {#the-error-types}
 
 MDN: [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
 
@@ -665,7 +669,7 @@ for (const attempt of attempts) {
 In rules, almost every error is a `TypeError` - a missing level of the report - or
 a `SyntaxError` from `JSON.parse`.
 
-### `try` / `catch`
+### 7.3. `try` / `catch` {#try-catch}
 
 MDN: [try...catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch)
 
@@ -702,7 +706,7 @@ try {
 console.log(typeof err);                // undefined - err was local to the catch block
 ```
 
-### `finally`
+### 7.4. `finally` {#finally}
 
 `finally` runs **always** - after `try`, or after `catch` - error or not. It is the
 place for clean-up: closing a file, printing a summary, resetting a value.
@@ -723,7 +727,7 @@ console.log(checkReport(doc));
 console.log(checkReport({ status: { device_alias: "LAB-DEV-04" }, inventory: {} }));
 ```
 
-### `throw`: raise your own error
+### 7.5. `throw`: raise your own error {#throw-raise-your-own-error}
 
 MDN: [throw](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw)
 
@@ -782,7 +786,7 @@ try {
 }
 ```
 
-### Return an error, or throw it?
+### 7.6. Return an error, or throw it? {#return-an-error-or-throw-it}
 
 Some code returns an `Error` object instead of throwing it, and the caller
 checks with `instanceof`:
@@ -809,7 +813,7 @@ as an `Error` object. Better rules of thumb:
 - **Unexpected** situations - a bug, data that breaks the contract of a helper - are
   errors: `throw`, and let the caller (or the engine) see them.
 
-### Handling a specific error
+### 7.7. Handling a specific error {#handling-a-specific-error}
 
 `catch` catches **everything**. To react to one kind of error only, check it - and
 throw the others on:
@@ -826,7 +830,7 @@ function parseOrNull(text) {
 console.log(parseOrNull('{"a": 1}'), parseOrNull("{a: 1}"));   // { a: 1 } null
 ```
 
-### Your own error classes (advanced)
+### 7.8. Your own error classes (advanced) {#your-own-error-classes-advanced}
 
 A `class` is a template for making objects; this course does not teach classes,
 so take this as a pattern to copy. A class that **extends** `Error` gives your
@@ -857,7 +861,7 @@ try {
 }
 ```
 
-### A clearer error with a `cause` (ES2022) (advanced)
+### 7.9. A clearer error with a `cause` (ES2022) (advanced) {#a-clearer-error-with-a-cause-es2022-advanced}
 
 When you catch an error and throw a new, clearer one, keep the original as the
 **cause** (ES2022):
@@ -878,7 +882,7 @@ try {
 }
 ```
 
-### The catch-all `catch` in rules
+### 7.10. The catch-all `catch` in rules {#the-catch-all-catch-in-rules}
 
 Many existing rules wrap everything in one `try`:
 
@@ -916,7 +920,7 @@ the network. You need this section for **Node.js tools**: reading many files, `f
 (section 9), and tests (lecture 10).
 :::
 
-### Synchronous and asynchronous
+### 8.1. Synchronous and asynchronous {#synchronous-and-asynchronous}
 
 - **Synchronous**: each task finishes before the next one starts - like waiting in
   the queue at a coffee shop until you have your coffee.
@@ -937,7 +941,7 @@ console.log("End", sum);
 // Start, End ..., and only then: Hello from the timer
 ```
 
-### `async` and `await`
+### 8.2. `async` and `await` {#async-and-await}
 
 MDN: [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function), [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
 
@@ -995,7 +999,7 @@ MDN: [Window: fetch() method](https://developer.mozilla.org/en-US/docs/Web/API/W
 Web APIs answer requests with JSON. `fetch` (in browsers, and global in Node.js 18+)
 sends a request and returns a promise of the **response**.
 
-### HTTP in one minute
+### 9.1. HTTP in one minute {#http-in-one-minute}
 
 - The client sends a **request**: a method (`GET` to read, `POST` to send data), a URL,
   headers, sometimes a body.
@@ -1003,7 +1007,7 @@ sends a request and returns a promise of the **response**.
   server error, ...), headers (`Content-Type: application/json`) and a body - here,
   JSON text.
 
-### The weather, as JSON
+### 9.2. The weather, as JSON {#the-weather-as-json}
 
 [Open-Meteo](https://open-meteo.com/) is a free weather API, without an account. The
 current temperature in Sofia:
@@ -1048,7 +1052,7 @@ Rules can be tested only in the rule engine's web interface - unless you run the
 yourself. With Node.js you can: load a rule **unchanged**, give it a fake `emit` and
 your `library.js`, and run it on a folder of sample reports.
 
-### The folder
+### 10.1. The folder {#the-folder}
 
 The homework repository has one ready (`data/reports/`), and a rule with its library
 (`09-json-node-modules-errors/rules/`):
@@ -1063,7 +1067,7 @@ data/reports/
 `-- README.txt          not JSON - the runner must skip it
 ```
 
-### Loading a rule as it is
+### 10.2. Loading a rule as it is {#loading-a-rule-as-it-is}
 
 A rule file is not a module: it has no `module.exports`, it uses `emit` and
 `require("library.js")` that the **engine** provides. So the runner does what an
@@ -1100,7 +1104,7 @@ rule({ overview: { model: "XR-300" }, status: { device_alias: "LAB-DEV-03" } });
 console.log(alerts);        // [ { id: 'D7F3A9C21E40B815', details: { Model: 'XR-220' } } ]
 ```
 
-### The whole runner
+### 10.3. The whole runner {#the-whole-runner}
 
 The script at the start of the lecture, run on the sample reports:
 

@@ -89,7 +89,7 @@ console.log(ids);       // [ 'ENC-01', 'ENC-02', 'ENC-03', 'ENC-04' ]
 - You choose the name of the parameter. `enc` is short for "enclosure"; any name
   works.
 
-### How the method calls your callback
+### 1.1. How the method calls your callback {#how-the-method-calls-your-callback}
 
 With a named function you can watch the calls:
 
@@ -116,7 +116,7 @@ console.log([2, 4, 6].map(number => number * 2));     // [ 4, 8, 12 ]
 **Functions and data:** [5. A callback, call by call](../animations/functionsAndData.html#5){target="_blank"}
 :::
 
-### The methods of this lesson
+### 1.2. The methods of this lesson {#the-methods-of-this-lesson}
 
 Each of these methods calls your callback with one element at a time. They differ
 in what the callback must return and in what the method gives back:
@@ -131,7 +131,7 @@ in what the callback must return and in what the method gives back:
 
 None of them changes the original array.
 
-### The older form: `function (enc) { ... }`
+### 1.3. The older form: `function (enc) { ... }` {#the-older-form-function-enc}
 
 Older rules write the callback with the keyword `function` (lecture 5, section 9).
 It is the same callback in another form:
@@ -148,7 +148,7 @@ In both forms `enc` is the parameter - one enclosure - and `enc.id` is the
 returned value. The older form needs the word `return`; the short arrow form
 returns the value without it.
 
-### Look at the data first: `console.table` (optional)
+### 1.4. Look at the data first: `console.table` (optional) {#look-at-the-data-first-console-table-optional}
 
 MDN: [console.table()](https://developer.mozilla.org/en-US/docs/Web/API/console/table_static)
 
@@ -177,7 +177,7 @@ console.log(enclosures.map(enc => `${enc.id}: ${enc.state}`));
 // [ 'ENC-01: normal', 'ENC-02: normal', 'ENC-03: degraded', 'ENC-04: normal' ]
 ```
 
-### Braces need `return`
+### 2.1. Braces need `return` {#braces-need-return}
 
 An arrow function with a body in braces `{ ... }` returns a value only with
 `return` (lecture 5, section 10):
@@ -191,7 +191,7 @@ console.log([1, 2, 3].map(x => { x * 2; }));            // [ undefined, undefine
 The third callback calculates `x * 2` but does not return it, so every new
 element is `undefined`.
 
-### New records, not changed ones
+### 2.2. New records, not changed ones {#new-records-not-changed-ones}
 
 The callback can also return an object. Put the object in parentheses,
 `=> ({ ... })` (lecture 5, "Returning an object"): without them, JavaScript reads
@@ -209,7 +209,7 @@ rule must not change the report (lecture 6). `map` always gives a new array, but
 a callback that wrote `enc.ok = ...` would still change the original record in
 `doc`.
 
-### The numbers of a version
+### 2.3. The numbers of a version {#the-numbers-of-a-version}
 
 A version such as `"4.2.1.7"` is a string. To compare two versions, a rule needs
 the parts as numbers. In lecture 4 you did it with a loop; with `map` it is one
@@ -243,7 +243,7 @@ know what `map` does in it:
 var parts = version.split(".").map(function (x) { return parseInt(x, 10) || 0; });
 ```
 
-### A trap: `.map(parseInt)`
+### 2.4. A trap: `.map(parseInt)` {#a-trap-map-parseint}
 
 Why does the line above not simply say `map(parseInt)`, like `map(Number)`?
 Because `map` calls the callback with **three** arguments: the element, its index
@@ -273,7 +273,7 @@ passes only the element: `x => parseInt(x, 10)`.
 **Try it:** use `map` to get the firmware of every enclosure. Then turn
 `"2.14"` into `[ 2, 14 ]`.
 
-### More transformations (optional)
+### 2.5. More transformations (optional) {#more-transformations-optional}
 
 Two tasks on a list of cities - the names only, and each name changed with a
 dictionary (lecture 6):
@@ -321,7 +321,7 @@ console.log(problems.length);       // 1
 
 **Try it:** keep only the enclosures of the type `"HDD-12"`. How many are there?
 
-### More conditions (optional)
+### 3.1. More conditions (optional) {#more-conditions-optional}
 
 The cities with more than 340,000 people:
 
@@ -337,7 +337,7 @@ console.log(populatedCities);
 // [ { name: 'Sofia', population: 1236000 }, { name: 'Plovdiv', population: 343424 } ]
 ```
 
-### `filter(Boolean)`: drop the empty values (optional)
+### 3.2. `filter(Boolean)`: drop the empty values (optional) {#filter-boolean-drop-the-empty-values-optional}
 
 `Boolean` is a function too: `Boolean(x)` is `true` for truthy values. As a
 callback it drops `""`, `undefined` and `null` - and also `0` and `false`:
@@ -365,7 +365,7 @@ These three methods take the same kind of test as `filter`, but they do not
 return an array. `find` returns one element; `some` and `every` return `true` or
 `false`.
 
-### `find`: the first match, or nothing
+### 4.1. `find`: the first match, or nothing {#find-the-first-match-or-nothing}
 
 `find` returns the **first** element that passes the test, and stops there. When
 no element passes, it returns `undefined`. Check for that before you read a
@@ -386,7 +386,7 @@ console.log(missing?.state ?? "not found");             // not found
 `missing.state` would throw a `TypeError`, because `missing` is `undefined`.
 `?.` and `??` (lecture 6) give a fallback instead.
 
-### `some` and `every`
+### 4.2. `some` and `every` {#some-and-every}
 
 - `some` answers "does **at least one** element pass?"
 - `every` answers "do **all** elements pass?"
@@ -411,7 +411,7 @@ length too: `list.length > 0 && list.every(enc => enc.state === "normal")`.
 **Try it:** write `allNormal(list)` and call it with normal records, with a
 failed record, and with `[]`. For this check an empty list must give `false`.
 
-### `findIndex` (optional)
+### 4.3. `findIndex` (optional) {#findindex-optional}
 
 `findIndex` returns the **position** of the first match, or `-1`, instead of the
 element. Use `find` when you need the record itself.
@@ -421,7 +421,7 @@ console.log([1, 2, 3].findIndex(number => number > 1)); // 1
 console.log([1, 2, 3].findIndex(number => number > 9)); // -1
 ```
 
-### `includes` or `some`? (optional)
+### 4.4. `includes` or `some`? (optional) {#includes-or-some-optional}
 
 `includes` (lecture 4) compares with `===` - it looks for an **exact value**.
 `some` takes a **test**:
@@ -434,7 +434,7 @@ console.log(features.some(f => f.startsWith("encr")));         // a test
 console.log(features.some(f => f.toLowerCase() === "DEDUP".toLowerCase()));   // case-insensitive
 ```
 
-### Finding a value in the record list (optional)
+### 4.5. Finding a value in the record list (optional) {#finding-a-value-in-the-record-list-optional}
 
 The key / value records of lecture 4, with `find`:
 
@@ -485,7 +485,7 @@ console.log(Object.keys(modules));
 console.log(Object.values(modules).some(m => m.status !== "OK"));      // true
 ```
 
-### Key and value in the callback
+### 5.1. Key and value in the callback {#key-and-value-in-the-callback}
 
 When you need the key **and** the value, use `Object.entries`. Every element of
 its array is a pair - an array of two. The callback can unpack the pair into two
@@ -583,7 +583,7 @@ print each variable. A `for...of` loop is also fine when it is easier to read
 **Try it:** write `problemText(list)` with these steps. With no matching records it
 returns `""`. Keep the original order.
 
-### Two classic tasks as chains (optional)
+### 6.1. Two classic tasks as chains (optional) {#two-classic-tasks-as-chains-optional}
 
 ```js run
 // TASK 1: the words that start with a given letter
@@ -605,7 +605,7 @@ console.log(sumOfSquaredEvens([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));     // 220
 
 More tasks of this kind are in practice task 6.
 
-### When a loop is clearer (optional)
+### 6.2. When a loop is clearer (optional) {#when-a-loop-is-clearer-optional}
 
 Methods are short and clear for **one** question at a time. A `for...of` loop is
 often better when:
@@ -786,7 +786,7 @@ sales.forEach(sale => totalSales += sale.amount);
 console.log(totalSales);        // 1800
 ```
 
-### What `forEach` cannot do
+### 8.1. What `forEach` cannot do {#what-foreach-cannot-do}
 
 ```js run
 const enclosures = doc.inventory.enclosures;
@@ -812,7 +812,7 @@ Older rules often build a new array like this:
 is `filter`.
 :::
 
-### Changing the elements
+### 8.2. Changing the elements {#changing-the-elements}
 
 Another task: add `isAdmin` to every user. `forEach` can change the objects
 in the array:
@@ -889,7 +889,7 @@ method.
 the same idea with a loop
 :::
 
-### Always give an initial value
+### 9.1. Always give an initial value {#always-give-an-initial-value}
 
 ```js run
 try {
@@ -905,7 +905,7 @@ from a report can be empty - so give the initial value, unless you have checked
 the length first. The rule in section 14 checks for an empty list
 before reaching its `reduce`.
 
-### `reduce` on the report
+### 9.2. `reduce` on the report {#reduce-on-the-report}
 
 ```js run
 const records = [
@@ -947,7 +947,7 @@ MDN: [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaS
 `sort` puts the elements in order **in place** - it changes the array - and
 returns the same array.
 
-### Without a compare function: as strings
+### 10.1. Without a compare function: as strings {#without-a-compare-function-as-strings}
 
 ```js run
 const input = [13, 1, 4, 1, 15, 9];
@@ -967,7 +967,7 @@ console.log(["2.10", "2.14", "2.9", "10.1"].sort());            // [ '10.1', '2.
 
 The versions are in the wrong order too: `"10.1"` first, `"2.9"` last.
 
-### The compare function
+### 10.2. The compare function {#the-compare-function}
 
 `sort(compareFn)` calls `compareFn(a, b)` for pairs of elements. The **sign** of the
 number it returns decides the order:
@@ -1015,7 +1015,7 @@ console.log([...levels].sort(compareVersions));                       // [ '2.9'
 console.log([...levels].sort((a, b) => compareVersions(b, a)));       // highest first
 ```
 
-### Sorting records
+### 10.3. Sorting records {#sorting-records}
 
 Records are sorted by one of their keys. For example, the cities by population,
 highest first:
@@ -1031,7 +1031,7 @@ const sortedCities = [...cities].sort((a, b) => b.population - a.population);
 console.log(sortedCities.map(c => c.name));     // [ 'Sofia', 'Plovdiv', 'Varna', 'Burgas' ]
 ```
 
-### One compare function for any key
+### 10.4. One compare function for any key {#one-compare-function-for-any-key}
 
 One compare function can sort by **any** key:
 
@@ -1054,7 +1054,7 @@ The priorities are sorted as text: "high" < "low" < "medium". To sort them by
 meaning, map each one to a number first: `const rank = { high: 0, medium: 1, low: 2 };`
 and compare `rank[a.priority] - rank[b.priority]`.
 
-### Several keys
+### 10.5. Several keys {#several-keys}
 
 Sort by the first key; when it is equal (the result is `0`), use the second. `||`
 does it in one line: `0` is falsy, so `||` moves on to the next comparison. For
@@ -1096,7 +1096,7 @@ console.table(sorted);
 Since ES2019 `sort` is **stable**: elements that compare as equal keep their
 original order.
 
-### `sort` changes the array - sort a copy
+### 10.6. `sort` changes the array - sort a copy {#sort-changes-the-array-sort-a-copy}
 
 ```js run
 const enclosures = doc.inventory.enclosures;
@@ -1121,7 +1121,7 @@ console.log(byState.map(e => e.id).join(" "));          // ENC-03 ENC-01 ENC-02 
 `reverse` reverses the array in place; `toReversed` (ES2023) returns a reversed
 copy.
 
-### The boolean compare function - a bug in older code
+### 10.7. The boolean compare function - a bug in older code {#the-boolean-compare-function-a-bug-in-older-code}
 
 ```js run
 const levels = ["2.14", "2.10", "2.12"];
@@ -1205,7 +1205,7 @@ A rule wants to ask "what is the firmware of ENC-04?" or "which enclosures are
 there?". Grouping turns the flat list into an object that answers such questions
 directly.
 
-### Four ways to write the same grouping
+### 12.1. Four ways to write the same grouping {#four-ways-to-write-the-same-grouping}
 
 The same task can be solved in several ways. All four group these records as
 `{ "Global Resources": [...], "Enclosures": [...], "Pools": [...] }`:
@@ -1267,7 +1267,7 @@ shows `groupBy(list, keyOf)`, where `keyOf` returns the key of a record. This is
 optional preparation for the later project, not a required helper now.
 :::
 
-### Two levels: group, then item
+### 12.2. Two levels: group, then item {#two-levels-group-then-item}
 
 For a record list, one level is not enough: you want
 `nested["Enclosures"]["ENC-04"]["Firmware"]` - the record list read like the nested
@@ -1303,7 +1303,7 @@ Walk the list **once**, and every later question is a direct lookup. A long
 path with `?.` (lecture 6) works on the result too. This is what library helpers
 for record exports do: group once, then read by path.
 
-### Counting per group
+### 12.3. Counting per group {#counting-per-group}
 
 With the groups ready, counting is `Object.entries` + `map`:
 
@@ -1316,7 +1316,7 @@ console.log(counts.join(", "));         // normal: 3, degraded: 1
 
 ## 13. Indexes: an object, `Map` and `Set` (optional) {#_13-indexes}
 
-### An index: look up instead of searching
+### 13.1. An index: look up instead of searching {#an-index-look-up-instead-of-searching}
 
 "For every enclosure, find its state" - with `find` inside `map`, each lookup may walk
 the whole list again. An **index** is an object built in one pass, keyed by what
@@ -1353,7 +1353,7 @@ Read a missing value with `index[key] ?? "?"` to keep valid `0`, `false` and `""
 the lookups, not inside them. More practice: `homework-index.js`
 (optional).
 
-### How much faster?
+### 13.2. How much faster? {#how-much-faster}
 
 With 9,500 records and 100 lookups, the slow version makes up to 950,000
 comparisons; the index makes 9,500 steps once, and then each lookup is immediate.
@@ -1381,7 +1381,7 @@ console.timeEnd("index");
 console.log(a.join() === b.join());     // true - the same answers
 ```
 
-### `Map`
+### 13.3. `Map` {#map}
 
 MDN: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
@@ -1422,7 +1422,7 @@ For an index inside a rule, both work. Use `Map` when keys are not plain strings
 when ids could clash with inherited keys; use an object when the result goes into
 JSON (an alert, a file).
 
-### `Set`: unique values
+### 13.4. `Set`: unique values {#set-unique-values}
 
 MDN: [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 

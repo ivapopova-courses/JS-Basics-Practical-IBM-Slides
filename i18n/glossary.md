@@ -27,6 +27,7 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | array, arrays | "array-ят" |
 | property, properties | |
 | loop, loops | "loop-ът"; "`for` loop", "безкраен loop", "вложени loops" |
+| iterator, iterators | what `matchAll` and `entries()` return: "връща iterator, а не array"; "iterable" in error messages |
 | scope, block scope, scope chain | |
 | hoisting, closure, callback | |
 | arrow function, function expression, function declaration | |

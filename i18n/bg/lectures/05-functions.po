@@ -135,8 +135,8 @@ msgstr "В програмирането функцията е малка про�
 
 #. heading 3
 #: site/lectures/05-functions.md:127
-msgid "Why use functions?"
-msgstr "Защо да използваме функции?"
+msgid "1.1. Why use functions?"
+msgstr "1.1. Защо да използваме функции?"
 
 #. paragraph
 #: site/lectures/05-functions.md:129
@@ -175,8 +175,8 @@ msgstr "Не се тревожете за подробностите засег�
 
 #. heading 3
 #: site/lectures/05-functions.md:179
-msgid "Functions or procedures?"
-msgstr "Функции или процедури?"
+msgid "1.2. Functions or procedures?"
+msgstr "1.2. Функции или процедури?"
 
 #. paragraph
 #: site/lectures/05-functions.md:181
@@ -245,8 +245,8 @@ msgstr "2. Дефиниране и извикване на функция"
 
 #. heading 3
 #: site/lectures/05-functions.md:200
-msgid "Option 1: a function declaration"
-msgstr "Вариант 1: function declaration"
+msgid "2.1. Option 1: a function declaration"
+msgstr "2.1. Вариант 1: function declaration"
 
 #. paragraph
 #: site/lectures/05-functions.md:202
@@ -275,8 +275,8 @@ msgstr "След затварящата `}` на декларацията не �
 
 #. heading 3
 #: site/lectures/05-functions.md:235
-msgid "Calling a function"
-msgstr "Извикване на функция"
+msgid "2.2. Calling a function"
+msgstr "2.2. Извикване на функция"
 
 #. paragraph
 #: site/lectures/05-functions.md:237
@@ -330,8 +330,8 @@ msgstr "Параметърът и тук се казва `doc`, но не е з�
 
 #. heading 3
 #: site/lectures/05-functions.md:303
-msgid "Option 2: a function expression"
-msgstr "Вариант 2: function expression"
+msgid "2.3. Option 2: a function expression"
+msgstr "2.3. Вариант 2: function expression"
 
 #. paragraph
 #: site/lectures/05-functions.md:305
@@ -360,8 +360,8 @@ msgstr "Function expression **може** да има собствено име, 
 
 #. heading 3
 #: site/lectures/05-functions.md:345
-msgid "A forgotten `;` (advanced)"
-msgstr "Забравена `;` (advanced)"
+msgid "2.4. A forgotten `;` (advanced)"
+msgstr "2.4. Забравена `;` (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:347
@@ -375,8 +375,8 @@ msgstr "JavaScript го чете като `let foo = function () {...}[x, y] = [
 
 #. heading 3
 #: site/lectures/05-functions.md:370
-msgid "Which one to use?"
-msgstr "Кой да използваме?"
+msgid "2.5. Which one to use?"
+msgstr "2.5. Кой да използваме?"
 
 #. paragraph
 #: site/lectures/05-functions.md:372
@@ -425,8 +425,8 @@ msgstr "Параметрите са **локални variables** на функц
 
 #. heading 3
 #: site/lectures/05-functions.md:403
-msgid "Too few or too many arguments"
-msgstr "Твърде малко или твърде много аргументи"
+msgid "3.1. Too few or too many arguments"
+msgstr "3.1. Твърде малко или твърде много аргументи"
 
 #. paragraph
 #: site/lectures/05-functions.md:405
@@ -465,8 +465,8 @@ msgstr "Аргументите се съпоставят по позиция. `v
 
 #. heading 3
 #: site/lectures/05-functions.md:441
-msgid "Any number of arguments: `arguments` and `...rest` (advanced)"
-msgstr "Произволен брой аргументи: `arguments` и `...rest` (advanced)"
+msgid "3.2. Any number of arguments: `arguments` and `...rest` (advanced)"
+msgstr "3.2. Произволен брой аргументи: `arguments` и `...rest` (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:443
@@ -490,8 +490,8 @@ msgstr "`Math.max(3, 9, 4)` е вградена функция от същия �
 
 #. heading 3
 #: site/lectures/05-functions.md:486
-msgid "Example: the area of a rectangle (optional)"
-msgstr "Пример: лице на правоъгълник (optional)"
+msgid "3.3. Example: the area of a rectangle (optional)"
+msgstr "3.3. Пример: лице на правоъгълник (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:488
@@ -610,8 +610,8 @@ msgstr "**Стекът на извикванията:** [3. `return`](../animati
 
 #. heading 3
 #: site/lectures/05-functions.md:627
-msgid "`return` in a loop: stop searching"
-msgstr "`return` в loop: спиране на търсенето"
+msgid "5.1. `return` in a loop: stop searching"
+msgstr "5.1. `return` в loop: спиране на търсенето"
 
 #. paragraph
 #: site/lectures/05-functions.md:629
@@ -625,8 +625,8 @@ msgstr "Последният ред `return undefined;` не е задължит
 
 #. heading 3
 #: site/lectures/05-functions.md:647
-msgid "Stop early: guard clauses"
-msgstr "Спиране рано: guard clauses"
+msgid "5.2. Stop early: guard clauses"
+msgstr "5.2. Спиране рано: guard clauses"
 
 #. paragraph
 #: site/lectures/05-functions.md:649
@@ -635,8 +635,8 @@ msgstr "В лекция 3 правилото спираше рано с `if (...
 
 #. heading 3
 #: site/lectures/05-functions.md:665
-msgid "Return a condition directly"
-msgstr "Връщайте условието направо"
+msgid "5.3. Return a condition directly"
+msgstr "5.3. Връщайте условието направо"
 
 #. paragraph
 #: site/lectures/05-functions.md:667
@@ -655,8 +655,8 @@ msgstr "(Внимавайте с `&&` / `||` върху стойности, ко
 
 #. heading 3
 #: site/lectures/05-functions.md:693
-msgid "`return` and a new line"
-msgstr "`return` и нов ред"
+msgid "5.4. `return` and a new line"
+msgstr "5.4. `return` и нов ред"
 
 #. paragraph
 #: site/lectures/05-functions.md:695
@@ -670,8 +670,8 @@ msgstr "Дълъг израз може да продължи на следващ
 
 #. heading 3
 #: site/lectures/05-functions.md:716
-msgid "Several results: return an array or an object"
-msgstr "Няколко резултата: върнете array или обект"
+msgid "5.5. Several results: return an array or an object"
+msgstr "5.5. Няколко резултата: върнете array или обект"
 
 #. paragraph
 #: site/lectures/05-functions.md:718
@@ -740,8 +740,8 @@ msgstr "**Scope на variables:** [1. Глобален и локален](../ani
 
 #. heading 3
 #: site/lectures/05-functions.md:792
-msgid "The global scope"
-msgstr "Global scope"
+msgid "6.1. The global scope"
+msgstr "6.1. Global scope"
 
 #. paragraph
 #: site/lectures/05-functions.md:794
@@ -765,8 +765,8 @@ msgstr "**Scope на variables:** [6. IIFE (advanced)](../animations/scopeChain.
 
 #. heading 3
 #: site/lectures/05-functions.md:824
-msgid "Shadowing"
-msgstr "Shadowing"
+msgid "6.2. Shadowing"
+msgstr "6.2. Shadowing"
 
 #. paragraph
 #: site/lectures/05-functions.md:826
@@ -800,8 +800,8 @@ msgstr "`x in bar = 99`, `x in foo = 2`, `x in main = 1`. Има три разл
 
 #. heading 3
 #: site/lectures/05-functions.md:891
-msgid "A bug: no declaration"
-msgstr "Бъг: без деклариране"
+msgid "6.3. A bug: no declaration"
+msgstr "6.3. Бъг: без деклариране"
 
 #. paragraph
 #: site/lectures/05-functions.md:893
@@ -835,8 +835,8 @@ msgstr "**Scope на variables:** [4. Без деклариране](../animatio
 
 #. heading 3
 #: site/lectures/05-functions.md:933
-msgid "The scope chain"
-msgstr "Scope chain"
+msgid "6.4. The scope chain"
+msgstr "6.4. Scope chain"
 
 #. paragraph
 #: site/lectures/05-functions.md:935
@@ -870,8 +870,8 @@ msgstr "Лекция 2 каза \"използвайте `const` и `let`, а н
 
 #. heading 3
 #: site/lectures/05-functions.md:988
-msgid "Block scope"
-msgstr "Block scope"
+msgid "7.1. Block scope"
+msgstr "7.1. Block scope"
 
 #. paragraph
 #: site/lectures/05-functions.md:990
@@ -895,8 +895,8 @@ msgstr "**Scope на variables:** [5. Block scope: `let` и `var`](../animations
 
 #. heading 3
 #: site/lectures/05-functions.md:1033
-msgid "Declaring the same name again"
-msgstr "Повторно деклариране на същото име"
+msgid "7.2. Declaring the same name again"
+msgstr "7.2. Повторно деклариране на същото име"
 
 #. paragraph
 #: site/lectures/05-functions.md:1035
@@ -905,8 +905,8 @@ msgstr "С `var` повторното деклариране на същото �
 
 #. heading 3
 #: site/lectures/05-functions.md:1048
-msgid "Special features of `const` (advanced)"
-msgstr "Особености на `const` (advanced)"
+msgid "7.3. Special features of `const` (advanced)"
+msgstr "7.3. Особености на `const` (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1050
@@ -930,8 +930,8 @@ msgstr "**Variables в паметта:** [5. `const`](../animations/variablesInM
 
 #. heading 3
 #: site/lectures/05-functions.md:1085
-msgid "Why rule guidelines ask for `const` globals that are never changed"
-msgstr "Защо указанията за правилата искат глобални `const`, които никога не се променят"
+msgid "7.4. Why rule guidelines ask for `const` globals that are never changed"
+msgstr "7.4. Защо указанията за правилата искат глобални `const`, които никога не се променят"
 
 #. paragraph
 #: site/lectures/05-functions.md:1087
@@ -950,8 +950,8 @@ msgstr "И помнете, че `const` не замразява array: `BAD_STAT
 
 #. heading 3
 #: site/lectures/05-functions.md:1126
-msgid "Hoisting (advanced)"
-msgstr "Hoisting (advanced)"
+msgid "7.5. Hoisting (advanced)"
+msgstr "7.5. Hoisting (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1128
@@ -1095,8 +1095,8 @@ msgstr "**Функциите и данните:** [1. Копие на стойн
 
 #. heading 3
 #: site/lectures/05-functions.md:1267
-msgid "Changing it, or replacing it (advanced)"
-msgstr "Промяна или замяна (advanced)"
+msgid "8.1. Changing it, or replacing it (advanced)"
+msgstr "8.1. Промяна или замяна (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1269
@@ -1110,8 +1110,8 @@ msgstr "**Функциите и данните:** [3. Промяна или за
 
 #. heading 3
 #: site/lectures/05-functions.md:1292
-msgid "Do not change the report"
-msgstr "Не променяйте отчета"
+msgid "8.2. Do not change the report"
+msgstr "8.2. Не променяйте отчета"
 
 #. paragraph
 #: site/lectures/05-functions.md:1294
@@ -1130,8 +1130,8 @@ msgstr "**Функциите и данните:** [4. Промяна на отч
 
 #. heading 3
 #: site/lectures/05-functions.md:1329
-msgid "Pure functions"
-msgstr "Чисти функции"
+msgid "8.3. Pure functions"
+msgstr "8.3. Чисти функции"
 
 #. paragraph
 #: site/lectures/05-functions.md:1331
@@ -1165,8 +1165,8 @@ msgstr "Затова пазете helper функциите чисти и изв
 
 #. heading 3
 #: site/lectures/05-functions.md:1382
-msgid "A new list instead of a changed one (optional)"
-msgstr "Нов списък вместо променен (optional)"
+msgid "8.4. A new list instead of a changed one (optional)"
+msgstr "8.4. Нов списък вместо променен (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1384
@@ -1225,8 +1225,8 @@ msgstr "**Функциите са стойности:** [2. Функцията �
 
 #. heading 3
 #: site/lectures/05-functions.md:1437
-msgid "Anonymous functions (optional)"
-msgstr "Анонимни функции (optional)"
+msgid "9.1. Anonymous functions (optional)"
+msgstr "9.1. Анонимни функции (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1439
@@ -1250,8 +1250,8 @@ msgstr "Истинска употреба: таблица от проверки,
 
 #. heading 3
 #: site/lectures/05-functions.md:1486
-msgid "Callbacks"
-msgstr "Callbacks"
+msgid "9.2. Callbacks"
+msgstr "9.2. Callbacks"
 
 #. paragraph
 #: site/lectures/05-functions.md:1488
@@ -1280,8 +1280,8 @@ msgstr "**Функциите са стойности:** [4. Callbacks](../animat
 
 #. heading 3
 #: site/lectures/05-functions.md:1538
-msgid "Why callbacks: one loop, many questions"
-msgstr "Защо callbacks: един loop, много въпроси"
+msgid "9.3. Why callbacks: one loop, many questions"
+msgstr "9.3. Защо callbacks: един loop, много въпроси"
 
 #. paragraph
 #: site/lectures/05-functions.md:1540
@@ -1300,8 +1300,8 @@ msgstr "**Функциите и данните:** [5. Callback, извикван
 
 #. heading 3
 #: site/lectures/05-functions.md:1575
-msgid "`customMap` and `customFilter` (optional)"
-msgstr "`customMap` и `customFilter` (optional)"
+msgid "9.4. `customMap` and `customFilter` (optional)"
+msgstr "9.4. `customMap` и `customFilter` (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1577
@@ -1315,8 +1315,8 @@ msgstr "Arrays в JavaScript ги имат вградени: `arr.map(f)` и `ar
 
 #. heading 3
 #: site/lectures/05-functions.md:1609
-msgid "Older callbacks in rules: `function (x) { ... }`"
-msgstr "По-стари callbacks в правилата: `function (x) { ... }`"
+msgid "9.5. Older callbacks in rules: `function (x) { ... }`"
+msgstr "9.5. По-стари callbacks в правилата: `function (x) { ... }`"
 
 #. paragraph
 #: site/lectures/05-functions.md:1611
@@ -1350,8 +1350,8 @@ msgstr "`parseInt(\"7-B00\", 10)` е `7`: `parseInt` чете цифри от н
 
 #. heading 3
 #: site/lectures/05-functions.md:1637
-msgid "A function that returns a function (optional)"
-msgstr "Функция, която връща функция (optional)"
+msgid "9.6. A function that returns a function (optional)"
+msgstr "9.6. Функция, която връща функция (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1639
@@ -1365,8 +1365,8 @@ msgstr "**Функциите са стойности:** [5. Функция, ко
 
 #. heading 3
 #: site/lectures/05-functions.md:1659
-msgid "Example: `compose` (optional)"
-msgstr "Пример: `compose` (optional)"
+msgid "9.7. Example: `compose` (optional)"
+msgstr "9.7. Пример: `compose` (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1661
@@ -1390,8 +1390,8 @@ msgstr "ES6 добави по-кратък начин за писане на fun
 
 #. heading 3
 #: site/lectures/05-functions.md:1706
-msgid "The syntax, step by step"
-msgstr "Синтаксисът, стъпка по стъпка"
+msgid "10.1. The syntax, step by step"
+msgstr "10.1. Синтаксисът, стъпка по стъпка"
 
 #. paragraph
 #: site/lectures/05-functions.md:1708
@@ -1410,8 +1410,8 @@ msgstr "**Един израз** като тяло: фигурните скоби
 
 #. heading 3
 #: site/lectures/05-functions.md:1746
-msgid "Braces mean \"no automatic return\""
-msgstr "Фигурните скоби означават \"без автоматичен return\""
+msgid "10.2. Braces mean \"no automatic return\""
+msgstr "10.2. Фигурните скоби означават \"без автоматичен return\""
 
 #. paragraph
 #: site/lectures/05-functions.md:1748
@@ -1440,8 +1440,8 @@ msgstr "**Функциите са стойности:** [6. Arrow functions](../
 
 #. heading 3
 #: site/lectures/05-functions.md:1768
-msgid "Returning an object"
-msgstr "Връщане на обект"
+msgid "10.3. Returning an object"
+msgstr "10.3. Връщане на обект"
 
 #. paragraph
 #: site/lectures/05-functions.md:1770
@@ -1450,8 +1450,8 @@ msgstr "`{` след `=>` винаги започва **тяло**, затова
 
 #. heading 3
 #: site/lectures/05-functions.md:1781
-msgid "Arrow functions as callbacks"
-msgstr "Arrow functions като callbacks"
+msgid "10.4. Arrow functions as callbacks"
+msgstr "10.4. Arrow functions като callbacks"
 
 #. paragraph
 #: site/lectures/05-functions.md:1783
@@ -1480,8 +1480,8 @@ msgstr "Дълъг callback с няколко statements остава четим
 
 #. heading 3
 #: site/lectures/05-functions.md:1816
-msgid "What arrow functions do not have (advanced)"
-msgstr "Какво нямат arrow functions (advanced)"
+msgid "10.5. What arrow functions do not have (advanced)"
+msgstr "10.5. Какво нямат arrow functions (advanced)"
 
 #. paragraph
 #: site/lectures/05-functions.md:1818
@@ -1525,8 +1525,8 @@ msgstr "Още три начина да използвате функция: д�
 
 #. heading 3
 #: site/lectures/05-functions.md:1848
-msgid "Closures"
-msgstr "Closures"
+msgid "11.1. Closures"
+msgstr "11.1. Closures"
 
 #. paragraph
 #: site/lectures/05-functions.md:1850
@@ -1555,8 +1555,8 @@ msgstr "Всяко извикване на `above` има свой `limit`: `too
 
 #. heading 3
 #: site/lectures/05-functions.md:1901
-msgid "IIFE: run a function at once"
-msgstr "IIFE: изпълнете функция веднага"
+msgid "11.2. IIFE: run a function at once"
+msgstr "11.2. IIFE: изпълнете функция веднага"
 
 #. paragraph
 #: site/lectures/05-functions.md:1903
@@ -1590,8 +1590,8 @@ msgstr "**Scope на variables:** [6. IIFE (advanced)](../animations/scopeChain.
 
 #. heading 3
 #: site/lectures/05-functions.md:1954
-msgid "A function that calls itself"
-msgstr "Функция, която извиква себе си"
+msgid "11.3. A function that calls itself"
+msgstr "11.3. Функция, която извиква себе си"
 
 #. paragraph
 #: site/lectures/05-functions.md:1956
@@ -1640,8 +1640,8 @@ msgstr "Затова файлът с правило се чете отгоре �
 
 #. heading 3
 #: site/lectures/05-functions.md:2009
-msgid "Our own `versionBelow`"
-msgstr "Нашата собствена `versionBelow`"
+msgid "12.1. Our own `versionBelow`"
+msgstr "12.1. Нашата собствена `versionBelow`"
 
 #. paragraph
 #: site/lectures/05-functions.md:2011
@@ -1750,8 +1750,8 @@ msgstr "Суфиксът (`-B00`), версии като `42107-C00` или `XR4
 
 #. heading 3
 #: site/lectures/05-functions.md:2069
-msgid "Helpers that return text (optional)"
-msgstr "Helper функции, които връщат текст (optional)"
+msgid "12.2. Helpers that return text (optional)"
+msgstr "12.2. Helper функции, които връщат текст (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:2071
@@ -1765,8 +1765,8 @@ msgstr "Сега всеки въпрос има име и всяка helper фу
 
 #. heading 3
 #: site/lectures/05-functions.md:2106
-msgid "Splitting a long rule into helpers"
-msgstr "Разделяне на дълго правило на helper функции"
+msgid "12.3. Splitting a long rule into helpers"
+msgstr "12.3. Разделяне на дълго правило на helper функции"
 
 #. paragraph
 #: site/lectures/05-functions.md:2108
@@ -1870,8 +1870,8 @@ msgstr "Не: `a` и `b` са strings (примитиви), параметрит
 
 #. heading 3
 #: site/lectures/05-functions.md:2233
-msgid "Modernising it, step by step (optional)"
-msgstr "Модернизиране, стъпка по стъпка (optional)"
+msgid "13.1. Modernising it, step by step (optional)"
+msgstr "13.1. Модернизиране, стъпка по стъпка (optional)"
 
 #. paragraph
 #: site/lectures/05-functions.md:2235

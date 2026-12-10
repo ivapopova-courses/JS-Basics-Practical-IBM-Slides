@@ -124,7 +124,7 @@ In programming, a function is a small program inside the program. You **define**
 it once, and **call** it (run it) as many times as you need, with different
 inputs.
 
-### Why use functions?
+### 1.1. Why use functions? {#why-use-functions}
 
 - **No repeated code** (the *DRY* principle - "Don't Repeat Yourself"). Fix a
   bug in one place, not in five copies.
@@ -176,7 +176,7 @@ console.log(versionBelow(level, "4.2"), versionBelow(level, "4.3"), versionBelow
 Do not worry about the details yet - by the end of this lecture you can read every
 line, and in [section 12](#_12-the-structure-of-a-rule) we make it robust.
 
-### Functions or procedures?
+### 1.2. Functions or procedures? {#functions-or-procedures}
 
 Many languages separate two kinds of sub-programs:
 
@@ -197,7 +197,7 @@ rule decides what to do with the result.
 
 ## 2. Defining and calling a function
 
-### Option 1: a function declaration
+### 2.1. Option 1: a function declaration {#option-1-a-function-declaration}
 
 MDN: [function declaration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)
 
@@ -232,7 +232,7 @@ printSum(2, 3);         // 5
 printLine();
 ```
 
-### Calling a function
+### 2.2. Calling a function {#calling-a-function}
 
 Defining a function **does not run it**. The body runs only when the function is
 **called** (also: *invoked*, *executed*):
@@ -300,7 +300,7 @@ printModel(doc);        // The model is XR-220
 The parameter is called `doc` here too, but it does not have to be: a parameter is
 a new name, valid only inside the function. More in [section 6](#_6-scope-where-a-variable-can-be-seen).
 
-### Option 2: a function expression
+### 2.3. Option 2: a function expression {#option-2-a-function-expression}
 
 MDN: [function expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function)
 
@@ -342,7 +342,7 @@ a();                    // I am in b!
 console.log(typeof b);  // undefined - b is not visible here; b() would be a ReferenceError
 ```
 
-### A forgotten `;` (advanced)
+### 2.4. A forgotten `;` (advanced) {#a-forgotten-advanced}
 
 Leaving out the `;` after a function expression usually does no harm, because
 JavaScript inserts it for you at the end of the line (*automatic semicolon
@@ -367,7 +367,7 @@ property on the **function** object, `x` and `y` are never set, and `foo` gets t
 array. A call `foo()` after it is `TypeError: foo is not a function`. Put `;` after every
 assignment - also after a function expression - and the bug cannot happen.
 
-### Which one to use?
+### 2.5. Which one to use? {#which-one-to-use}
 
 Both work. In rules and helper files, the most common choice is:
 
@@ -400,7 +400,7 @@ Parameters are **local variables** of the function. You do not declare them
 with `let`: the engine creates them on every call and gives them the values of the
 arguments. They exist only while the function runs.
 
-### Too few or too many arguments
+### 3.1. Too few or too many arguments {#too-few-or-too-many-arguments}
 
 JavaScript does **not** check the number of arguments. There is no error:
 
@@ -438,7 +438,7 @@ question to `versionBelow(level, "4.2")`. Give parameters clear names
 (`current`, `minimum`), and check the order when you call a helper.
 :::
 
-### Any number of arguments: `arguments` and `...rest` (advanced)
+### 3.2. Any number of arguments: `arguments` and `...rest` (advanced) {#any-number-of-arguments-arguments-and-rest-advanced}
 
 MDN: [The arguments object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments), [Rest parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
 
@@ -483,7 +483,7 @@ logAll("[CHK-0132] ", "firmware below 4.2", "remote login enabled");
 
 `Math.max(3, 9, 4)` is a built-in function of the same kind (session 8).
 
-### Example: the area of a rectangle (optional)
+### 3.3. Example: the area of a rectangle (optional) {#example-the-area-of-a-rectangle-optional}
 
 A function `rectangleArea(width, height)`, used for the rooms of a flat:
 
@@ -624,7 +624,7 @@ console.log(noReturn());    // undefined
 **The call stack:** [3. `return`](../animations/callStack.html#3){target="_blank"}
 :::
 
-### `return` in a loop: stop searching
+### 5.1. `return` in a loop: stop searching {#return-in-a-loop-stop-searching}
 
 `return` ends the **function**, also from inside a loop. That makes search
 helpers short - no `break`, no extra variable:
@@ -644,7 +644,7 @@ console.log(findEnclosure(doc.inventory.enclosures, "ENC-99"));     // undefined
 The last line `return undefined;` is optional - the function returns `undefined`
 anyway - but it shows the reader that "not found" was thought of.
 
-### Stop early: guard clauses
+### 5.2. Stop early: guard clauses {#stop-early-guard-clauses}
 
 In lecture 3 the rule stopped early with `if (...) return;`. Helpers use the same
 pattern. Check the bad cases first, and return; the main work comes last, without
@@ -662,7 +662,7 @@ console.log(firmwareVersion(doc));                  // 4.2.1.7
 console.log(firmwareVersion({}));                   // "" - prints an empty line
 ```
 
-### Return a condition directly
+### 5.3. Return a condition directly {#return-a-condition-directly}
 
 A very common older pattern:
 
@@ -690,7 +690,7 @@ console.log(isSupported("XR-220"), isSupported("XR-300"));     // true false
 returns a string or `undefined`, not `true` / `false`. That is fine when the
 caller uses it as a value; wrap it in `Boolean(...)` when you need a real boolean.)
 
-### `return` and a new line
+### 5.4. `return` and a new line {#return-and-a-new-line}
 
 `return` must have its value **on the same line**. On a new line, JavaScript
 inserts a `;` after `return` and the function returns `undefined`:
@@ -713,7 +713,7 @@ A long expression can continue on the next lines - as long as it **starts** on t
 `return` line. The same holds for an object: write `return {` with the brace on
 the `return` line.
 
-### Several results: return an array or an object
+### 5.5. Several results: return an array or an object {#several-results-return-an-array-or-an-object}
 
 A function returns **one** value. When you need more, return an array (or an
 object) that holds them:
@@ -789,7 +789,7 @@ the next call creates new ones.
 **Variable scope:** [1. Global and local](../animations/scopeChain.html#1){target="_blank"}
 :::
 
-### The global scope
+### 6.1. The global scope {#the-global-scope}
 
 A variable declared outside every function is **global**: every function can
 read it, and every function can **change** it. In a browser page, all script files
@@ -821,7 +821,7 @@ names, and no function changes a global** (more in section 7).
 the same clash, and the old fix (section 11).
 :::
 
-### Shadowing
+### 6.2. Shadowing {#shadowing}
 
 A local variable with the **same name** as an outer one **shadows** (hides) the
 outer one inside the function. They are two different variables:
@@ -888,7 +888,7 @@ variables named `x`: the global one, the local one of `foo`, and the parameter o
 `bar`. Each function sees the **nearest** one.
 :::
 
-### A bug: no declaration
+### 6.3. A bug: no declaration {#a-bug-no-declaration}
 
 If you assign to a name that was **never declared** (no `let`, `const` or `var`),
 JavaScript does **not** create a local variable. It looks outside, and:
@@ -930,7 +930,7 @@ not known - so always declare your variables, and the question does not matter.
 **Variable scope:** [4. No declaration](../animations/scopeChain.html#4){target="_blank"}
 :::
 
-### The scope chain
+### 6.4. The scope chain {#the-scope-chain}
 
 Functions can be written inside other functions. The inner function sees its own
 variables, then those of the outer function, then the globals - like looking for
@@ -985,7 +985,7 @@ MDN: [var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Sta
 Lecture 2 said "use `const` and `let`, not `var`". Here is why. Existing rules
 use `var` everywhere, so you need to know what it does.
 
-### Block scope
+### 7.1. Block scope {#block-scope}
 
 `let` and `const` are visible only in the **block** where they are declared. `var`
 ignores blocks: it belongs to the whole **function** (or is global).
@@ -1030,7 +1030,7 @@ console.log("let j after the loop:", typeof j);     // undefined
 **Variable scope:** [5. Block scope: `let` and `var`](../animations/scopeChain.html#5){target="_blank"}
 :::
 
-### Declaring the same name again
+### 7.2. Declaring the same name again {#declaring-the-same-name-again}
 
 With `var`, declaring the same name again in the same scope is allowed - and
 silently reuses the variable. With `let` and `const` it is an error, which catches
@@ -1045,7 +1045,7 @@ let model = "XR-220";
 // let model = "XR-210";    // SyntaxError: Identifier 'model' has already been declared
 ```
 
-### Special features of `const` (advanced)
+### 7.3. Special features of `const` (advanced) {#special-features-of-const-advanced}
 
 `const` creates a variable that cannot be **assigned** again. The error stops the
 program, so the last line does not run:
@@ -1082,7 +1082,7 @@ console.log(someObject.pi);     // 4
 **Variables in memory:** [5. `const`](../animations/variablesInMemory.html#5){target="_blank"}
 :::
 
-### Why rule guidelines ask for `const` globals that are never changed
+### 7.4. Why rule guidelines ask for `const` globals that are never changed {#why-rule-guidelines-ask-for-const-globals-that-are-never-changed}
 
 Rule guidelines often say: "global variables must be declared as `const`, and your
 functions must not modify them". The reason: the engine can load a rule **once**
@@ -1123,7 +1123,7 @@ rule({ id: "LAB-DEV-03", state: "failed" });    // 1
 And remember `const` does not freeze an array: `BAD_STATES.push(...)` inside a
 function would still be a change. "Never changed" is a rule **you** follow.
 
-### Hoisting (advanced)
+### 7.5. Hoisting (advanced) {#hoisting-advanced}
 
 MDN: [Hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting)
 
@@ -1264,7 +1264,7 @@ console.log(models);            // [ 'XR-210', 'XR-220' ] - changed
 [2. The same array](../animations/functionsAndData.html#2){target="_blank"}
 :::
 
-### Changing it, or replacing it (advanced)
+### 8.1. Changing it, or replacing it (advanced) {#changing-it-or-replacing-it-advanced}
 
 There is a difference between **changing** the array the parameter points to and
 **replacing** the parameter with a new array:
@@ -1289,7 +1289,7 @@ console.log(a.length);  // 0
 **Functions and data:** [3. Change or replace](../animations/functionsAndData.html#3){target="_blank"}
 :::
 
-### Do not change the report
+### 8.2. Do not change the report {#do-not-change-the-report}
 
 `doc` is an object, so a helper that gets `doc` (or a part of it) can change the
 report itself - and every check after it sees the changed data. (In the examples,
@@ -1326,7 +1326,7 @@ console.log(enc.firmware);              // 2.10 - unchanged
 **Functions and data:** [4. Changing the report](../animations/functionsAndData.html#4){target="_blank"}
 :::
 
-### Pure functions
+### 8.3. Pure functions {#pure-functions}
 
 A **pure function**:
 
@@ -1379,7 +1379,7 @@ if (isDegraded(enc)) {                // rule decides and creates the alert
 
 So keep the helpers pure, and call `emit` only in `rule`.
 
-### A new list instead of a changed one (optional)
+### 8.4. A new list instead of a changed one (optional) {#a-new-list-instead-of-a-changed-one-optional}
 
 When a helper must return a changed list, it builds a **new** one:
 
@@ -1434,7 +1434,7 @@ hello();                        // Hello! - the same function, another name
 **Functions are values:** [2. A function is a value](../animations/functionsAsValues.html#2){target="_blank"}
 :::
 
-### Anonymous functions (optional)
+### 9.1. Anonymous functions (optional) {#anonymous-functions-optional}
 
 A function **without a name** is an **anonymous function**. It is used where the
 function is needed only as a value: assigned to a variable, put into an array or
@@ -1483,7 +1483,7 @@ for (const check of checks) {
 console.log(found);     // [ 'remote login enabled', 'power saving on' ]
 ```
 
-### Callbacks
+### 9.2. Callbacks {#callbacks}
 
 MDN: [Callback function](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)
 
@@ -1535,7 +1535,7 @@ before the call), prints 2 and returns `undefined`. `caller` gets `undefined`, a
 **Functions are values:** [4. Callbacks](../animations/functionsAsValues.html#4){target="_blank"}
 :::
 
-### Why callbacks: one loop, many questions
+### 9.3. Why callbacks: one loop, many questions {#why-callbacks-one-loop-many-questions}
 
 In lecture 4 you wrote the same loop many times: "count the enclosures that are
 not normal", "count the enclosures with old firmware"... Only the **condition**
@@ -1572,7 +1572,7 @@ console.log(countIf(encs, isHdd));          // 2
 every call of the callback gets its own frame.
 :::
 
-### `customMap` and `customFilter` (optional)
+### 9.4. `customMap` and `customFilter` (optional) {#custommap-and-customfilter-optional}
 
 Two classic exercises with callbacks. `customMap` builds a
 new array with the result of the callback for every element; `customFilter` keeps
@@ -1606,7 +1606,7 @@ JavaScript arrays have these built in: `arr.map(f)` and `arr.filter(f)` - and
 `forEach`, `find`, `some`, `every`, `reduce`, `sort`... They all take a callback.
 Session 7 is about them; today you only need to **read** them.
 
-### Older callbacks in rules: `function (x) { ... }`
+### 9.5. Older callbacks in rules: `function (x) { ... }` {#older-callbacks-in-rules-function-x}
 
 Existing rules pass anonymous functions directly in the call:
 
@@ -1634,7 +1634,7 @@ Read it inside out:
 `parseInt("7-B00", 10)` is `7`: `parseInt` reads digits from the start and stops at
 the first non-digit. The `|| 0` turns `NaN` (no digits at all) into `0`.
 
-### A function that returns a function (optional)
+### 9.6. A function that returns a function (optional) {#a-function-that-returns-a-function-optional}
 
 A function can create a function and return it:
 
@@ -1656,7 +1656,7 @@ bar();
 **Functions are values:** [5. A function returns a function](../animations/functionsAsValues.html#5){target="_blank"}
 :::
 
-### Example: `compose` (optional)
+### 9.7. Example: `compose` (optional) {#example-compose-optional}
 
 A useful example: `compose(f, g)` returns a **new**
 function that calls `f`, then `g` on its result:
@@ -1703,7 +1703,7 @@ const circleAreaArrow = r => r * r * pi;
 console.log(circleAreaExp(2), circleAreaArrow(2));      // 12.56 12.56
 ```
 
-### The syntax, step by step
+### 10.1. The syntax, step by step {#the-syntax-step-by-step}
 
 The full form - parameters in brackets, `=>`, a body in braces:
 
@@ -1743,7 +1743,7 @@ const now = () => "2026-10-23";
 console.log(sum(2, 3), now());
 ```
 
-### Braces mean "no automatic return"
+### 10.2. Braces mean "no automatic return" {#braces-mean-no-automatic-return}
 
 These two are **not** the same:
 
@@ -1765,7 +1765,7 @@ This is the most common bug with arrow functions. If you add braces, add `return
 **Functions are values:** [6. Arrow functions](../animations/functionsAsValues.html#6){target="_blank"}
 :::
 
-### Returning an object
+### 10.3. Returning an object {#returning-an-object}
 
 `{` after `=>` always starts a **body**, so an object literal must be put in round
 brackets:
@@ -1778,7 +1778,7 @@ const broken = enc => { Enclosure: enc.id };        // a body with a label - no 
 console.log(broken(doc.inventory.enclosures[2]));   // undefined
 ```
 
-### Arrow functions as callbacks
+### 10.4. Arrow functions as callbacks {#arrow-functions-as-callbacks}
 
 This is where arrows shine. The older callback and the modern one, side by side:
 
@@ -1813,7 +1813,7 @@ console.log(countIf(encs, enc => enc.firmware === "2.10"));    // 2
 A long callback with several statements stays readable as an arrow with braces
 and `return` - or, better, becomes a **named** helper.
 
-### What arrow functions do not have (advanced)
+### 10.5. What arrow functions do not have (advanced) {#what-arrow-functions-do-not-have-advanced}
 
 - **No name of their own** - they are always anonymous. When assigned to a
   variable, they take its name for error messages (`const isHdd = enc => ...`
@@ -1845,7 +1845,7 @@ once (an IIFE), and let it call itself (recursion). They are rare in check rules
 so this whole section is for reading at home, when you need it. Only part 2 of
 `homework.js` (`olderThan`) uses a closure, and that part is optional.
 
-### Closures
+### 11.1. Closures {#closures}
 
 MDN: [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)
 
@@ -1898,7 +1898,7 @@ Every call of `above` has its own `limit`: `tooHot` remembers 40, `tooFull`
 remembers 90. In the homework you can write `olderThan(minimum)` - the same idea
 for versions (optional).
 
-### IIFE: run a function at once
+### 11.2. IIFE: run a function at once {#iife-run-a-function-at-once}
 
 The only way to run an anonymous function that is not stored anywhere is to call it
 right where it is written - an **IIFE** (*Immediately Invoked Function
@@ -1951,7 +1951,7 @@ rarely needed. You still meet it in older code.
 **Functions are values:** [5. A function returns a function](../animations/functionsAsValues.html#5){target="_blank"} (the IIFE at the end)
 :::
 
-### A function that calls itself
+### 11.3. A function that calls itself {#a-function-that-calls-itself}
 
 A function can call **itself** - this is **recursion**. It needs a **base case**:
 a condition under which it stops. Each call gets its own frame:
@@ -2006,7 +2006,7 @@ function rule(doc) {  // never change this line
 }
 ```
 
-### Our own `versionBelow`
+### 12.1. Our own `versionBelow` {#our-own-versionbelow}
 
 Lecture 3 showed why versions cannot be compared as strings (`"4.10" < "4.2"` is
 `true`). Now we write the helper. First, the requirements - what must it handle?
@@ -2066,7 +2066,7 @@ The suffix (`-B00`), versions like `42107-C00` or `XR420_117`, and other formats
 come in session 8. With one shared helper, that fix will be made **once** - not in
 every rule.
 
-### Helpers that return text (optional)
+### 12.2. Helpers that return text (optional) {#helpers-that-return-text-optional}
 
 Existing rules often turn a comparison into a status and an action text, with one
 small helper each:
@@ -2103,7 +2103,7 @@ for (const level of ["4.1.0.3", "4.2.0.9", "4.2.1.7"]) {
 
 Each question now has a name, and each helper can be checked alone.
 
-### Splitting a long rule into helpers
+### 12.3. Splitting a long rule into helpers {#splitting-a-long-rule-into-helpers}
 
 When a rule gets long, look for the parts that answer **one question** or produce
 **one value**, and give each a name:
@@ -2230,7 +2230,7 @@ console.log("(end)");
    `cmpVer` is pure - it only reads its arguments and returns a number.
 :::
 
-### Modernising it, step by step (optional)
+### 13.1. Modernising it, step by step (optional) {#modernising-it-step-by-step-optional}
 
 Change one thing at a time, and run the rule after each step - the alerts must
 stay the same (except for real bug fixes, which you make on purpose).

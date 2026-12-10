@@ -165,8 +165,8 @@ msgstr "**Arrays в паметта:** [1. Индекси](../animations/arraysIn
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:140
-msgid "Creating an array: `[]` and the older `new Array()`"
-msgstr "Създаване на array: `[]` и по-старото `new Array()`"
+msgid "1.1. Creating an array: `[]` and the older `new Array()`"
+msgstr "1.1. Създаване на array: `[]` и по-старото `new Array()`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:142
@@ -200,8 +200,8 @@ msgstr "Индексът е цяло число от `0` нагоре. Рабо�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:204
-msgid "Reading an index that does not exist"
-msgstr "Четене на несъществуващ индекс"
+msgid "2.1. Reading an index that does not exist"
+msgstr "2.1. Четене на несъществуващ индекс"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:206
@@ -220,8 +220,8 @@ msgstr "Грешният индекс не е грешка, затова бъг�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:220
-msgid "Writing to an index that does not exist"
-msgstr "Запис в несъществуващ индекс"
+msgid "2.2. Writing to an index that does not exist"
+msgstr "2.2. Запис в несъществуващ индекс"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:222
@@ -235,8 +235,8 @@ msgstr "(`<1 empty item>` е начинът, по който Node.js и тази
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:235
-msgid "The last element"
-msgstr "Последният елемент"
+msgid "2.3. The last element"
+msgstr "2.3. Последният елемент"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:237
@@ -285,8 +285,8 @@ msgstr "`length` винаги е **с едно повече от последн�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:291
-msgid "Common bugs"
-msgstr "Чести бъгове"
+msgid "3.1. Common bugs"
+msgstr "3.1. Чести бъгове"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:293
@@ -310,8 +310,8 @@ msgstr "`arr.lenght` не е грешка: array-ят няма property `lenght`
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:331
-msgid "Empty or not?"
-msgstr "Празен ли е?"
+msgid "3.2. Empty or not?"
+msgstr "3.2. Празен ли е?"
 
 #. table cell
 #: site/lectures/04-arrays-and-records.md:333
@@ -370,8 +370,8 @@ msgstr "Arrays идват и с вградени properties и **методи** 
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:385
-msgid "Is it an array? `Array.isArray`"
-msgstr "Array ли е? `Array.isArray`"
+msgid "4.1. Is it an array? `Array.isArray`"
+msgstr "4.1. Array ли е? `Array.isArray`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:387
@@ -385,8 +385,8 @@ msgstr "JSON данните не винаги имат формата, коят�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:400
-msgid "References: two names, one array"
-msgstr "Референции: две имена, един array"
+msgid "4.2. References: two names, one array"
+msgstr "4.2. Референции: две имена, един array"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:402
@@ -445,8 +445,8 @@ msgstr "5. Добавяне и премахване на елементи"
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:455
-msgid "At the end and at the start: `push`, `pop`, `unshift`, `shift`"
-msgstr "В края и в началото: `push`, `pop`, `unshift`, `shift`"
+msgid "5.1. At the end and at the start: `push`, `pop`, `unshift`, `shift`"
+msgstr "5.1. В края и в началото: `push`, `pop`, `unshift`, `shift`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:457
@@ -560,8 +560,8 @@ msgstr "**Arrays в паметта:** [4. `push` / `pop` / `unshift` / `shift`](
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:550
-msgid "`slice` - copy a part"
-msgstr "`slice` - копиране на част"
+msgid "5.2. `slice` - copy a part"
+msgstr "5.2. `slice` - копиране на част"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:552
@@ -580,8 +580,8 @@ msgstr "`end - start` е броят на елементите, които пол
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:576
-msgid "`splice` - remove, insert or replace, in place"
-msgstr "`splice` - премахване, вмъкване или замяна, на място"
+msgid "5.3. `splice` - remove, insert or replace, in place"
+msgstr "5.3. `splice` - премахване, вмъкване или замяна, на място"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:578
@@ -625,8 +625,8 @@ msgstr "**Методи на arrays:** [1. `slice` и `at`](../animations/arrayMe
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:625
-msgid "Joining arrays: `concat` and spread"
-msgstr "Съединяване на arrays: `concat` и spread"
+msgid "5.4. Joining arrays: `concat` and spread"
+msgstr "5.4. Съединяване на arrays: `concat` и spread"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:627
@@ -640,8 +640,8 @@ msgstr "`...arr` (*spread*) \"изсипва\" елементите на array-�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:642
-msgid "Which methods change the array?"
-msgstr "Кои методи променят array-я?"
+msgid "5.5. Which methods change the array?"
+msgstr "5.5. Кои методи променят array-я?"
 
 #. table cell
 #: site/lectures/04-arrays-and-records.md:644
@@ -675,8 +675,8 @@ msgstr "`toReversed()`, `toSorted()`, `toSpliced()` и `with()` са ES2023 - п
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:667
-msgid "`delete arr[i]` in old code"
-msgstr "`delete arr[i]` в стар код"
+msgid "5.6. `delete arr[i]` in old code"
+msgstr "5.6. `delete arr[i]` в стар код"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:669
@@ -715,8 +715,8 @@ msgstr "И трите сравняват с `===`. Вторият аргумен
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:704
-msgid "Allow-lists"
-msgstr "Allow-lists"
+msgid "6.1. Allow-lists"
+msgstr "6.1. Allow-lists"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:706
@@ -735,8 +735,8 @@ msgstr "Същото работи за всяко фиксирано множе�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:734
-msgid "Old style: `indexOf(...) !== -1`"
-msgstr "Стар стил: `indexOf(...) !== -1`"
+msgid "6.2. Old style: `indexOf(...) !== -1`"
+msgstr "6.2. Стар стил: `indexOf(...) !== -1`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:736
@@ -765,8 +765,8 @@ msgstr "`indexOf` и `includes` се различават само за `NaN`: `
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:755
-msgid "Searching is exact - normalise first"
-msgstr "Търсенето е точно - първо нормализирайте"
+msgid "6.3. Searching is exact - normalise first"
+msgstr "6.3. Търсенето е точно - първо нормализирайте"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:765
@@ -805,8 +805,8 @@ msgstr "7. Strings и arrays: `split` и `join`"
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:789
-msgid "`split` - from a string to an array"
-msgstr "`split` - от string към array"
+msgid "7.1. `split` - from a string to an array"
+msgstr "7.1. `split` - от string към array"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:791
@@ -825,8 +825,8 @@ msgstr "Три употреби, които ще видите във всяко 
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:821
-msgid "Versions: from strings to numbers"
-msgstr "Версии: от strings към числа"
+msgid "7.2. Versions: from strings to numbers"
+msgstr "7.2. Версии: от strings към числа"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:823
@@ -840,8 +840,8 @@ msgstr "Това е първата стъпка на `versionBelow` - цялат
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:842
-msgid "Packed values: `\"key=value,key=value\"`"
-msgstr "Пакетирани стойности: `\"key=value,key=value\"`"
+msgid "7.3. Packed values: `\"key=value,key=value\"`"
+msgstr "7.3. Пакетирани стойности: `\"key=value,key=value\"`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:844
@@ -865,8 +865,8 @@ msgstr "(`split` има втори аргумент, ограничение: `\"
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:878
-msgid "The traps of `split`"
-msgstr "Капаните на `split`"
+msgid "7.4. The traps of `split`"
+msgstr "7.4. Капаните на `split`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:887
@@ -875,8 +875,8 @@ msgstr "Проверете string-а **преди** да го разрежете
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:903
-msgid "`join` - from an array to a string"
-msgstr "`join` - от array към string"
+msgid "7.5. `join` - from an array to a string"
+msgstr "7.5. `join` - от array към string"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:905
@@ -925,8 +925,8 @@ msgstr "**Алгоритми с arrays:** [1. Обхождане с `for`](../an
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:971
-msgid "In reverse order"
-msgstr "В обратен ред"
+msgid "8.1. In reverse order"
+msgstr "8.1. В обратен ред"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:973
@@ -945,8 +945,8 @@ msgstr "**Алгоритми с arrays:** [2. Обратен ред](../animatio
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:993
-msgid "`for...of` - the elements, without the index"
-msgstr "`for...of` - елементите, без индекса"
+msgid "8.2. `for...of` - the elements, without the index"
+msgstr "8.2. `for...of` - елементите, без индекса"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:995
@@ -1005,8 +1005,8 @@ msgstr "`arr.forEach(function (x) { ... })` - още един loop, който �
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1037
-msgid "Example: every element, its square, the sum"
-msgstr "Пример: всеки елемент, квадратът му, сумата"
+msgid "8.3. Example: every element, its square, the sum"
+msgstr "8.3. Пример: всеки елемент, квадратът му, сумата"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1039
@@ -1025,8 +1025,8 @@ msgstr "`sum += i` добавя **индекса**, а не елемента: 0 
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1068
-msgid "The accumulator: sum and count"
-msgstr "Акумулаторът: сума и брой"
+msgid "8.4. The accumulator: sum and count"
+msgstr "8.4. Акумулаторът: сума и брой"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1070
@@ -1055,8 +1055,8 @@ msgstr "**Алгоритми с arrays:** [3. Сума на елементите
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1135
-msgid "Find elements by a condition"
-msgstr "Намиране на елементи по условие"
+msgid "8.5. Find elements by a condition"
+msgstr "8.5. Намиране на елементи по условие"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1137
@@ -1075,8 +1075,8 @@ msgstr "Две задачи в един loop: нечетните числа и �
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1174
-msgid "Collect into new arrays"
-msgstr "Събиране в нови arrays"
+msgid "8.6. Collect into new arrays"
+msgstr "8.6. Събиране в нови arrays"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1176
@@ -1095,8 +1095,8 @@ msgstr "**Алгоритми с arrays:** [5. Филтриране в нови a
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1214
-msgid "The largest (and the smallest) element"
-msgstr "Най-големият (и най-малкият) елемент"
+msgid "8.7. The largest (and the smallest) element"
+msgstr "8.7. Най-големият (и най-малкият) елемент"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1216
@@ -1125,8 +1125,8 @@ msgstr "**Алгоритми с arrays:** [4. Най-голям елемент](
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1245
-msgid "Search with `break`"
-msgstr "Търсене с `break`"
+msgid "8.8. Search with `break`"
+msgstr "8.8. Търсене с `break`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1247
@@ -1140,8 +1140,8 @@ msgstr "За обикновена стойност това е просто `ids
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1265
-msgid "Going round in a circle: `%`"
-msgstr "Въртене в кръг: `%`"
+msgid "8.9. Going round in a circle: `%`"
+msgstr "8.9. Въртене в кръг: `%`"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1267
@@ -1165,8 +1165,8 @@ msgstr "В JavaScript няма истински двумерни (или мно�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1297
-msgid "Access: first the row, then the column"
-msgstr "Достъп: първо редът, после колоната"
+msgid "9.1. Access: first the row, then the column"
+msgstr "9.1. Достъп: първо редът, после колоната"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1311
@@ -1180,8 +1180,8 @@ msgstr "**Arrays в паметта:** [6. Двумерен array (advanced)](../
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1320
-msgid "Loop over rows and columns"
-msgstr "Обхождане по редове и колони"
+msgid "9.2. Loop over rows and columns"
+msgstr "9.2. Обхождане по редове и колони"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1322
@@ -1220,8 +1220,8 @@ msgstr "`2.0` се отпечатва като `2`: за JavaScript `2.0` и `2`
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1401
-msgid "A table in the report"
-msgstr "Таблица в отчета"
+msgid "9.3. A table in the report"
+msgstr "9.3. Таблица в отчета"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1403
@@ -1245,8 +1245,8 @@ msgstr "**Записът** е група от стойности за едно �
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1442
-msgid "Records as arrays, or as objects?"
-msgstr "Записи като arrays или като обекти?"
+msgid "10.1. Records as arrays, or as objects?"
+msgstr "10.1. Записи като arrays или като обекти?"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1444
@@ -1275,8 +1275,8 @@ msgstr "Задача в същата форма - владетели и годи
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1507
-msgid "Find, count, collect"
-msgstr "Намиране, броене, събиране"
+msgid "10.2. Find, count, collect"
+msgstr "10.2. Намиране, броене, събиране"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1509
@@ -1295,8 +1295,8 @@ msgstr "**Методи на arrays:** [6. Списък от записи](../ani
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1550
-msgid "A long list of key / value records"
-msgstr "Дълъг списък от записи ключ / стойност"
+msgid "10.3. A long list of key / value records"
+msgstr "10.3. Дълъг списък от записи ключ / стойност"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1552
@@ -1320,8 +1320,8 @@ msgstr "За да намерите една стойност, loop обхожд�
 
 #. heading 3
 #: site/lectures/04-arrays-and-records.md:1598
-msgid "One record, or a list?"
-msgstr "Един запис или списък?"
+msgid "10.4. One record, or a list?"
+msgstr "10.4. Един запис или списък?"
 
 #. paragraph
 #: site/lectures/04-arrays-and-records.md:1600

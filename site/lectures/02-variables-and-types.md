@@ -59,7 +59,7 @@ console.log(model);
 **Variables in memory:** [1. Declaring and assigning](../animations/variablesInMemory.html#1){target="_blank"}, [2. Copying a value](../animations/variablesInMemory.html#2){target="_blank"}
 :::
 
-### `let` and `const`
+### 1.1. `let` and `const` {#let-and-const}
 
 MDN: [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let), [const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)
 
@@ -90,7 +90,7 @@ variables: *"they must be declared as const"*.
 **Variables in memory:** [5. `const`](../animations/variablesInMemory.html#5){target="_blank"}
 :::
 
-### Strict mode: no variables by accident
+### 1.2. Strict mode: no variables by accident {#strict-mode-no-variables-by-accident}
 
 MDN: [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
 
@@ -171,7 +171,7 @@ A value in JavaScript is either a **primitive** (a single simple value) or an
 
 (Two more, `bigint` and `symbol`, are rarely needed.)
 
-### `typeof`
+### 3.1. `typeof` {#typeof}
 
 MDN: [typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
 
@@ -184,7 +184,7 @@ console.log(typeof null);            // object  - a famous old bug in JavaScript
 console.log(typeof doc);             // object
 ```
 
-### Numbers
+### 3.2. Numbers {#numbers}
 
 Whole numbers and decimals are the same type, `number`:
 
@@ -207,7 +207,7 @@ decimals are approximations. Round results before you show them.
 **Numbers in memory:** [1. Bits and integers](../animations/numbersInMemory.html#1){target="_blank"}, [2. Fractions and 0.1](../animations/numbersInMemory.html#2){target="_blank"}, [4. 0.1 + 0.2](../animations/numbersInMemory.html#4){target="_blank"}, [6. NaN and Infinity](../animations/numbersInMemory.html#6){target="_blank"}
 :::
 
-### Strings
+### 3.3. Strings {#strings}
 
 MDN: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String), [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
 
@@ -243,7 +243,7 @@ const message = `System ${name} (${model}) runs firmware level ${firmwareLevel}.
 console.log(message);
 ```
 
-### `undefined` and `null`
+### 3.4. `undefined` and `null` {#undefined-and-null}
 
 - `undefined` - "nothing was put here": a declared variable without a value, or a
   key that is **not in the document**.
@@ -284,7 +284,7 @@ useful; `// set x to 5` is not.
 
 ## 5. Operators
 
-### Assignment
+### 5.1. Assignment {#assignment}
 
 `=` puts the value on the right into the variable on the left. Short forms:
 
@@ -305,7 +305,7 @@ console.log(alerts);
 **How an expression is evaluated:** [3. Assignment is an expression](../animations/expressionEvaluation.html#3){target="_blank"}, [4. `i++` and `++i`](../animations/expressionEvaluation.html#4){target="_blank"}
 :::
 
-### Arithmetic
+### 5.2. Arithmetic {#arithmetic}
 
 | Operator | Meaning | Example | Result |
 |----------|---------|---------|--------|
@@ -328,7 +328,7 @@ console.log(Math.round(usedPercent));       // 69
 console.log(usedPercent.toFixed(1));        // 69.0 - a string with 1 decimal
 ```
 
-### Precedence
+### 5.3. Precedence {#precedence}
 
 MDN: [Operator precedence](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence)
 
@@ -374,7 +374,7 @@ first**, then calculate.
 
 ## 7. Converting values
 
-### The values in the report JSON are strings
+### 7.1. The values in the report JSON are strings {#the-values-in-the-report-json-are-strings}
 
 ```js run
 const version = doc.overview.version;
@@ -386,7 +386,7 @@ console.log(enabled, typeof enabled);
 console.log(epoch, typeof epoch);
 ```
 
-### String to number
+### 7.2. String to number {#string-to-number}
 
 MDN: [Number() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number), [parseInt()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt), [parseFloat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat)
 
@@ -414,7 +414,7 @@ lose information. We compare versions part by part in session 5.
 **Types, comparisons and logic:** [2. String to number](../animations/coercionAndLogic.html#2){target="_blank"}
 :::
 
-### Number to string
+### 7.3. Number to string {#number-to-string}
 
 ```js run
 const nodes = 2;
@@ -427,7 +427,7 @@ console.log(typeof String(nodes));    // string
 The sample rule wraps the name in `String(...)`, so the result is always a string,
 whatever the JSON contains.
 
-### "yes" / "no" to boolean
+### 7.4. "yes" / "no" to boolean {#yes-no-to-boolean}
 
 Compare with the text you expect - `===` means "is exactly equal to" (more in
 session 3):
@@ -440,7 +440,7 @@ console.log(isEnabled);           // true
 console.log(typeof isEnabled);    // boolean
 ```
 
-### From EPOCH to a date
+### 7.5. From EPOCH to a date {#from-epoch-to-a-date}
 
 The report EPOCH is the number of **seconds** since 1 January 1970 (UTC), as a
 string. JavaScript dates count **milliseconds**:

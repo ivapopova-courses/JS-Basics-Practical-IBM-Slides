@@ -254,7 +254,7 @@ installation - enough for a library like yours.
 
 ## 4. What to test
 
-### Edge cases
+### 4.1. Edge cases {#edge-cases}
 
 Most bugs hide at the edges. For every helper, think through this list:
 
@@ -275,7 +275,7 @@ Most bugs hide at the edges. For every helper, think through this list:
 - When you fix a bug, first write a test that **fails** because of it - then fix the
   code, and watch the test pass.
 
-### Testing a rule
+### 4.2. Testing a rule {#testing-a-rule}
 
 A rule does not return a value - it calls `emit`. Give it a fake `emit` that records
 the calls (lecture 9), then check the records. `node:test` has a ready-made recorder,
@@ -398,7 +398,7 @@ types `get(` - with the parameter names, types and the example. For a shared lib
 used by colleagues, that is the documentation they actually read. And with
 `// @ts-check` (section 7), the types are **checked**.
 
-### The type syntax
+### 5.1. The type syntax {#the-type-syntax}
 
 TypeScript: [JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)
 
@@ -459,7 +459,7 @@ function badEnclosures(doc) {
 - The examples after the `-` (`"ENC-01"`, `"12_4.20"`) are worth a lot: the next
   person sees the format without opening a report.
 
-### Types in another file
+### 6.1. Types in another file {#types-in-another-file}
 
 Keep the typedefs of a product in one file and use them everywhere with `import(...)` -
 this works in CommonJS files too, it is only read by the editor:
@@ -527,7 +527,7 @@ report where everything is fine. The editor finds them **before** the code runs.
 
 ## 8. A linter and a formatter
 
-### ESLint: suspicious code
+### 8.1. ESLint: suspicious code {#eslint-suspicious-code}
 
 ESLint: [Rules Reference](https://eslint.org/docs/latest/rules/)
 
@@ -609,7 +609,7 @@ report (or, with a catch-all `try`, silently never alert).
   VSCode settings, it fixes them on every save.
 - Add `"lint": "eslint ."` to the scripts of `package.json`: `npm run lint`.
 
-### Prettier: the same format for everybody (advanced)
+### 8.2. Prettier: the same format for everybody (advanced) {#prettier-the-same-format-for-everybody-advanced}
 
 A **formatter** changes only the **layout** of the code - indentation, spaces, line
 breaks, quotes, semicolons - never its meaning. **Prettier** is the most common one.
@@ -625,7 +625,7 @@ in VSCode, the Prettier extension plus `"editor.formatOnSave": true` formats on 
 save. ESLint and Prettier together: `eslint-config-prettier` turns off the ESLint rules
 that only concern the layout.
 
-### Which tool finds what
+### 8.3. Which tool finds what {#which-tool-finds-what}
 
 | Problem | Tests | `@ts-check` | ESLint |
 |---|---|---|---|
@@ -645,7 +645,7 @@ editor) and a few tests for the library.
 Lecture 1 used Git alone, on one line of history. Working in a team - or on a
 change that takes a few days - needs **branches**.
 
-### Branches
+### 9.1. Branches {#branches}
 
 A **branch** is a separate line of development: a parallel version of the project.
 You try out a new helper or fix a bug on a branch, **without** touching the main line
@@ -665,7 +665,7 @@ git branch                             # the list of branches; * marks the curre
 Older tutorials use `git branch <name>` (create) and `git checkout <name>`
 (switch), or `git checkout -b <name>` for both - the same as `git switch -c`.
 
-### Merging (advanced)
+### 9.2. Merging (advanced) {#merging-advanced}
 
 ```bash
 git switch main                        # the branch that should GET the changes
@@ -677,7 +677,7 @@ When `main` has not changed since the branch was created, Git simply moves `main
 forward (a *fast-forward*). When both have new commits, Git creates a **merge commit**
 that joins the two lines. `git log --oneline --graph` draws them.
 
-### Merge conflicts (advanced)
+### 9.3. Merge conflicts (advanced) {#merge-conflicts-advanced}
 
 When both branches changed the **same lines** of a file, Git cannot decide which
 version is right - a **conflict**:
@@ -721,7 +721,7 @@ state before it.
   conflicts early instead of a big one at the end.
 - Delete branches after they are merged.
 
-### Pull requests and code review
+### 9.4. Pull requests and code review {#pull-requests-and-code-review}
 
 On GitHub, a branch is merged through a **pull request** (PR): "please pull my branch
 into `main`".
@@ -921,7 +921,7 @@ rule(doc);
 
 The last part of the session belongs to your course project ([Final project](/project)).
 
-### What to show (10 - 15 minutes)
+### 12.1. What to show (10 - 15 minutes) {#what-to-show-10-15-minutes}
 
 1. **The product and the problem**: which reports, which rules were hard to write.
 2. **The library**: the helpers, each with a comment and an example. Run `try.js` on
@@ -934,13 +934,13 @@ That is the minimum: the library as a CommonJS module, two sample documents and 
 rewritten rule. Tests, JSDoc types and the local runner are topics of this session
 and of lecture 9 - nobody expects them in the presentation.
 
-### In class: the first test
+### 12.2. In class: the first test {#in-class-the-first-test}
 
 After the presentations we write the first test for one helper of **your** library
 together, and put `// @ts-check` on the first line of `library.js` - so that you
 leave the course with a test file that runs.
 
-### After the presentation
+### 12.3. After the presentation {#after-the-presentation}
 
 The course project ends with the presentation. Ten sessions are a start, not the
 end: the next steps - tests with `node:test`, JSDoc for the exported helpers, the
@@ -949,7 +949,7 @@ review your own pull request with the questions of "Pull requests and code revie
 in section 9. The second part of `10-tests-types-git/project-checklist.md` in the
 homework repository lists them. A follow-up course could start right here.
 
-### After the course
+### 12.4. After the course {#after-the-course}
 
 - Keep your repositories: the Homework repository with all solutions, and the
   project. Pull the Labs repository once more for the class code.

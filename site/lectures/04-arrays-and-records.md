@@ -137,7 +137,7 @@ In memory, the variable does not hold the elements themselves. It holds a
 **Arrays in memory:** [1. Indexes](../animations/arraysInMemory.html#1){target="_blank"}
 :::
 
-### Creating an array: `[]` and the older `new Array()`
+### 1.1. Creating an array: `[]` and the older `new Array()` {#creating-an-array-and-the-older-new-array}
 
 Always create arrays with `[...]`. In older code you also see the `Array`
 constructor. It has a trap: with **one number**, it does not create an array with
@@ -201,7 +201,7 @@ console.log(parts[i]);          // 1
 console.log(parts[i + 1]);      // 7
 ```
 
-### Reading an index that does not exist
+### 2.1. Reading an index that does not exist {#reading-an-index-that-does-not-exist}
 
 There is **no error**. You get `undefined`:
 
@@ -217,7 +217,7 @@ A wrong index is not an error, so the bug shows up later - for example as
 the array be shorter than I think?
 :::
 
-### Writing to an index that does not exist
+### 2.2. Writing to an index that does not exist {#writing-to-an-index-that-does-not-exist}
 
 The element is written there, and the places in between become **empty**
 (*holes*):
@@ -232,7 +232,7 @@ console.log(arr[3]);        // undefined
 
 (`<1 empty item>` is how Node.js and this page show a hole.)
 
-### The last element
+### 2.3. The last element {#the-last-element}
 
 MDN: [Array.prototype.at()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at)
 
@@ -288,7 +288,7 @@ console.log(enclosures.length);                    // 4
 console.log(enclosures[enclosures.length - 1].id); // ENC-04
 ```
 
-### Common bugs
+### 3.1. Common bugs {#common-bugs}
 
 **`=` instead of `===` in an emptiness check:**
 
@@ -328,7 +328,7 @@ if (arr.lenght) {              // lenght, not length
 helps here: VSCode underlines unknown properties when the file starts with
 `// @ts-check` (session 10).
 
-### Empty or not?
+### 3.2. Empty or not? {#empty-or-not}
 
 | Check | Means |
 |-------|-------|
@@ -382,7 +382,7 @@ more. You do not need to learn them by heart - they are well documented in
 Today you meet the ones rules use most; the rest (`map`, `filter`, `sort`, ...)
 come in session 7.
 
-### Is it an array? `Array.isArray`
+### 4.1. Is it an array? `Array.isArray` {#is-it-an-array-array-isarray}
 
 MDN: [Array.isArray()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray)
 
@@ -397,7 +397,7 @@ console.log(Array.isArray(doc.inventory.details));     // false - an object
 console.log(Array.isArray(doc.inventory.missing));     // false - undefined
 ```
 
-### References: two names, one array
+### 4.2. References: two names, one array {#references-two-names-one-array}
 
 A variable holds a **reference** to the array, not the array itself. Copying the
 variable copies the reference - both names point to the **same** array:
@@ -452,7 +452,7 @@ checks in this course do the same with `JSON.stringify` (session 9).
 
 ## 5. Adding and removing elements
 
-### At the end and at the start: `push`, `pop`, `unshift`, `shift`
+### 5.1. At the end and at the start: `push`, `pop`, `unshift`, `shift` {#at-the-end-and-at-the-start-push-pop-unshift-shift}
 
 MDN: [Array.prototype.push()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push), [Array.prototype.pop()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop), [Array.prototype.unshift()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift), [Array.prototype.shift()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift)
 
@@ -547,7 +547,7 @@ console.log(problems.length);       // 1
 **Arrays in memory:** [4. `push` / `pop` / `unshift` / `shift`](../animations/arraysInMemory.html#4){target="_blank"}
 :::
 
-### `slice` - copy a part
+### 5.2. `slice` - copy a part {#slice-copy-a-part}
 
 MDN: [Array.prototype.slice()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice)
 
@@ -573,7 +573,7 @@ const major = version.split(".").slice(0, 3);  // split: section 7
 console.log(major);                            // [ '4', '2', '1' ]
 ```
 
-### `splice` - remove, insert or replace, in place
+### 5.3. `splice` - remove, insert or replace, in place {#splice-remove-insert-or-replace-in-place}
 
 MDN: [Array.prototype.splice()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice)
 
@@ -622,7 +622,7 @@ has an extra letter, and it does extra things - it changes the array.
 [7. `splice` in a loop (advanced)](../animations/arrayMethods.html#7){target="_blank"}
 :::
 
-### Joining arrays: `concat` and spread
+### 5.4. Joining arrays: `concat` and spread {#joining-arrays-concat-and-spread}
 
 MDN: [Array.prototype.concat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat), [Spread syntax (...)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
 
@@ -639,7 +639,7 @@ console.log(ssd, hdd);                 // unchanged - both give a new array
 `...arr` (*spread*) "pours out" the elements of the array into the new `[ ]`.
 More about spread in session 6.
 
-### Which methods change the array?
+### 5.5. Which methods change the array? {#which-methods-change-the-array}
 
 | Change the array (*mutating*) | Return a new array or value |
 |-------------------------------|-----------------------------|
@@ -664,7 +664,7 @@ your rule engine supports them. `arr.slice().reverse()` gives a reversed copy
 everywhere.
 :::
 
-### `delete arr[i]` in old code
+### 5.6. `delete arr[i]` in old code {#delete-arr-i-in-old-code}
 
 `delete arr[i]` does **not** remove the element - it leaves a hole, and `length`
 does not change. Use `splice(i, 1)`:
@@ -701,7 +701,7 @@ console.log(states.includes("failed"));      // false
 console.log(states.indexOf("normal", 1));    // 1 - search from index 1
 ```
 
-### Allow-lists
+### 6.1. Allow-lists {#allow-lists}
 
 In lecture 3 the rule checked the model with `&&`:
 `if (model !== "XR-210" && model !== "XR-220") return;`. With five models this
@@ -731,7 +731,7 @@ console.log(BAD_STATES.includes(doc.inventory.enclosures[2].state));  // true
 console.log(NO_VALUE.includes(doc.inventory.details.bandwidth));  // true - ""
 ```
 
-### Old style: `indexOf(...) !== -1`
+### 6.2. Old style: `indexOf(...) !== -1` {#old-style-indexof-1}
 
 `includes` arrived in ES2016. Older rules write the same with `indexOf`:
 
@@ -752,7 +752,7 @@ console.log(MODELS.includes("XR-210"));       // true
 `indexOf` and `includes` differ only for `NaN`: `[NaN].indexOf(NaN)` is `-1`,
 `[NaN].includes(NaN)` is `true`.
 
-### Searching is exact - normalise first
+### 6.3. Searching is exact - normalise first {#searching-is-exact-normalise-first}
 
 ```js run
 const MODELS = ["XR-210", "XR-220"];
@@ -786,7 +786,7 @@ what `indexOf` does inside
 
 ## 7. Strings and arrays: `split` and `join`
 
-### `split` - from a string to an array
+### 7.1. `split` - from a string to an array {#split-from-a-string-to-an-array}
 
 MDN: [String.prototype.split()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split)
 
@@ -818,7 +818,7 @@ const consoles = doc.inventory.details.consoles.split(";");
 console.log(consoles, consoles.length);         // [ 'CON-01', 'CON-02' ] 2
 ```
 
-### Versions: from strings to numbers
+### 7.2. Versions: from strings to numbers {#versions-from-strings-to-numbers}
 
 `split` gives strings, and strings are compared character by character - `"10" <
 "9"` is `true` (lecture 3). Convert every part with `Number` before you compare:
@@ -839,7 +839,7 @@ console.log(numbers[1] < 9);          // false - right
 This is the first step of `versionBelow` - you write the whole function in
 session 5. (In session 7 the loop shrinks to `parts.map(Number)`.)
 
-### Packed values: `"key=value,key=value"`
+### 7.3. Packed values: `"key=value,key=value"` {#packed-values-key-value-key-value}
 
 Reports often pack several values into one string. Two splits unpack it: first
 the list separator, then the key / value separator:
@@ -875,7 +875,7 @@ console.log(pair.slice(pos + 1));    // a=b
 `[ 'note', 'a' ]` - it drops the rest, so it does not help here.)
 :::
 
-### The traps of `split`
+### 7.4. The traps of `split` {#the-traps-of-split}
 
 ```js run
 console.log("".split(";"));             // [ '' ] - ONE empty string, not []
@@ -900,7 +900,7 @@ if (raw !== "") {
 console.log(list);                      // [ 'CON-01', 'CON-02' ]
 ```
 
-### `join` - from an array to a string
+### 7.5. `join` - from an array to a string {#join-from-an-array-to-a-string}
 
 MDN: [Array.prototype.join()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join)
 
@@ -968,7 +968,7 @@ and `arr[length]` is `undefined`.
 **Algorithms with arrays:** [1. Traversal with `for`](../animations/arrayAlgorithms.html#1){target="_blank"}
 :::
 
-### In reverse order
+### 8.1. In reverse order {#in-reverse-order}
 
 Start at the last index, go on while `i >= 0`, step with `i--`:
 
@@ -990,7 +990,7 @@ The newest entry of a history list is often the last one - walk backwards and
 **Algorithms with arrays:** [2. Reverse order](../animations/arrayAlgorithms.html#2){target="_blank"}
 :::
 
-### `for...of` - the elements, without the index
+### 8.2. `for...of` - the elements, without the index {#for-of-the-elements-without-the-index}
 
 MDN: [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of)
 
@@ -1034,7 +1034,7 @@ for (const i in arr) {
 `arr.forEach(function (x) { ... })` - another loop you see in rules - takes a
 function, so it comes in session 5 and 7.
 
-### Example: every element, its square, the sum
+### 8.3. Example: every element, its square, the sum {#example-every-element-its-square-the-sum}
 
 An example with a bug. Run it - which line is wrong?
 
@@ -1065,7 +1065,7 @@ console.log("\t" + sum);       // 10?! 1 + 2 + 3 + 4 + 5 is 15
 `for (const n of numbers) { sum += n; }`.
 :::
 
-### The accumulator: sum and count
+### 8.4. The accumulator: sum and count {#the-accumulator-sum-and-count}
 
 One variable *collects* the result while the loop runs. Give it the right start
 value **before** the loop: `0` for a sum or a count, `""` for text, `[]` for a
@@ -1132,7 +1132,7 @@ console.log(odd11);               // [ 11, 33, 55, 77, 99 ]
 **Algorithms with arrays:** [3. Sum of the elements](../animations/arrayAlgorithms.html#3){target="_blank"}
 :::
 
-### Find elements by a condition
+### 8.5. Find elements by a condition {#find-elements-by-a-condition}
 
 The even numbers in an array:
 
@@ -1171,7 +1171,7 @@ for (const n of b) {
 }
 ```
 
-### Collect into new arrays
+### 8.6. Collect into new arrays {#collect-into-new-arrays}
 
 Instead of printing, collect the matching elements into a new array with `push`.
 The task *separateArrayElementsInNewArrays*: the positive even numbers go into
@@ -1211,7 +1211,7 @@ console.log(outdated.join(", "));  // ENC-02, ENC-04
 **Algorithms with arrays:** [5. Filtering into new arrays](../animations/arrayAlgorithms.html#5){target="_blank"}
 :::
 
-### The largest (and the smallest) element
+### 8.7. The largest (and the smallest) element {#the-largest-and-the-smallest-element}
 
 Take the **first element** as the largest so far, then compare it with every
 next one:
@@ -1242,7 +1242,7 @@ elements as separate arguments; `Math` in session 8) - but not the index.
 **Algorithms with arrays:** [4. Largest element](../animations/arrayAlgorithms.html#4){target="_blank"}
 :::
 
-### Search with `break`
+### 8.8. Search with `break` {#search-with-break}
 
 When you need **one** element, stop at the first match:
 
@@ -1262,7 +1262,7 @@ For a plain value this is just `ids.indexOf("ENC-03")`. You write the loop when
 the condition is more than `===` - for example, "the first enclosure that is not
 normal" (section 10).
 
-### Going round in a circle: `%`
+### 8.9. Going round in a circle: `%` {#going-round-in-a-circle}
 
 On a web page, a button can change the colour of a box on every click, going round
 a list of colours. Without the browser, the idea is the index with `% length`:
@@ -1294,7 +1294,7 @@ const matrix = [
 console.log("matrix:", matrix);
 ```
 
-### Access: first the row, then the column
+### 9.1. Access: first the row, then the column {#access-first-the-row-then-the-column}
 
 ```js run
 const matrix = [
@@ -1317,7 +1317,7 @@ and `[1]` of that row gives `"e"`.
 why `[row, row]` is a trap
 :::
 
-### Loop over rows and columns
+### 9.2. Loop over rows and columns {#loop-over-rows-and-columns}
 
 Two nested loops: the outer one over the rows (`i`), the inner one over the
 columns of the current row (`j`):
@@ -1398,7 +1398,7 @@ for (let j = 0; j < fruitsData[0].length; j++) {
 `2.0` is printed as `2`: for JavaScript `2.0` and `2` are the same number.
 :::
 
-### A table in the report
+### 9.3. A table in the report {#a-table-in-the-report}
 
 Reports sometimes send a table as rows of values, with the column names in a
 separate list - the first row of a CSV file, for example:
@@ -1439,7 +1439,7 @@ for (const enc of enclosures) {
 }
 ```
 
-### Records as arrays, or as objects?
+### 10.1. Records as arrays, or as objects? {#records-as-arrays-or-as-objects}
 
 Older code often keeps a record as an array:
 
@@ -1504,7 +1504,7 @@ for (const ruler of rulers) {
 }
 ```
 
-### Find, count, collect
+### 10.2. Find, count, collect {#find-count-collect}
 
 Three questions you ask a list of records again and again:
 
@@ -1547,7 +1547,7 @@ three loops become `find`, `filter(...).length` and `filter` + `map`.
 **Array methods:** [6. A list of records](../animations/arrayMethods.html#6){target="_blank"}
 :::
 
-### A long list of key / value records
+### 10.3. A long list of key / value records {#a-long-list-of-key-value-records}
 
 Some exports do not send a nested object at all. Every value is one small record,
 and the list has thousands of them:
@@ -1595,7 +1595,7 @@ million comparisons. Walk the list **once** and collect what you need. In sessio
 lookup is instant.
 :::
 
-### One record, or a list?
+### 10.4. One record, or a list? {#one-record-or-a-list}
 
 The same data can come as a list in one report and as a single object in another
 (for example, when there is only one enclosure). Normalise it to an array first,

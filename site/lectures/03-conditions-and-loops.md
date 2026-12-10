@@ -120,7 +120,7 @@ console.log(model === "XR-220");    // true
 console.log(model !== "XR-210");    // true
 ```
 
-### `===` vs `==`
+### 1.1. `===` vs `==` {#vs}
 
 MDN: [Strict equality (===)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality), [Equality (==)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality)
 
@@ -146,7 +146,7 @@ course use `===` / `!==`. The one `==` worth knowing is below.
 **Types, comparisons and logic:** [3. `==` and `===`](../animations/coercionAndLogic.html#3){target="_blank"}
 :::
 
-### The one useful `==`: `null` and `undefined`
+### 1.2. The one useful `==`: `null` and `undefined` {#the-one-useful-null-and-undefined}
 
 `null == undefined` is `true`, and `null` / `undefined` are not loosely equal to
 anything else. So `value == null` means "`value` is `null` **or** `undefined`":
@@ -163,7 +163,7 @@ console.log(value == null);                           // false - 0 is a real val
 You will see both forms in existing rules, and both are correct. In new code,
 choose one form and use it everywhere.
 
-### `NaN` is not equal to anything
+### 1.3. `NaN` is not equal to anything {#nan-is-not-equal-to-anything}
 
 ```js run
 const slots = Number("abc");
@@ -172,7 +172,7 @@ console.log(slots === NaN);         // false - even NaN !== NaN
 console.log(Number.isNaN(slots));   // true  - the right check
 ```
 
-### Comparing decimals
+### 1.4. Comparing decimals {#comparing-decimals}
 
 ```js run
 console.log(0.1 + 0.2 === 0.3);                 // false (see session 2)
@@ -206,7 +206,7 @@ console.log("1" == "12");       // false
 
 If one string is a prefix of the other, the shorter one is smaller.
 
-### Why `"4.10" < "4.2"` is `true`
+### 2.1. Why `"4.10" < "4.2"` is `true` {#why-4-10-4-2-is-true}
 
 Versions are strings. Compared as strings, they give **wrong** answers:
 
@@ -226,7 +226,7 @@ When one side is a number, the string is converted to a number:
 are both `false` (`NaN`). Convert first, then compare.
 :::
 
-### Upper and lower case
+### 2.2. Upper and lower case {#upper-and-lower-case}
 
 `===` is case-sensitive. JSON values are not always written the same way, so
 compare in one case. `toLowerCase()` gives the same text in lower case (more
@@ -293,7 +293,7 @@ console.log(model === "XR-210" || model === "XR-220");         // true
 console.log(!(model === "XR-210" || model === "XR-220"));      // false
 ```
 
-### Precedence and parentheses
+### 3.1. Precedence and parentheses {#precedence-and-parentheses}
 
 MDN: [Operator precedence](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence)
 
@@ -312,7 +312,7 @@ not only for JavaScript:
 if (env === "hw" || (platform === "virtual" && version !== "")) { ... }
 ```
 
-### Turning a condition around (De Morgan)
+### 3.2. Turning a condition around (De Morgan) {#turning-a-condition-around-de-morgan}
 
 To write "**not** (A and B)", flip each part and change `&&` to `||`:
 
@@ -371,7 +371,7 @@ if (enabled === "yes") {
 Truthy checks are good for one question: "is there a value at all?"
 `if (doc.overview)` means "the document has an `overview` part".
 
-### Comparing with `true` / `false`
+### 4.1. Comparing with `true` / `false` {#comparing-with-true-false}
 
 Existing rules often contain lines like `if (present == false)` or
 `if (list.includes(x) !== true)` (`includes` on arrays comes in session 4). They
@@ -424,7 +424,7 @@ let userName;
 console.log(userName || "Anonymous"); // Anonymous
 ```
 
-### `||` for defaults
+### 5.1. `||` for defaults {#for-defaults}
 
 The sample rule uses `||` for a **fallback**: if the system name is missing or
 empty, use the device alias:
@@ -446,7 +446,7 @@ var count = parseInt(text, 10) || 0;      // NaN becomes 0
 var customer = String(alias || "Unknown");
 ```
 
-### `&&` as a guard
+### 5.2. `&&` as a guard {#as-a-guard}
 
 The right side runs **only** if the left side is truthy. Older rules use it to
 check every level of a path before reading the next one:
@@ -461,7 +461,7 @@ console.log(report.status && report.status.device_alias); // undefined - no erro
 console.log(report.status?.device_alias);                 // undefined
 ```
 
-### The trap: `||` replaces `0` and `""` too
+### 5.3. The trap: `||` replaces `0` and `""` too {#the-trap-replaces-0-and-too}
 
 `||` replaces **every** falsy value. Sometimes `0`, `""` or `false` is a real
 answer:
@@ -472,7 +472,7 @@ console.log(failedDrives || "Not reported");   // Not reported - wrong!
 console.log(failedDrives ?? "Not reported");   // 0 - right
 ```
 
-### `??` - the nullish coalescing operator (ES2020)
+### 5.4. `??` - the nullish coalescing operator (ES2020) {#the-nullish-coalescing-operator-es2020}
 
 MDN: [Nullish coalescing operator (??)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
 
@@ -495,7 +495,7 @@ MDN: [Nullish coalescing operator (??)](https://developer.mozilla.org/en-US/docs
 `(a || b) ?? c`.
 :::
 
-### Logical assignment (ES2021)
+### 5.5. Logical assignment (ES2021) {#logical-assignment-es2021}
 
 MDN: [Logical OR assignment (||=)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment), [Nullish coalescing assignment (??=)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment)
 
@@ -522,7 +522,7 @@ rule. `??` itself is ES2020, like `?.`.
 
 MDN: [if...else](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else)
 
-### `if`
+### 6.1. `if` {#if}
 
 ```js
 if (condition) {
@@ -548,7 +548,7 @@ if (version === "4.2.1.7") {
 }
 ```
 
-### `if...else`
+### 6.2. `if...else` {#if-else}
 
 ```js
 if (condition) {
@@ -581,7 +581,7 @@ if (enabled === "yes") {
 `x % 2` works, but `x % 2 !== 0` says what we mean. Prefer explicit conditions.
 (Not `x % 2 === 1`: for negative numbers `-3 % 2` is `-1`.)
 
-### `if...else if...else`
+### 6.3. `if...else if...else` {#if-else-if-else}
 
 ```js
 if (condition1) {
@@ -657,7 +657,7 @@ Change `current` to `"4.2.0.5"` and `"4.10.0.0"` and run again.
 **Loops step by step:** [1. `if` / `else if`](../animations/loopsStepByStep.html#1){target="_blank"}
 :::
 
-### Two conditions, four answers
+### 6.4. Two conditions, four answers {#two-conditions-four-answers}
 
 A common case: two yes / no facts give four messages. Check "both" first:
 
@@ -685,7 +685,7 @@ values mean "not reported" (`undefined`, `null`, `""`?) and check all of them.
 The homework asks exactly this.
 :::
 
-### Blocks and braces
+### 6.5. Blocks and braces {#blocks-and-braces}
 
 `{ }` groups statements into a **block**. With one statement the braces may be
 left out, and you will see that in rules:
@@ -704,7 +704,7 @@ if (isAffected)
     emit(alias, details);      // NOT part of the if - always runs!
 ```
 
-### Guard clauses: stop early
+### 6.6. Guard clauses: stop early {#guard-clauses-stop-early}
 
 A rule does nothing for most documents. Instead of nesting `if` inside `if`,
 check what is **wrong** first and `return` (stop the rule) right away:
@@ -919,7 +919,7 @@ A loop repeats a block of code. In JavaScript for loops we use:
 - `while` and `do...while` (rare)
 - `for...of` (from ES2015) - for arrays and strings, which will be discussed in [session 4, section 8](./04-arrays-and-records#_8-looping-over-an-array).
 
-### `for`
+### 10.1. `for` {#for}
 
 ```js
 for (init; condition; update) {
@@ -974,7 +974,7 @@ still exists after the loop. Write `let` in new code; the difference is explaine
 in session 5.
 :::
 
-### Loops over a string
+### 10.2. Loops over a string {#loops-over-a-string}
 
 A string has a **length** and each character has a **position** (index),
 starting from 0:
@@ -1024,7 +1024,7 @@ for (const ch of "4.2.1.7") {
 console.log(digits);
 ```
 
-### Drawing a tree: nested loops
+### 10.3. Drawing a tree: nested loops {#drawing-a-tree-nested-loops}
 
 A loop inside a loop. `"*".repeat(n)` gives `n` stars:
 
@@ -1072,7 +1072,7 @@ for (let row = 1; row <= 4; row++) {
 **Loops step by step:** [6. Nested loops (advanced)](../animations/loopsStepByStep.html#6){target="_blank"}
 :::
 
-### `while`
+### 10.4. `while` {#while}
 
 ```js
 while (condition) {
@@ -1153,7 +1153,7 @@ modern form is `platform.includes("virtual")` (ES2015). And
 **Loops step by step:** [3. `while` and the endless loop](../animations/loopsStepByStep.html#3){target="_blank"}
 :::
 
-### `do...while`
+### 10.5. `do...while` {#do-while}
 
 Like `while`, but the condition is checked **after** the block - so the block runs
 **at least once**:
@@ -1181,7 +1181,7 @@ do {
 **Loops step by step:** [4. `do...while`](../animations/loopsStepByStep.html#4){target="_blank"}
 :::
 
-### `break` and `continue`
+### 10.6. `break` and `continue` {#break-and-continue}
 
 - `break` - leave the loop **now**.
 - `continue` - skip the rest of **this round**, go to the next one.

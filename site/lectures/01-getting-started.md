@@ -51,7 +51,7 @@ Every lecture adds the pieces you need to write more of this.
 
 ## 1. About the course
 
-### The trainer
+### 1.1. The trainer {#the-trainer}
 
 **Iva Popova** - [LinkedIn](https://www.linkedin.com/in/ivapopova/)
 
@@ -84,7 +84,7 @@ Every lecture adds the pieces you need to write more of this.
 - Master of Engineering in Computer Systems, Technical University of Sofia.
 - PhD student in Artificial Intelligence Systems, Technical University of Sofia.
 
-### The goal
+### 1.2. The goal {#the-goal}
 
 **A deep, solid knowledge of the basics of JavaScript.** Not only *what* to
 write, but also *how* and *why* the code works - so that you read and write
@@ -105,7 +105,7 @@ JSON documents with confidence, and build, test and document a small helper
 library for the JSON of one product. The focus is where your work needs it
 most: functions, arrays, objects, methods and properties.
 
-### The sessions
+### 1.3. The sessions {#the-sessions}
 
 10 sessions of 4 academic hours. The full plan is on the [Agenda](/agenda) page:
 
@@ -125,7 +125,7 @@ Every example is shown on the kind of data you work with: the JSON report of one
 device (`doc`) and a check rule. The reports in this course are **made up** - the
 names and values are invented, the shapes are realistic.
 
-### How we work
+### 1.4. How we work {#how-we-work}
 
 - **Theory with many examples.** Every lecture page has runnable examples: press
   **Run** under an example, change it with **Edit**, run it again (see
@@ -140,7 +140,7 @@ names and values are invented, the shapes are realistic.
   explain to others than of what they only hear or read. That is why most of the
   time goes to examples, tasks and code review.
 
-### The materials
+### 1.5. The materials {#the-materials}
 
 | What | Where |
 |---|---|
@@ -150,7 +150,7 @@ names and values are invented, the shapes are realistic.
 | Step-by-step animations | [Animations](/under-the-hood) |
 | The course project | [Final project](/project) |
 
-### The course project
+### 1.6. The course project {#the-course-project}
 
 A small **helper library** for the JSON of one product, which makes it simpler and
 safer to read properties in check rules. It grows during the course - the first
@@ -183,7 +183,7 @@ Install the **LTS** ("long-term support") version of Node.js - it is the stable 
 This course is tested with Node.js 24.
 :::
 
-### A folder for the course
+### 2.1. A folder for the course {#a-folder-for-the-course}
 
 Keep the course in one folder, for example `JS_Basics_Course/`. Inside it, the
 repositories you clone in this session (section 4) and a folder for your own
@@ -196,7 +196,7 @@ JS_Basics_Course/
 `-- playground/                         # your own experiments
 ```
 
-### File and folder names
+### 2.2. File and folder names {#file-and-folder-names}
 
 Names that work everywhere save you trouble later - on servers, in Git, in the
 terminal:
@@ -208,7 +208,7 @@ terminal:
 
 ## 3. Writing code: VSCode
 
-### Text editors and IDEs
+### 3.1. Text editors and IDEs {#text-editors-and-ides}
 
 A **text editor** edits text files and highlights the syntax. An **IDE**
 (Integrated Development Environment) adds tools: running and debugging, testing,
@@ -225,7 +225,7 @@ support out of the box, a built-in terminal, a debugger and Git integration, and
 huge [extensions marketplace](https://marketplace.visualstudio.com/vscode). We use
 it in the course; what matters most is that you learn your editor well.
 
-### The parts of the window
+### 3.2. The parts of the window {#the-parts-of-the-window}
 
 ![VSCode with the Homework folder: 1 the Activity Bar, 2 the Explorer, 3 the editor, 4 the terminal in the panel, 5 the Status Bar](/diagrams/vscode-window.svg){.diagram width=950 height=560}
 
@@ -241,14 +241,14 @@ it in the course; what matters most is that you learn your editor well.
 See [User Interface](https://code.visualstudio.com/docs/getstarted/userinterface)
 in the VSCode docs.
 
-### The Command Palette
+### 3.3. The Command Palette and shortcuts {#the-command-palette}
 
 `Ctrl+Shift+P` (macOS: `Cmd+Shift+P`) opens the **Command Palette**: every command of
 VSCode and its extensions, with search by any part of the name. If you do not know
 the shortcut for something, type its name there - "toggle terminal", "format
 document", "change language mode". `Ctrl+P` opens a file by name.
 
-### Shortcuts worth learning first
+The shortcuts worth learning first:
 
 | Shortcut (Windows / Linux) | Does |
 |---|---|
@@ -265,7 +265,7 @@ document", "change language mode". `Ctrl+P` opens a file by name.
 On macOS use `Cmd` instead of `Ctrl` and `Option` instead of `Alt`. The full lists:
 [keyboard reference sheets](https://code.visualstudio.com/docs/getstarted/tips-and-tricks#_keyboard-reference-sheets).
 
-### Extensions and themes
+### 3.4. Extensions and themes {#extensions-and-themes}
 
 The Extensions view (`Ctrl+Shift+X`) installs extensions from the marketplace. For
 the first sessions nothing extra is required - JavaScript support is built in.
@@ -277,7 +277,7 @@ Palette.
 
 ## 4. Git and GitHub
 
-### What they are
+### 4.1. What they are {#what-they-are}
 
 - **Git** is a **version control system** (VCS): it records the changes to your
   files over time, so that you can see the history, compare versions and go back to
@@ -289,7 +289,7 @@ Palette.
 Git is the tool; GitHub is one place to keep and share what Git records. Rules,
 like any code, are best kept in Git: every change has a history and a reason.
 
-### Why version control
+### 4.2. Why version control {#why-version-control}
 
 - **History**: every saved state, with who changed what, when and why.
 - **Going back**: a change broke something - return to the last working version.
@@ -298,7 +298,7 @@ like any code, are best kept in Git: every change has a history and a reason.
 - **Branches**: try a new feature apart from the main code, and merge it when it is
   ready (session 10).
 
-### Local, centralized and distributed
+### 4.3. Local, centralized and distributed {#local-centralized-and-distributed}
 
 | Kind | Where the history is | Example |
 |---|---|---|
@@ -306,7 +306,7 @@ like any code, are best kept in Git: every change has a history and a reason.
 | centralized | on one server; everyone works against it | Subversion (SVN) |
 | distributed | **every** copy has the full history; servers are for sharing | **Git** |
 
-### The main ideas
+### 4.4. The main ideas {#the-main-ideas}
 
 - **Working directory** - the files you edit.
 - **Repository** (repo) - the project's files plus their whole history. Your
@@ -318,7 +318,7 @@ like any code, are best kept in Git: every change has a history and a reason.
 - **Pull** - bring the commits from the remote repository into yours.
 - **Clone** - copy a remote repository to your computer, with its whole history.
 
-### Set up Git once
+### 4.5. Set up Git once {#set-up-git-once}
 
 Tell Git your name and email - they are stored in every commit. Use the email of
 your GitHub account, so that GitHub shows the commits as yours:
@@ -337,14 +337,14 @@ git config --global core.editor "code --wait"
 
 Without `--global`, the setting applies only to the repository you are in.
 
-### A new repository: `git init`
+### 4.6. A new repository: `git init` {#a-new-repository-git-init}
 
 ```bash
 cd playground
 git init           # creates a hidden .git folder: Git now tracks this folder
 ```
 
-### The three areas, and `git add` / `git commit`
+### 4.7. The three areas, and `git add` / `git commit` {#the-three-areas-and-git-add-git-commit}
 
 A change goes through three areas:
 
@@ -365,7 +365,7 @@ git restore --staged hello.js   # unstage (the change stays in the file)
 
 Older Git versions suggest `git reset HEAD -- <file>` to unstage - it does the same.
 
-### Good commit messages
+### 4.8. Good commit messages {#good-commit-messages}
 
 - Short, specific, in the imperative: say what the commit **does**.
 - One logical change per commit.
@@ -376,7 +376,7 @@ Older Git versions suggest `git reset HEAD -- <file>` to unstage - it does the s
 | `Fix the version comparison for "4.10"` | `changes` |
 | `Add the firmware check for XR-220` | `update rule` |
 
-### `git status` and `git log`
+### 4.9. `git status` and `git log` {#git-status-and-git-log}
 
 `git status` shows where every change is: modified but not staged, staged, or
 untracked (new files Git does not know yet). It also says what to do next:
@@ -395,7 +395,7 @@ Untracked files:
 `git log` shows the history, newest first: the commit id (*hash*), the author, the
 date and the message. `git log --oneline` gives one line per commit.
 
-### `.gitignore`
+### 4.10. `.gitignore` {#gitignore}
 
 A file named `.gitignore` in the root of the repository lists the files Git should
 **not** track - generated files, logs, local settings, passwords and keys:
@@ -413,7 +413,7 @@ node_modules/
 GitHub keeps [ready-made `.gitignore` templates](https://github.com/github/gitignore)
 for many languages; the `Node.gitignore` one fits JavaScript projects.
 
-### From your computer to GitHub
+### 4.11. From your computer to GitHub {#from-your-computer-to-github}
 
 1. On GitHub, create a **new empty repository** (no README, licence or
    `.gitignore` - they would clash with your local history).
@@ -430,7 +430,7 @@ On the command line, GitHub does not accept your password: it asks for a
 **personal access token** (GitHub > Settings > Developer settings > Personal access
 tokens) or uses SSH keys. Keep tokens secret, like passwords.
 
-### From GitHub to your computer: `git clone`
+### 4.12. From GitHub to your computer: `git clone` {#from-github-to-your-computer-git-clone}
 
 ```bash
 git clone https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Labs.git
@@ -439,7 +439,7 @@ git clone https://github.com/ivapopova-courses/JS-Basics-Practical-IBM-Labs.git
 This creates a folder with the repository's files and history. In a cloned
 repository, `git pull` brings the latest changes.
 
-### Git in VSCode
+### 4.13. Git in VSCode {#git-in-vscode}
 
 The **Source Control** view (`Ctrl+Shift+G`) does the same without commands: it
 lists the changed files, stages them with `+`, commits with the message box, and
@@ -447,7 +447,7 @@ pushes / pulls with **Sync Changes**. **Publish Branch** creates the GitHub
 repository and pushes in one step. Use whichever you like - the commands are good to
 know, because every tutorial and every error message uses them.
 
-### The course repositories
+### 4.14. The course repositories {#the-course-repositories}
 
 - **Labs** - the code written in class. Clone it once, then `git pull` before each
   session. You only read it.
@@ -494,7 +494,7 @@ The names are similar for marketing reasons only. Java and JavaScript are as rel
 as *car* and *carpet*.
 :::
 
-### Where JavaScript runs
+### 5.1. Where JavaScript runs {#where-javascript-runs}
 
 | Where | Examples |
 |---|---|
@@ -510,7 +510,7 @@ graphics, plays media, uses maps and many other *APIs* (Application Programming
 Interfaces). In this course we use only the language itself and Node.js - no web
 pages.
 
-### A short history
+### 5.2. A short history {#a-short-history}
 
 | Year | What happened |
 |---|---|
@@ -530,7 +530,7 @@ features newer than ES2020 with a short note, so that you can check them.
 
 ## 6. Running JavaScript
 
-### In this site
+### 6.1. In this site {#in-this-site}
 
 The fastest way: press **Run** under any example. The code runs in your browser,
 and what `console.log` prints appears under the example.
@@ -548,7 +548,7 @@ every example on this site.
 The whole document, with a map of its parts, is on the page
 [`doc`: the example document](../example-document).
 
-### In the browser
+### 6.2. In the browser {#in-the-browser}
 
 Every browser has developer tools with a **console**: press `F12` (or
 `Ctrl+Shift+I`, macOS `Cmd+Option+I`) and open the **Console** tab. Type JavaScript
@@ -575,7 +575,7 @@ file with `src`:
   has run. Put scripts at the end of `<body>`, or add `defer` to a script in
   `<head>` (`<script src="app.js" defer></script>`), so that the page shows first.
 
-### With Node.js in the terminal
+### 6.3. With Node.js in the terminal {#with-node-js-in-the-terminal}
 
 This is how you run the practice tasks, and how you will test rules locally
 (session 9). Create a file `hello.js`:
@@ -609,7 +609,7 @@ see the result; `.exit` or `Ctrl+C` twice to leave.
 
 ## 7. How a program runs
 
-### Machine code, compilers and interpreters
+### 7.1. Machine code, compilers and interpreters {#machine-code-compilers-and-interpreters}
 
 The processor understands only **machine code** - very simple instructions in
 binary. Every program in a "human" language must be translated first. There are two
@@ -626,7 +626,7 @@ Modern **JavaScript engines** combine both: they start running the code quickly,
 watch which parts run often, and compile those "hot" parts into fast machine code
 while the program runs (*just-in-time*, JIT, compilation).
 
-### The JavaScript engine
+### 7.2. The JavaScript engine {#the-javascript-engine}
 
 The **engine** is the program that runs JavaScript: **V8** (Chrome, Node.js, and
 many other programs), SpiderMonkey (Firefox), JavaScriptCore (Safari). Roughly:

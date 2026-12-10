@@ -78,7 +78,7 @@ console.log(device.ports[0]);           // P1 - first the ports, then element 0
 console.log(device.location.room);      // B-312 - first the location, then its room
 ```
 
-### Objects and arrays
+### 1.1. Objects and arrays {#objects-and-arrays}
 
 An array keeps values by **position**: `ports[0]`, `ports[1]`. An object keeps
 values by **name**: you look a value up by its key instead of counting positions.
@@ -91,7 +91,7 @@ values by **name**: you look a value up by its key instead of counting positions
 
 ![The same data in an array and in an object, in memory (simplified): the array keeps the values in a row and finds one by its index, which is not stored; the object stores each key next to its value and finds a value by its key](/diagrams/array-vs-object.svg){.diagram width=920 height=440}
 
-### The report is an object
+### 1.2. The report is an object {#the-report-is-an-object}
 
 The report `doc` is one big object: objects inside objects, with arrays in
 between. Its part `overview` is an object with three properties:
@@ -122,7 +122,7 @@ const enc = { id: "ENC-03", state: "degraded", ports: ["P1", "P2"], firmware: { 
 
 ## 2. Creating an object {#_2-creating-an-object}
 
-### The object literal
+### 2.1. The object literal {#the-object-literal}
 
 MDN: [Object initializer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer)
 
@@ -151,7 +151,7 @@ console.log(empty, enc);
 A comma after the last property is allowed, as in arrays - it makes long lists
 easier to edit.
 
-### When does a key need quotes?
+### 2.2. When does a key need quotes? {#when-does-a-key-need-quotes}
 
 A key is always a string. The quotes may be left out when the key is a valid
 name (letters, digits, `_`, `$`, not starting with a digit). Otherwise they are
@@ -170,7 +170,7 @@ console.log(labels);
 JSON always writes the quotes: `{ "site": "Demo Lab" }`. In JavaScript code both
 forms work; many rules keep the quotes, because they copy keys from the JSON.
 
-### Shorthand properties (ES6)
+### 2.3. Shorthand properties (ES6) {#shorthand-properties-es6}
 
 When a property should get the value of a variable **with the same name**, write
 the name once:
@@ -188,7 +188,7 @@ console.log(older, modern);
 
 MDN: [Property accessors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors)
 
-### The dot
+### 3.1. The dot {#the-dot}
 
 When you know the name of the key when you write the code:
 
@@ -215,7 +215,7 @@ console.log(doc.status.device_alias);       // D7F3A9C21E40B815
 
 What you write after the dot is taken **literally** as the name of the key.
 
-### Square brackets
+### 3.2. Square brackets {#square-brackets}
 
 When the name of the key is in a **variable**, or is not a valid name:
 
@@ -246,7 +246,7 @@ console.log(doc.inventory.modules["12_4.20"].status);      // OK
 **Objects in memory:** [1. Dot or brackets](../animations/objectsInMemory.html#1){target="_blank"}
 :::
 
-### A missing key, adding, deleting
+### 3.3. A missing key, adding, deleting {#a-missing-key-adding-deleting}
 
 MDN: [delete](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete)
 
@@ -272,7 +272,7 @@ console.log(enc);
 The last line is a common bug: a typo in a key **creates** a property instead of
 changing one. `// @ts-check` (session 10) can catch it.
 
-### Missing, or empty?
+### 3.4. Missing, or empty? {#missing-or-empty}
 
 In reports a key is often there, but its value is empty: `""`, `null` or
 `"unknown"`. For a rule the question is "is the value usable?" - so check the
@@ -341,7 +341,7 @@ const system = info.json.data.system;
 console.log(system.name);
 ```
 
-### A missing level
+### 4.1. A missing level {#a-missing-level}
 
 The same on the report: `doc.health` does not exist. Reading it is fine; one step
 further - a key of `undefined` - is a `TypeError`, and the rule stops:
@@ -361,7 +361,7 @@ try {
 **Objects in memory:** [2. A deep path](../animations/objectsInMemory.html#2){target="_blank"}
 :::
 
-### Optional chaining `?.` and `??` (ES2020)
+### 4.2. Optional chaining `?.` and `??` (ES2020) {#optional-chaining-and-es2020}
 
 MDN: [Optional chaining (?.)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
 
@@ -400,7 +400,7 @@ an overview". Too many `?.` hide real bugs: if `overview` must be there, a
 `TypeError` is the right signal.
 :::
 
-### The older way: the `&&` chain
+### 4.3. The older way: the `&&` chain {#the-older-way-the-chain}
 
 Older rules check every level with `&&`. It stops at the first falsy value and
 returns it (lecture 3):
@@ -418,7 +418,7 @@ console.log(health);    // undefined - stopped at doc.health
 It works, but the path is written again and again, and `&&` also stops at `0`
 and `""` - values that can be real data. In new code, write `?.`.
 
-### Arrays inside objects
+### 4.4. Arrays inside objects {#arrays-inside-objects}
 
 Paths go through arrays too - with an index:
 
@@ -463,7 +463,7 @@ Two more methods give the values, or the keys and the values together:
 
 `Object.keys(obj).length` is the number of properties.
 
-### Key and value together: `Object.entries`
+### 5.1. Key and value together: `Object.entries` {#key-and-value-together-object-entries}
 
 Each element of `Object.entries` is a small array of two: the key and the value.
 
@@ -492,7 +492,7 @@ for (const [key, value] of Object.entries(device)) {
 Both loops of this section do the same work. Modern rules often use the
 `Object.entries` form, because it names the key and the value.
 
-### The older loop: `for...in`
+### 5.2. The older loop: `for...in` {#the-older-loop-for-in}
 
 MDN: [for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in)
 
@@ -551,7 +551,7 @@ for (const [key, m] of Object.entries(modules)) {
 **Objects in memory:** [4. A dictionary](../animations/objectsInMemory.html#4){target="_blank"}
 :::
 
-### Information in the key
+### 6.1. Information in the key {#information-in-the-key}
 
 A file name like `invoice_2026.pdf` tells you something before you open the file.
 Keys can do the same. The key `"12_4.20"` **is** data: module number 12, version
@@ -575,7 +575,7 @@ Real exports also have keys like `"347_v2.12"` or `"drive_f01_r02"`. Check the
 shape before you split: `key.includes("_")`, the number of parts. A regular
 expression (session 8) can read such keys more strictly.
 
-### Building a dictionary: counting and grouping
+### 6.2. Building a dictionary: counting and grouping {#building-a-dictionary-counting-and-grouping}
 
 Counting votes on paper: you write each answer once, and add a mark next to it
 every time you see it again. An object is that sheet - the answer is the key, the
@@ -658,7 +658,7 @@ console.log(asList[1].status, asDictionary["47_1.07"].status, asFields["modules.
 | dictionary by id | `obj[id]` - direct | `Object.entries` | the id is the key, not a field |
 | flattened fields | the same index in every list | an index `i` over the lists | keys are whole paths with dots; values are always arrays |
 
-### Converting between the shapes
+### 7.1. Converting between the shapes {#converting-between-the-shapes}
 
 Convert to the shape your code expects - **once**, at the start. A dictionary
 becomes a list when the key goes into the record:
@@ -680,7 +680,7 @@ The other way, a list becomes a dictionary when a field of each record becomes t
 key: `dict[item.id] = item` in a loop - the same as counting, with the record as
 the value.
 
-### A flattened export
+### 7.2. A flattened export {#a-flattened-export}
 
 Some exports flatten the whole document: every key is the **full path** with
 dots, and every value is an **array** - even when there is only one value. Lists of
@@ -713,7 +713,7 @@ whole path as a string.
 
 ## 8. References and copies {#_8-references-and-copies}
 
-### Primitives are copied, objects are shared
+### 8.1. Primitives are copied, objects are shared {#primitives-are-copied-objects-are-shared}
 
 A variable with an object in it is like a slip of paper with a house **address**
 on it. Copy the slip, and you have two slips - but still **one** house. Whoever
@@ -750,7 +750,7 @@ different objects with the same content.
 the same for parameters
 :::
 
-### A copy
+### 8.2. A copy {#a-copy}
 
 To get a second, separate object, make a **new** object and pour the keys of the
 old one into it: `{ ...a }` (read: "a new object with all the keys of `a`" -
@@ -786,7 +786,7 @@ A deep copy is rarely needed in a rule. If you need one: `structuredClone(a)`
 **Objects in memory:** [6. Copies](../animations/objectsInMemory.html#6){target="_blank"}
 :::
 
-### Do not change the report
+### 8.3. Do not change the report {#do-not-change-the-report}
 
 Lecture 5 said: helpers must not change `doc`. With objects this is easy to break
 by accident - an assignment or a `delete` on an object that came from `doc`. Do not
@@ -816,7 +816,7 @@ MDN: [Spread syntax (...)](https://developer.mozilla.org/en-US/docs/Web/JavaScri
 
 Two short forms of modern JavaScript (ES6) that you meet in every codebase.
 
-### Spread `...` - pour out the contents
+### 9.1. Spread `...` - pour out the contents {#spread-pour-out-the-contents}
 
 Think of a box of pencils: `...box` takes the pencils **out** of the box and lays
 them down one by one - into a new object, a new array or a function call.
@@ -838,7 +838,7 @@ console.log(Math.max(...[3, 9, 4]));    // 9
 
 Spread never changes the original - unlike `push`, `unshift` and `splice`.
 
-### Array destructuring
+### 9.2. Array destructuring {#array-destructuring}
 
 Destructuring is unpacking: you take things out of a box and put each into its
 own named place. For an array the places are chosen by **position** - section 5
@@ -857,7 +857,7 @@ const [, second] = ["ENC-01", "ENC-02", "ENC-03"];
 console.log(second);                        // ENC-02
 ```
 
-### Object destructuring
+### 9.3. Object destructuring {#object-destructuring}
 
 For an object the places are chosen by **name**: each variable gets the property
 with the same name.
@@ -948,7 +948,7 @@ for (const enc of doc.inventory.enclosures) {
 console.log(problems);
 ```
 
-### The details object of an alert
+### 11.1. The details object of an alert {#the-details-object-of-an-alert}
 
 Think of a row in a spreadsheet: the column titles at the top, the values in the
 row. `emit(id, details)` creates an alert. The details object becomes a **table** in
@@ -977,7 +977,7 @@ emit(doc.status.device_alias, details);
 console.log(Object.keys(details));      // the columns, in order
 ```
 
-### Fixing the order of the columns
+### 11.2. Fixing the order of the columns {#fixing-the-order-of-the-columns}
 
 The keys keep the order in which they were **created** - with one exception: keys
 that look like whole numbers (`"2"`, `"10"`) come **first, sorted**:

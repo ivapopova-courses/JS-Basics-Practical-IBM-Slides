@@ -170,8 +170,8 @@ msgstr "Върху отчета:"
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:123
-msgid "`===` vs `==`"
-msgstr "`===` срещу `==`"
+msgid "1.1. `===` vs `==`"
+msgstr "1.1. `===` срещу `==`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:125
@@ -205,8 +205,8 @@ msgstr "**Типове, сравнения и логика:** [3. `==` и `===`]
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:149
-msgid "The one useful `==`: `null` and `undefined`"
-msgstr "Единственото полезно `==`: `null` и `undefined`"
+msgid "1.2. The one useful `==`: `null` and `undefined`"
+msgstr "1.2. Единственото полезно `==`: `null` и `undefined`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:151
@@ -220,13 +220,13 @@ msgstr "В съществуващите правила ще видите и дв
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:166
-msgid "`NaN` is not equal to anything"
-msgstr "`NaN` не е равно на нищо"
+msgid "1.3. `NaN` is not equal to anything"
+msgstr "1.3. `NaN` не е равно на нищо"
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:175
-msgid "Comparing decimals"
-msgstr "Сравняване на дробни числа"
+msgid "1.4. Comparing decimals"
+msgstr "1.4. Сравняване на дробни числа"
 
 #. box title
 #: site/lectures/03-conditions-and-loops.md:183
@@ -265,8 +265,8 @@ msgstr "Ако единият string е начало на другия, по-к�
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:209
-msgid "Why `\"4.10\" < \"4.2\"` is `true`"
-msgstr "Защо `\"4.10\" < \"4.2\"` е `true`"
+msgid "2.1. Why `\"4.10\" < \"4.2\"` is `true`"
+msgstr "2.1. Защо `\"4.10\" < \"4.2\"` е `true`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:211
@@ -290,8 +290,8 @@ msgstr "Когато едната страна е number, string-ът се пр�
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:229
-msgid "Upper and lower case"
-msgstr "Главни и малки букви"
+msgid "2.2. Upper and lower case"
+msgstr "2.2. Главни и малки букви"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:231
@@ -385,8 +385,8 @@ msgstr "Същото с отчета:"
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:296
-msgid "Precedence and parentheses"
-msgstr "Приоритет и скоби"
+msgid "3.1. Precedence and parentheses"
+msgstr "3.1. Приоритет и скоби"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:298
@@ -405,8 +405,8 @@ msgstr "Когато едно условие смесва `&&` и `||`, **вин
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:315
-msgid "Turning a condition around (De Morgan)"
-msgstr "Обръщане на условие (De Morgan)"
+msgid "3.2. Turning a condition around (De Morgan)"
+msgstr "3.2. Обръщане на условие (De Morgan)"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:317
@@ -500,8 +500,8 @@ msgstr "Truthy проверките са добри за един въпрос: 
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:374
-msgid "Comparing with `true` / `false`"
-msgstr "Сравняване с `true` / `false`"
+msgid "4.1. Comparing with `true` / `false`"
+msgstr "4.1. Сравняване с `true` / `false`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:376
@@ -570,8 +570,8 @@ msgstr "`a`, ако `a` е falsy, иначе `b`"
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:427
-msgid "`||` for defaults"
-msgstr "`||` за стойности по подразбиране"
+msgid "5.1. `||` for defaults"
+msgstr "5.1. `||` за стойности по подразбиране"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:429
@@ -585,8 +585,8 @@ msgstr "Съществуващите правила го използват по
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:449
-msgid "`&&` as a guard"
-msgstr "`&&` като пазач (guard)"
+msgid "5.2. `&&` as a guard"
+msgstr "5.2. `&&` като пазач (guard)"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:451
@@ -595,8 +595,8 @@ msgstr "Дясната страна се изпълнява **само** ако 
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:464
-msgid "The trap: `||` replaces `0` and `\"\"` too"
-msgstr "Капанът: `||` заменя и `0`, и `\"\"`"
+msgid "5.3. The trap: `||` replaces `0` and `\"\"` too"
+msgstr "5.3. Капанът: `||` заменя и `0`, и `\"\"`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:466
@@ -605,8 +605,8 @@ msgstr "`||` заменя **всяка** falsy стойност. Поняког�
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:475
-msgid "`??` - the nullish coalescing operator (ES2020)"
-msgstr "`??` - nullish coalescing операторът (ES2020)"
+msgid "5.4. `??` - the nullish coalescing operator (ES2020)"
+msgstr "5.4. `??` - nullish coalescing операторът (ES2020)"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:477
@@ -635,8 +635,8 @@ msgstr "`a || b ?? c` е синтактична грешка. Смесванет
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:498
-msgid "Logical assignment (ES2021)"
-msgstr "Логическо присвояване (ES2021)"
+msgid "5.5. Logical assignment (ES2021)"
+msgstr "5.5. Логическо присвояване (ES2021)"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:500
@@ -725,8 +725,8 @@ msgstr "**Loops стъпка по стъпка:** [1. `if` / `else if`](../anima
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:660
-msgid "Two conditions, four answers"
-msgstr "Две условия, четири отговора"
+msgid "6.4. Two conditions, four answers"
+msgstr "6.4. Две условия, четири отговора"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:662
@@ -745,8 +745,8 @@ msgstr "Ако в отчета изобщо няма ключ `ntp_ip_address`, 
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:688
-msgid "Blocks and braces"
-msgstr "Блокове и фигурни скоби"
+msgid "6.5. Blocks and braces"
+msgstr "6.5. Блокове и фигурни скоби"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:690
@@ -760,8 +760,8 @@ msgstr "Това е добре за кратък `return` на същия ред
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:707
-msgid "Guard clauses: stop early"
-msgstr "Guard clauses: спрете рано"
+msgid "6.6. Guard clauses: stop early"
+msgstr "6.6. Guard clauses: спрете рано"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:709
@@ -980,8 +980,8 @@ msgstr "Съществуващите правила често пишат `for (
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:977
-msgid "Loops over a string"
-msgstr "Loops върху string"
+msgid "10.2. Loops over a string"
+msgstr "10.2. Loops върху string"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:979
@@ -1010,8 +1010,8 @@ msgstr "`for...of` (ES2015) дава директно символите, ког
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:1027
-msgid "Drawing a tree: nested loops"
-msgstr "Рисуване на елха: вложени loops"
+msgid "10.3. Drawing a tree: nested loops"
+msgstr "10.3. Рисуване на елха: вложени loops"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:1029
@@ -1090,8 +1090,8 @@ msgstr "**Loops стъпка по стъпка:** [4. `do...while`](../animation
 
 #. heading 3
 #: site/lectures/03-conditions-and-loops.md:1184
-msgid "`break` and `continue`"
-msgstr "`break` и `continue`"
+msgid "10.6. `break` and `continue`"
+msgstr "10.6. `break` и `continue`"
 
 #. paragraph
 #: site/lectures/03-conditions-and-loops.md:1186

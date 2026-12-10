@@ -13,6 +13,7 @@ title: 8. Strings, regex, dates, numbers
 
 - clean and examine text with the `String` methods: `trim`, `toLowerCase`,
   `startsWith`, `includes`, `slice`, `padStart`, `replaceAll` and more;
+- take packed values like `"SA=2,SG=1,SN=2"` apart into an object;
 - know what a primitive wrapper is, and why `"ada".toUpperCase()` works;
 - understand how text is stored: characters, Unicode, UTF-8, line endings - and
   what goes wrong with other encodings;
@@ -79,7 +80,7 @@ function rule(doc) {          // the engine calls rule(doc) - keep this line
     // 6. keys like "12_4.20": the module number and its version, from one pattern
     const oldModules = [];
     for (const [key, m] of Object.entries(doc.inventory?.modules ?? {})) {
-        const match = /^(\d+)_(\d+\.\d+)$/.exec(key);
+        const match = key.match(/^(\d+)_(\d+\.\d+)$/);
         if (!match) continue;
         const age = daysBetween(new Date(m.installed), reported);   // 10. "2025-11-20" is UTC
         if (age > MAX_MODULE_AGE_DAYS) oldModules.push(`${match[1]} v${match[2]} (${age} days)`);
@@ -105,7 +106,7 @@ function rule(doc) {          // the engine calls rule(doc) - keep this line
 ## 1. Strings: the basics again
 
 A string is a sequence of characters. Lecture 2 showed the three kinds of quotes
-and template strings; lecture 4 showed indexes and `split`:
+and template strings; lecture 4 showed indexes and [`split`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split):
 
 ```js run
 const word = "JavaScript";
@@ -127,7 +128,7 @@ console.log(level[0], level.at(-1));   // 4 )  - the first and the last characte
 console.log(typeof level);          // string
 ```
 
-### Strings cannot be changed
+### 1.1. Strings cannot be changed {#strings-cannot-be-changed}
 
 A string is **immutable**: no method changes it. Every method returns a **new**
 string, and the original stays as it was:
@@ -165,7 +166,7 @@ The methods you need most often, grouped by what they do:
 | To an array and back | `split(sep)` (lecture 4), `array.join(sep)` |
 | Compare | `localeCompare(other)` (lecture 7), `===` |
 
-### Case and white space
+### 2.1. Case and white space {#case-and-white-space}
 
 MDN: [String.prototype.toLowerCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase), [String.prototype.toUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase), [String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)
 
@@ -183,9 +184,10 @@ console.log(JSON.stringify("  a  ".trimEnd()));     // "  a"
 ```
 
 `JSON.stringify` is a good way to **see** a string: the quotes show where it starts
-and ends, and `\n`, `\t` become visible.
+and ends, and `\n`, `\t` become visible. More about it in
+[lecture 9: `JSON.parse` and `JSON.stringify`](./09-json-node-modules-errors#_2-json-parse-and-json-stringify).
 
-### Searching
+### 2.2. Searching {#searching}
 
 MDN: [String.prototype.includes()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes), [String.prototype.startsWith()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith), [String.prototype.indexOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf)
 
@@ -221,11 +223,11 @@ console.log(model.startsWith("XR-2"));        // true - "a model of the XR-2xx f
 | `s.indexOf("XR-2") === 0` | `s.startsWith("XR-2")` |
 | `s.indexOf(")") === s.length - 1` | `s.endsWith(")")` |
 
-### Cutting out a part: `slice` and `substring`
+### 2.3. Cutting out a part: `slice` and `substring` {#cutting-out-a-part-slice-and-substring}
 
 MDN: [String.prototype.slice()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice), [String.prototype.substring()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/substring)
 
-`slice(start, end)` works like `slice` of arrays (lecture 4): from `start`, up to
+[`slice(start, end)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice) works like [`slice`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) of arrays (lecture 4): from `start`, up to
 but **not including** `end`; negative positions count from the end.
 
 ```js run
@@ -263,7 +265,7 @@ console.log("abcdef".substr(1, 2));           // bc   - substr(start, LENGTH) - 
 Prefer `slice`. `substr` is deprecated: it still works, but do not use it in new
 code. `charAt(i)` is the older form of `s[i]`.
 
-### Changing: `replace`, `replaceAll`, `padStart`, `repeat`
+### 2.4. Changing: `replace`, `replaceAll`, `padStart`, `repeat` {#changing-replace-replaceall-padstart-repeat}
 
 MDN: [String.prototype.replace()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace), [String.prototype.replaceAll()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll), [String.prototype.padStart()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart)
 
@@ -286,6 +288,41 @@ console.log("7".padStart(2, "0"));                   // 07
 console.log("ENC-1".padEnd(8, ".") + "normal");      // ENC-1...normal
 console.log("-".repeat(20));
 ```
+
+### 2.5. Packed values: `"SA=2,SG=1"` into an object {#packed-values-sa-2-sg-1-into-an-object}
+
+Reports often pack several values into one string: a list (`"CON-01;CON-02"`) or
+`key=value` pairs (`"SA=2,SG=1,SN=2"`). [`split`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) (lecture 4) takes them apart -
+first at the separator of the parts, then at the `=` inside each part:
+
+```js run
+// A packed list: one split
+console.log("CON-01;CON-02".split(";"));      // [ 'CON-01', 'CON-02' ]
+
+// key=value pairs: split at "," first, then at "=" inside each part
+const parts = "a=1,b=2".split(",");
+console.log(parts);                           // [ 'a=1', 'b=2' ]
+console.log(parts[0].split("="));             // [ 'a', '1' ]
+```
+
+On the report: the packed settings become an object, so a rule can read one value
+by its key:
+
+```js run
+const settings = doc.inventory.details.settings;   // "SA=2,SG=1,SN=2"
+
+const parsed = {};
+for (const part of settings.split(",")) {
+    const [key, value] = part.split("=");          // destructuring (lecture 6)
+    parsed[key] = value;
+}
+console.log(parsed);                               // { SA: '2', SG: '1', SN: '2' }
+console.log(parsed.SG, typeof parsed.SG);          // 1 string - still a string
+```
+
+Real data is not always this tidy: spaces around the parts, a part without `=`,
+an empty string. Practice task 2 (`parsePacked`) handles them with `trim` and a
+check.
 
 ::: tip Strings in a rule: convert first
 `doc.overview.model.trim()` throws a `TypeError` when `model` is missing or is a
@@ -320,7 +357,7 @@ wrapper away. So use the primitives, and never write `new String(...)`,
 
 MDN: [UTF-16 characters, Unicode code points, and grapheme clusters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters)
 
-### Every character is a number (advanced)
+### 4.1. Every character is a number (advanced) {#every-character-is-a-number-advanced}
 
 The computer stores text as numbers. Each character has a number, its **code
 point**:
@@ -346,7 +383,7 @@ console.log(name.length);                     // 3
 console.log([...name].map(ch => ch.codePointAt(0)));    // [ 1048, 1074, 1072 ]
 ```
 
-### UTF-8: characters as bytes in a file (advanced)
+### 4.2. UTF-8: characters as bytes in a file (advanced) {#utf-8-characters-as-bytes-in-a-file-advanced}
 
 A file stores **bytes** (numbers from 0 to 255). An **encoding** says how the
 code points become bytes. Today almost every file and every JSON document uses
@@ -379,7 +416,7 @@ console.log(new TextDecoder("utf-8").decode(raw));           // garbage: not val
 If a report or an export ever shows such garbage, the question is always: in which
 encoding was it written, and in which was it read?
 
-### Line endings
+### 4.3. Line endings (optional) {#line-endings-optional}
 
 A new line is not the same character everywhere:
 
@@ -431,7 +468,7 @@ var match = String(version).match(/[0-9]+(?:\.[0-9]+)*/);    // the first versio
 
 By the end of this section and the next, you can read every one of these lines.
 
-### Writing a pattern
+### 5.1. Writing a pattern {#writing-a-pattern}
 
 A pattern is written between two slashes - a **regex literal** - optionally followed
 by **flags**:
@@ -446,9 +483,9 @@ console.log(typeof re, re);           // object /XR-2\d\d/
 
 `re.test(str)` answers `true` or `false`: does the string contain the pattern?
 
-### A pattern from a string: `new RegExp` (advanced)
+### 5.2. A pattern from a string: `new RegExp` (advanced) {#a-pattern-from-a-string-new-regexp-advanced}
 
-A pattern can also be built from a string with `new RegExp(text, flags)` - when it
+A pattern can also be built from a string with [`new RegExp(text, flags)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp) - when it
 is not known in advance. In a string, a backslash must be written twice:
 
 ```js run
@@ -457,7 +494,7 @@ const re = new RegExp("^" + prefix + "\\d\\d$");     // the same as /^XR-2\d\d$/
 console.log(re, re.test("XR-220"));
 ```
 
-### The building blocks
+### 5.3. The building blocks {#the-building-blocks}
 
 MDN: [Regular expression syntax cheat sheet](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet)
 
@@ -507,10 +544,17 @@ console.log(/^\d{4}$/.test("2607"));        // true  - exactly four digits, noth
 console.log(/^\d{4}$/.test("2607-X25"));    // false - more after the digits
 console.log(/\d{4}/.test("2607-X25"));      // true  - four digits somewhere
 console.log(/^XR-\d+$/.test("XR-220"));     // true
-console.log(/colou?r/.test("color"));       // true  - the "u" is optional
-console.log(/\bON\b/.test("POWER ON"));     // true  - ON as a whole word
-console.log(/\bON\b/.test("POWERON"));      // false
+console.log(/^\d+_v?\d/.test("347_v2.12"));  // true  - v? : the "v" is optional
+console.log(/^\d+_v?\d/.test("12_4.20"));    // true  - no "v", still a match
+console.log(/^[A-Z0-9]+$/.test("LABDEV01")); // true  - only capitals and digits
+console.log(/^[A-Z0-9]+$/.test("LAB-DEV"));  // false - the "-" is not in the set
 ```
+
+The tables list all the building blocks, so you can read any pattern. The existing
+rules use only a few of them: `^ $`, `\d`, `.` and `\.`, `[0-9]`, `[^A-Z0-9]`,
+`+ * ?`, `{4}`, the groups `( )` and `(?: )`, `|`, and the flags `g` and `i`. The
+examples of this lecture use the same ones. `\w`, `\s`, `\b` and the other flags
+are good to know when you read other code.
 
 ::: tip `^` and `$` - use them for "is it exactly this?"
 Without anchors, a pattern matches **anywhere** in the string: `/\d{4}/` is true for
@@ -526,7 +570,7 @@ console.log(isEmpty.test("unknown device"));        // false - ^ and $
 console.log(isEmpty.test("N/A"));                   // true
 ```
 
-### Greedy and lazy (advanced)
+### 5.4. Greedy and lazy (advanced) {#greedy-and-lazy-advanced}
 
 `*` and `+` are **greedy**: they take as much as they can. Add `?` to make them
 **lazy** - as little as possible:
@@ -537,28 +581,57 @@ console.log(s.match(/\[.*\]/)[0]);       // [ENC-01] [ENC-02] - greedy: up to th
 console.log(s.match(/\[.*?\]/)[0]);      // [ENC-01]          - lazy: up to the first ]
 ```
 
-### Try patterns online
-
+::: tip Try patterns online
 Regular expressions are easier to read with a tool:
 [regex101.com](https://regex101.com/) (choose the *ECMAScript (JavaScript)*
 flavour) explains a pattern part by part and shows the matches as you type. Paste
 the patterns of existing rules there.
+:::
 
-## 6. Groups, flags and the regex methods
+### 5.5. Flags {#flags}
 
-### Capture groups: `match`
+MDN: [Advanced searching with flags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions#advanced_searching_with_flags)
+
+Flags are letters after the closing slash. They change how the whole pattern
+searches:
+
+| Flag | Meaning |
+|---|---|
+| `g` | global: find **all** matches, not only the first |
+| `i` | ignore case: `/xr/i` matches `XR`, `xr`, `Xr` |
+| `m` | multiline: `^` and `$` match at every line, not only at the start and end of the string |
+| `s` | "dotAll": `.` also matches a new line (ES2018) |
+| `u` | Unicode mode: correct handling of emoji and `\p{...}` classes |
+
+```js run
+console.log(/^xr-2/i.test("XR-220"));             // true  - i: the case does not matter
+console.log(/^xr-2/.test("XR-220"));              // false - without i, "xr" is not "XR"
+
+const model = doc.overview.model;                 // "XR-220"
+console.log(/^xr-2\d\d$/i.test(model));           // true
+```
+
+You need `g` when you want **all** matches: with `match`, `matchAll`, `replace` and
+`replaceAll` in section 6. Several flags can be written together: `/con-\d+/gi`.
+
+## 6. Groups and the regex methods
+
+### 6.1. Capture groups: `match` {#capture-groups-match}
 
 MDN: [String.prototype.match()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match)
 
-`str.match(re)` returns `null` when there is no match, or an **array**: the whole
+[`str.match(re)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) returns `null` when there is no match, or an **array**: the whole
 match at index 0, then the text of every **group** `( )`:
 
 ```js run
-// two groups: the first word and the second word
-const name = "Ada Lovelace".match(/(\w+) (\w+)/);
-console.log(name[0]);         // Ada Lovelace - the whole match
-console.log(name[1], "|", name[2]);     // Ada | Lovelace - group 1 and group 2
+// two groups: the hours and the minutes
+const time = "Start at 12:45".match(/(\d+):(\d+)/);
+console.log(time[0]);         // 12:45 - the whole match
+console.log(time[1], "|", time[2]);     // 12 | 45 - group 1 and group 2
 ```
+
+Older code often writes `re.exec(str)` instead of `str.match(re)`. Without the `g`
+flag, the two give the same array: `/(\d+):(\d+)/.exec("12:45")`.
 
 On the report: five groups. Without a match, `match` gives `null`.
 
@@ -592,7 +665,18 @@ const [, number, version] = key.match(/^(\d+)_(\d+\.\d+)$/) ?? [];
 console.log(number, version);           // 12 4.20
 ```
 
-### Named groups (ES2018) (advanced)
+With the `g` flag, `match` returns **all** matches, but only the matched texts - no
+groups and no `index`:
+
+```js run
+console.log("ab12cd345".match(/\d+/));                      // [ '12', index: 2, ... ] - the first match, with details
+console.log("ab12cd345".match(/\d+/g));                     // [ '12', '345' ] - g: all matches, no details
+
+const consoles = doc.inventory.details.consoles;            // "CON-01;CON-02"
+console.log(consoles.match(/con-\d+/gi));                   // [ 'CON-01', 'CON-02' ] - g and i together
+```
+
+### 6.2. Named groups (ES2018) (advanced) {#named-groups-es2018-advanced}
 
 `(?<name>...)` gives a group a name; the match has them in `.groups`:
 
@@ -606,50 +690,59 @@ console.log(`${m.groups.hour}:${m.groups.min}`);             // 12:56
 `(?:...)` is a group that does **not** capture - only for grouping, as in
 `/\d+(?:\.\d+)+/` of the sample rule: "digits, then (a dot and digits) once or more".
 
-### Flags
-
-MDN: [Advanced searching with flags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions#advanced_searching_with_flags)
-
-| Flag | Meaning |
-|---|---|
-| `g` | global: find **all** matches, not only the first |
-| `i` | ignore case: `/xr/i` matches `XR`, `xr`, `Xr` |
-| `m` | multiline: `^` and `$` match at every line, not only at the start and end of the string |
-| `s` | "dotAll": `.` also matches a new line (ES2018) |
-| `u` | Unicode mode: correct handling of emoji and `\p{...}` classes |
-
-```js run
-console.log(/^xr-2/i.test("XR-220"));                       // true - i
-console.log("ab12cd345".match(/\d+/));                      // [ '12', index: 2, ... ] - the first match, with details
-console.log("ab12cd345".match(/\d+/g));                     // [ '12', '345' ] - g: all matches, no details
-
-const report = "ENC-01 normal\nENC-02 degraded";
-console.log(report.match(/^ENC-\d+/gm));                    // [ 'ENC-01', 'ENC-02' ] - m: ^ at every line
-```
-
-### All matches with their groups: `matchAll` (ES2020) (advanced)
+### 6.3. All matches with their groups: `matchAll` (ES2020) (advanced) {#all-matches-with-their-groups-matchall-es2020-advanced}
 
 MDN: [String.prototype.matchAll()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll)
 
-`match` with `g` gives only the matched texts. `matchAll` gives every match **with**
-its groups (the pattern must have the `g` flag):
+[`match`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) with `g` gives only the matched texts. [`matchAll`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) gives every match **with**
+its groups (the pattern must have the `g` flag). Older code uses [`re.exec(str)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) in a
+`while` loop for the same:
 
 ```js run
 const settings = doc.inventory.details.settings;     // "SA=2,SG=1,SN=2"
 
-for (const m of settings.matchAll(/(\w+)=(\w+)/g)) {
+// match() with g returns only the texts: [ 'SA=2', 'SG=1', 'SN=2' ]
+for (const m of settings.match(/([A-Z]+)=(\d+)/g)) {
     console.log(m[1], "->", m[2]);
+    // A -> =   m is the string "SA=2", so m[1] and m[2] are its characters!
+    // G -> =
+    // N -> =
 }
 
-// into an object, in one line
-const parsed = Object.fromEntries([...settings.matchAll(/(\w+)=(\w+)/g)].map(m => [m[1], m[2]]));
-console.log(parsed);                                  // { SA: '2', SG: '1', SN: '2' }
+// matchAll() gives match objects: the groups are in m[1] and m[2]
+for (const m of settings.matchAll(/([A-Z]+)=(\d+)/g)) {
+    console.log(m[1], "->", m[2]);
+    // SA -> 2
+    // SG -> 1
+    // SN -> 2
+}
+
+// the older way: exec() returns one match per call (null at the end)
+const re = /([A-Z]+)=(\d+)/g;
+let m;
+while ((m = re.exec(settings)) !== null) {
+    console.log(m[1], "->", m[2]);                   // the same: SA -> 2, SG -> 1, SN -> 2
+}
 ```
 
-Older code uses `re.exec(str)` in a `while` loop for the same - it returns one match
-per call and moves on, when the pattern has the `g` flag.
+Into an object: `matchAll` returns an iterator, not an array, so `for...of` works on
+it, but `map` does not. Spread it into an array first:
 
-### `replace` with a pattern
+```js run
+const settings = doc.inventory.details.settings;     // "SA=2,SG=1,SN=2"
+
+const matches = [...settings.matchAll(/([A-Z]+)=(\d+)/g)];   // an array of match objects
+const pairs = matches.map(m => [m[1], m[2]]);                // [ [ 'SA', '2' ], [ 'SG', '1' ], [ 'SN', '2' ] ]
+const parsed = Object.fromEntries(pairs);                    // [key, value] pairs -> an object
+console.log(parsed);                                         // { SA: '2', SG: '1', SN: '2' }
+
+// the same in one line
+const parsed2 = Object.fromEntries([...settings.matchAll(/([A-Z]+)=(\d+)/g)].map(m => [m[1], m[2]]));
+console.log(parsed2);                                        // { SA: '2', SG: '1', SN: '2' }
+console.log(parsed.SN);                                      // 2 - a string: use Number() to count with it
+```
+
+### 6.4. `replace` and `split` with a pattern {#replace-with-a-pattern}
 
 ```js run
 // remove every character that is not a capital letter or a digit (from an existing rule)
@@ -663,40 +756,21 @@ console.log("a1b2c3".replace(/\d/g, "#"));         // a#b#c#
 console.log("4.2.1.7".replace(/^(\d+)\.(\d+).*$/, "$1.$2"));      // 4.2 - major.minor
 
 // a function as the replacement: called for every match, with the groups
-console.log("SA=2,SG=1".replace(/(\w+)=(\d+)/g, (whole, key, value) => `${key}:${value * 10}`));
-// SA:20,SG:10
+// here: every number gets two digits
+console.log("ENC-1, ENC-12, ENC-3".replace(/(\d+)/g, (whole, digits) => digits.padStart(2, "0")));
+// ENC-01, ENC-12, ENC-03
 ```
 
 `replaceAll` with a pattern needs the `g` flag - without it, it throws a
 `TypeError`.
 
-### `split` with a pattern
+`split` also takes a pattern - here, any of several separators:
 
 ```js run
-console.log("a, b ,c ,  d".split(/\s*,\s*/));          // [ 'a', 'b', 'c', 'd' ]
-console.log("CON-01; CON-02;CON-03".split(/;\s*/));     // [ 'CON-01', 'CON-02', 'CON-03' ]
+console.log("a;b,c".split(/[;,]/));                    // [ 'a', 'b', 'c' ] - ";" or ","
+console.log("CON-01;CON-02,CON-03".split(/[;,]/));      // [ 'CON-01', 'CON-02', 'CON-03' ]
 console.log("4.2.1.7-B00".split(/[.-]/));               // [ '4', '2', '1', '7', 'B00' ]
 ```
-
-### A trap: `g` and `test` remember where they stopped
-
-MDN: [RegExp.prototype.test()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test), [RegExp: lastIndex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex)
-
-A pattern with the `g` flag has a `lastIndex`: `test` and `exec` start searching
-from there and move it on. The same pattern object, used again on another string,
-can then **miss**:
-
-```js run
-const DIGITS = /\d+/g;                    // a global constant, with the g flag
-console.log(DIGITS.test("abc123"));       // true  - lastIndex is now 6
-console.log(DIGITS.test("abc123"));       // false - starts at 6, finds nothing, resets to 0
-console.log(DIGITS.test("abc123"));       // true  - again from 0
-```
-
-Rule guidelines ask for `const` globals - a `const` regex with `g`, used with
-`test` in a helper, gives a different answer every second call. **Do not use the
-`g` flag with `test`**; use `g` only with `match`, `matchAll`, `replace` and
-`replaceAll`.
 
 ## 7. Reading the patterns in existing rules
 
@@ -770,7 +844,7 @@ for (const v of ["4.2.1.7", "4.2.1.7 (build 412.17.2607151200)", "4.2.1.7-B00", 
 }
 ```
 
-### When the suffix matters (optional)
+### 8.1. When the suffix matters (optional) {#when-the-suffix-matters-optional}
 
 `normalizeVersion` drops the suffix (`-B00`). When the suffix matters - is
 `4.2.1.7-C00` newer than `4.2.1.7-B00`? - compare it as a second step:
@@ -794,9 +868,9 @@ your **library**: write them once, test them on every format your product sends
 
 ## 9. Numbers and `Math`
 
-### From text to a number - again
+### 9.1. From text to a number - again {#from-text-to-a-number-again}
 
-Lecture 2 introduced `Number`, `parseInt` and `parseFloat`. Report data adds a few
+Lecture 2 introduced [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number), [`parseInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt) and [`parseFloat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat). Report data adds a few
 more cases:
 
 ```js run
@@ -816,14 +890,9 @@ console.log(parseInt("5A9D", 16));    // 23197 - a hex number (base 16)
 Check the result before you calculate:
 
 ```js run
-console.log(isNaN("abc"), Number.isNaN("abc"));       // true false
-console.log(Number.isNaN(Number("abc")));             // true - convert, then check
 console.log(Number.isInteger(5), Number.isInteger(5.5), Number.isInteger("5"));   // true false false
 console.log(Number.isFinite(1 / 0), Number.isFinite(42));                         // false true
 ```
-
-The global `isNaN` converts its argument first (`isNaN("abc")` is `true`);
-`Number.isNaN` does not. Prefer the `Number.` versions.
 
 A helper that turns a text into a number - or into a fallback, when it is empty or
 not a number:
@@ -844,7 +913,7 @@ digits. Never `Number(...)` them: a number keeps only about 15 digits exactly, s
 longer id would be rounded, and a leading zero would be lost.
 :::
 
-### Rounding and formatting
+### 9.2. Rounding and formatting {#rounding-and-formatting}
 
 MDN: [Number.prototype.toFixed()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed), [Math.round()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round)
 
@@ -870,7 +939,7 @@ console.log(new Intl.NumberFormat("de-DE").format(1234567.891));     // 1.234.56
 console.log(new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 }).format(0.899));   // 89.9%
 ```
 
-### `Math`
+### 9.3. `Math` {#math}
 
 MDN: [Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
 
@@ -895,6 +964,8 @@ const temps = ["31", "34", "37", "29"].map(Number);
 console.log(Math.max(...temps), Math.min(...temps));    // 37 29 - spread (lecture 6)
 console.log(Math.max(...[]));                           // -Infinity - an empty list!
 ```
+
+### 9.4. More `Math` examples (optional) {#more-math-examples-optional}
 
 A whole random number from `min` to `max` (both included):
 
@@ -927,29 +998,64 @@ console.log(Date.now());             // the same number, without a Date object
 console.log(now.toISOString());      // the same moment as text, in UTC
 ```
 
-### EPOCH seconds and milliseconds
+### 10.1. EPOCH seconds and milliseconds {#epoch-seconds-and-milliseconds}
 
-Reports send timestamps as numbers - or as strings of digits. Some count
-**seconds**, some **milliseconds**:
+Reports send timestamps as numbers - or as strings of digits. Both count from
+the same start (1970-01-01 UTC), but in different units, because different
+systems, languages and databases pick different defaults:
+
+| Unit | Digits (for 2001 to 2286) | Where you meet it |
+|---|---|---|
+| **seconds** | 10, e.g. `1791770402` | Unix/Linux tools, databases, older APIs, fields where a part of a second does not matter |
+| **milliseconds** | 13, e.g. `1791829523000` | JavaScript (`Date.now()`, `getTime()`), many newer JSON exports and logs, where finer timing matters |
+
+So one report can have both: a device writes seconds, and the tool that collects
+the report adds its own time in milliseconds. The name of the field rarely says
+which one it is - count the digits.
+
+**Why it matters:** `new Date(number)` always reads the number as
+**milliseconds**. Give it seconds without `* 1000` and nothing throws - you get a
+date in January 1970, and a check like "the report is older than 7 days" is then
+always true:
 
 ```js run
 const seconds = doc.status.epoch;                     // "1791770402" - 10 digits: seconds
+console.log(new Date(Number(seconds)).toISOString()); // 1970-01-21T17:42:50.402Z - wrong!
+
 const reported = new Date(Number(seconds) * 1000);    // a Date needs milliseconds
 console.log(reported.toISOString());                  // 2026-10-12T02:00:02.000Z
 
 const ms = 1791829523000;                             // 13 digits: milliseconds
 console.log(new Date(ms).toISOString());              // 2026-10-12T18:25:23.000Z
-
-// a helper that accepts both: a number below 10^12 is in seconds
-function fromEpoch(value) {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return null;
-    return new Date(n < 1e12 ? n * 1000 : n);
-}
-console.log(fromEpoch("1791770402").toISOString(), fromEpoch(1791829523000).toISOString());
 ```
 
-### Creating a date
+When a field may come in either unit, one helper turns both into a `Date`. The
+limit 10^12 (`1e12`) works because, as milliseconds, it is September 2001 - every
+real timestamp in milliseconds is bigger; and as seconds it is the year 33658 -
+every real timestamp in seconds is smaller:
+
+```js run
+function fromEpoch(value) {
+    const n = Number(value);                     // "1791770402" -> 1791770402
+    if (!Number.isFinite(n)) return null;        // not a number: no date
+    return new Date(n < 1e12 ? n * 1000 : n);    // below 10^12: seconds
+}
+console.log(fromEpoch("1791770402").toISOString());    // 2026-10-12T02:00:02.000Z
+console.log(fromEpoch(1791829523000).toISOString());   // 2026-10-12T18:25:23.000Z
+console.log(fromEpoch("n/a"));                         // null
+```
+
+The other way round, from a `Date` to EPOCH seconds:
+`Math.floor(date.getTime() / 1000)`.
+
+::: warning Check that the date makes sense
+A timestamp with 15 digits is neither seconds nor milliseconds - an export can
+contain one. `fromEpoch(179165788413088)` gives a date about 5,600 years from now,
+and nothing throws. When a rule compares dates, check that the year is plausible
+(for example, from 2000 to next year) before you trust it.
+:::
+
+### 10.2. Creating a date {#creating-a-date}
 
 ```js run
 // from the parts, in UTC - months start at 0!
@@ -961,9 +1067,9 @@ console.log(new Date("2026-10-12T18:25:23Z").toISOString());    // Z = UTC
 console.log(new Date("2026-10-12").toISOString());              // a date only: UTC midnight
 ```
 
-### Reading the parts
+### 10.3. Reading the parts {#reading-the-parts}
 
-The `getUTC...` methods give the parts in UTC; the methods without `UTC` give them
+The [`getUTC...`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#instance_methods) methods give the parts in UTC; the methods without `UTC` give them
 in the **local** time zone of the computer that runs the code:
 
 ```js run
@@ -980,7 +1086,7 @@ console.log(d.getHours());            // 21 in Bulgaria (UTC+3 in October) - dep
 `getMonth()` from 0 to 11 and `getDay()` from 0 (Sunday) to 6 are a classic source of
 bugs: `getMonth() + 1` for a month number.
 
-### Time zones (advanced)
+### 10.4. Time zones (advanced) {#time-zones-advanced}
 
 The same moment is a different clock time in Sofia, in London and in UTC. Servers
 and reports should use **UTC** (`Z` at the end of an ISO string); show local time
@@ -994,7 +1100,7 @@ console.log(d.toLocaleString("en-US", { timeZone: "UTC" }));            // 10/12
 console.log(new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(d));   // 12 Oct 2026
 ```
 
-### Parsing the date formats of real reports
+### 10.5. Parsing the date formats of real reports {#parsing-the-date-formats-of-real-reports}
 
 MDN: [Date time string format](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_time_string_format), [Date.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse)
 
@@ -1021,7 +1127,7 @@ parts with a regular expression, and build the date with `Date.UTC`:
 ```js run
 // "12-10-2026 18:25:23" - day-month-year (the "Last Check" label of the example document)
 function parseDayMonthYear(text) {
-    const m = /^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2}):(\d{2})$/.exec(String(text ?? "").trim());
+    const m = String(text ?? "").trim().match(/^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2}):(\d{2})$/);
     if (!m) return null;
     const [, day, month, year, h, min, s] = m.map(Number);
     return new Date(Date.UTC(year, month - 1, day, h, min, s));
@@ -1029,7 +1135,7 @@ function parseDayMonthYear(text) {
 
 // "2026-10-12-12.56.04.000000" - year-month-day-hour.minute.second.microseconds
 function parseStamp(text) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/.exec(String(text ?? "").trim());
+    const m = String(text ?? "").trim().match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
     if (!m) return null;
     const [, year, month, day, h, min, s] = m.map(Number);
     return new Date(Date.UTC(year, month - 1, day, h, min, s));
@@ -1043,7 +1149,7 @@ console.log(parseDayMonthYear("2026-10-12"));                                   
 (These helpers assume the times are UTC. If a format is in local time, the report
 must say which time zone - ask the people who produce the data.)
 
-### Is it a valid date?
+### 10.6. Is it a valid date? {#is-it-a-valid-date}
 
 An invalid date does not throw - it is an "Invalid Date" whose time is `NaN`:
 
@@ -1061,7 +1167,7 @@ console.log(isValidDate(new Date("2025-11-20")), isValidDate(bad), isValidDate(n
 
 `bad.toISOString()` **does** throw a `RangeError` - check before you format.
 
-### Comparing and subtracting
+### 10.7. Comparing and subtracting {#comparing-and-subtracting}
 
 Two dates compare with `<` and `>`, and subtracting them gives **milliseconds**:
 
@@ -1134,7 +1240,7 @@ function rule(doc) {
 
     const oldModules = [];
     for (const [key, m] of Object.entries(doc.inventory?.modules ?? {})) {
-        const match = /^(\d+)_(\d+\.\d+)$/.exec(key);
+        const match = key.match(/^(\d+)_(\d+\.\d+)$/);
         if (!match) continue;
         const age = daysBetween(new Date(m.installed), reported);
         if (age > MAX_MODULE_AGE_DAYS) oldModules.push(`${match[1]} v${match[2]} (${age} days)`);
@@ -1276,8 +1382,9 @@ print `OK` or `FAIL`.
 | 4 | `task4-versions.js` | `normalizeVersion` for every format of the table in section 8, then sort and compare |
 | 5 | `task5-dates.js` | EPOCH seconds and milliseconds, three date formats of real exports, days between, the age of a report |
 
-Task 4, part 4 (`compareWithSuffix`) goes with the (optional) section "When the
-suffix matters" - read it first.
+Two parts go with an (optional) section - read it first: task 2, part 4
+(`splitLines`) with "Line endings", and task 4, part 4 (`compareWithSuffix`) with
+"When the suffix matters".
 
 ## Summary
 
@@ -1285,14 +1392,15 @@ suffix matters" - read it first.
 |-------|----------|
 | Strings | Immutable - every method returns a new string; `String(x ?? "")` before calling methods |
 | Methods | `trim`, `toLowerCase`, `includes` / `startsWith` / `endsWith`, `indexOf`, `slice`, `replace` / `replaceAll`, `padStart`, `split` |
+| Packed values | `"SA=2,SG=1"`: `split(",")`, then `split("=")` in each part, into an object |
 | Older forms | `indexOf(...) !== -1`, `substring`, `substr` (deprecated), `charAt` - read them, write the modern form |
 | Wrappers | `"a".toUpperCase()` works through a temporary wrapper; never `new String` / `new Number` / `new Boolean` |
 | Encoding | Characters are code points; UTF-8 in files (1-4 bytes); `\r\n` vs `\n` - split with `/\r?\n/` |
 | Regex | `/pattern/flags`; `\d \w \s .`, `[...]`, `* + ? {n,m}`, `^ $ \b`, `( )`, `\|`; test it on regex101 |
 | Methods with regex | `test` (true / false), `match` (groups or `null`), `matchAll` (all, with groups), `replace` (`$1`, a function), `split` |
-| Flags | `g` all, `i` ignore case, `m` multiline; never `g` with `test` |
+| Flags | `g` all, `i` ignore case, `m` multiline |
 | Versions | Normalise every format to dotted numbers, then `compareVersions` - one helper in the library |
-| Numbers | `Number("")` is 0; `Number.isNaN`, `Number.isFinite`; `toFixed` gives a string; long ids stay strings |
+| Numbers | `Number("")` is 0; `Number.isFinite`; `toFixed` gives a string; long ids stay strings |
 | `Math` | `round`, `floor`, `ceil`, `trunc`, `abs`, `min` / `max(...arr)`, `random` |
 | Dates | Milliseconds since 1970 UTC; EPOCH seconds * 1000; months from 0; `toISOString()` for UTC text |
 | Parsing dates | Only ISO is reliable; other formats: regex + `Date.UTC`; check `Number.isNaN(d.getTime())` |
